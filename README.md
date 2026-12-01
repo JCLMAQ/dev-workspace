@@ -1,0 +1,88 @@
+# Dev Workspace
+
+Monorepo Nx pour gérer des projets personnels. Angular utilise GraphQL pour afficher les projets avec leur propriétaire et pour créer un projet. Le client REST gère l’inscription, la connexion et la consultation d’une liste résumée. Les deux API utilisent le même service métier et une instance de `PrismaService` par processus.
+
+## Versions validées
+
+| Composant | Version |
+| --- | --- |
+| Nx | 24.1.0 |
+| Angular, CLI et builder | 22.3.0 |
+| NestJS et plateforme Express | 12.6.3 |
+| Intégrations Nest GraphQL et Apollo | 14.2.2 |
+| Apollo Server / Apollo Angular / Apollo Client | 5.5.2 / 14.2.0 / 4.3.8 |
+| Prisma CLI / pilote `@prisma/orm-postgres` | 8.0.0-rc.36 / 8.0.0-rc.25 |
+| PostgreSQL | 17 (Docker Compose) |
+| TypeScript / esbuild serveur | 6.0.3 / 0.28.2 |
+| GraphQL Code Generator CLI / client preset | 8.0.0 / 7.0.1 |
+
+Prisma 8 est utilisé en **release candidate**. Les deux paquets Prisma suivent des numéros de publication distincts. Le projet utilise le contrat PSL v8, le client typé `@prisma/orm-postgres` et les migrations v8. La CLI génère le contrat et les fichiers de migration fournis. [Prisma ORM v8](https://www.prisma.io/docs/orm/v8)
+
+Les dépendances sont verrouillées dans `pnpm-lock.yaml`. pnpm applique `strict-peer-deps`. Angular 22.3.0 embarque un parseur Oxc WebAssembly optionnel qui demande une préversion d’`@emnapi/core` incompatible avec son runtime WASM. Le remplacement ciblé aligne `@emnapi/core` et `@emnapi/runtime` sur `2.0.0-beta.3` dans ce paquet. Le registre confirme les contraintes Angular 22, Apollo et Nest utilisées ici. [Angular](https://www.npmjs.com/package/@angular/build/v/22.3.0) · [Apollo Angular](https://www.npmjs.com/package/apollo-angular/v/14.2.0) · [Nest Apollo](https://www.npmjs.com/package/@nestjs/apollo/v/14.2.2)
+
+## Démarrage
+
+Utiliser Node.js 24.15+ de la branche 24, ou Node.js 26, pnpm et Docker Compose.
+
+```sh
+pnpm install --frozen-lockfile
+cp -n .env.example .env
+openssl rand -hex 32
+```
+
+Reporter la valeur générée dans `JWT_SECRET` dans `.env`. Ensuite, depuis la racine du projet :
+
+```sh
+docker compose up -d --wait
+pnpm run db:migrate
+pnpm run db:verify
+```
+
+Dans deux terminaux :
+
+```sh
+pnpm run dev:api
+pnpm run dev:web
+```
+
+Ouvrir [Angular](http://localhost:4200), créer un compte avec un mot de passe d’au moins 12 caractères et ajouter un projet. Le bouton « Consulter la liste REST » lit les mêmes données via REST. La documentation API est disponible dans [Swagger](http://127.0.0.1:3000/docs) et le point d’accès GraphQL est [ici](http://127.0.0.1:3000/graphql). Le proxy Angular cible le port 3000. Si le port API change, modifier aussi `apps/frontend/angular-app/proxy.conf.json`.
+
+## Structure
+
+```text
+apps/
+  backend/nest-app/       Démarrage Nest, compilation et export du schéma
+  frontend/angular-app/   Application Angular et proxy de développement
+libs/
+  backend/
+    database/             Contrat PostgreSQL, client et PrismaService
+    domain/               Règles métier et requêtes pour les projets
+    graphql/              Apollo, résolveurs Code First et DataLoader par requête
+    rest/                 Contrôleurs, validation et DTO OpenAPI
+    auth/                 Inscription, login, JWT et garde REST/GraphQL
+  frontend/
+    data-access/          Apollo Angular, opérations typées et HttpClient
+    features/             Connexion et gestion des projets
+    ui/                   Composants de présentation
+  shared/
+    types/                Contrats REST partagés
+    utils/                Normalisation partagée
+migrations/               Migration initiale Prisma 8 et instantané du contrat
+```
+
+`Member` et `Project` forment une relation un-à-plusieurs. Le serveur déduit le propriétaire du JWT et limite les listes aux 100 premiers projets du compte. DataLoader regroupe les lectures de propriétaires au sein de chaque requête GraphQL. Les mots de passe sont salés et hachés avec scrypt. Le frontend garde le JWT en mémoire avec une expiration serveur d’une heure. Un rechargement de la page termine la session côté navigateur.
+
+Le build serveur passe d’abord par `tsc` avec `emitDecoratorMetadata` pour les injections Nest, les DTO et le schéma Code First. esbuild assemble le JavaScript émis et garde les dépendances npm externes. Angular compile avec son builder `@angular/build:application`. Nx exporte le schéma GraphQL depuis les classes Nest sans démarrer le serveur, puis Code Generator produit les documents typés utilisés par Apollo Angular. Ces tâches s’exécutent sans connexion PostgreSQL lors du build.
+
+## Commandes
+
+```sh
+pnpm run build           # Builds Nest et Angular, avec génération du contrat et des types
+pnpm run codegen         # Régénère le schéma et les documents typés
+pnpm test                # Tests unitaires
+pnpm run test:e2e        # Auth, relation GraphQL, REST, isolation et OpenAPI
+```
+
+Les tests de bout en bout utilisent la base configurée par `.env` et y créent des comptes et projets de test. Utiliser la base locale de développement ou une base dédiée.
+
+Pour une évolution du modèle, modifier `libs/backend/database/src/contract.prisma`, lancer `pnpm exec prisma contract emit`, puis `pnpm exec prisma migration plan --name nom-du-changement`. Relire les opérations générées avant `pnpm run db:migrate` et `pnpm run db:verify`. Versionner les migrations, leurs instantanés et les fichiers de contrat régénérés.
