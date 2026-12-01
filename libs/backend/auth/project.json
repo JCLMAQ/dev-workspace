@@ -1,0 +1,8 @@
+{
+  "name": "backend-auth",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/auth/src",
+  "tags": [
+    "scope:backend"
+  ]
+}

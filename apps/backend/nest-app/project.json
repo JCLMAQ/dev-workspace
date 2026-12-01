@@ -1,0 +1,31 @@
+{
+  "name": "nest-app",
+  "projectType": "application",
+  "sourceRoot": "apps/backend/nest-app/src",
+  "tags": ["scope:backend"],
+  "targets": {
+    "contract": {"command": "prisma contract emit"},
+    "build": {
+      "dependsOn": ["contract"],
+      "command": "node tools/build-api.mjs",
+      "outputs": ["{workspaceRoot}/dist/apps/backend/nest-app"]
+    },
+    "schema": {
+      "dependsOn": ["build"],
+      "command": "node dist/apps/backend/nest-app/emit-schema.js"
+    },
+    "serve": {
+      "dependsOn": ["build"],
+      "continuous": true,
+      "command": "node --enable-source-maps dist/apps/backend/nest-app/main.js"
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "command": "node --test dist/apps/backend/nest-app/auth.test.js"
+    },
+    "test-e2e": {
+      "dependsOn": ["build"],
+      "command": "node --test tools/api.e2e.mjs"
+    }
+  }
+}

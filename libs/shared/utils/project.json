@@ -1,0 +1,8 @@
+{
+  "name": "shared-utils",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/utils/src",
+  "tags": [
+    "scope:shared"
+  ]
+}

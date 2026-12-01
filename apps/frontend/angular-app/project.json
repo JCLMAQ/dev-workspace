@@ -1,0 +1,22 @@
+{
+  "name": "angular-app",
+  "projectType": "application",
+  "sourceRoot": "apps/frontend/angular-app/src",
+  "tags": ["scope:frontend"],
+  "targets": {
+    "codegen": {
+      "dependsOn": [{"projects": ["nest-app"], "target": "schema"}],
+      "command": "graphql-codegen --config graphql-codegen.ts"
+    },
+    "build": {
+      "dependsOn": ["codegen"],
+      "command": "ng build angular-app",
+      "outputs": ["{workspaceRoot}/dist/apps/frontend/angular-app"]
+    },
+    "serve": {
+      "dependsOn": ["codegen"],
+      "continuous": true,
+      "command": "env -u PORT ng serve angular-app"
+    }
+  }
+}

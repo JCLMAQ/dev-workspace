@@ -1,0 +1,12 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../../..",
+    "outDir": "../../../.build/nest-app",
+    "types": ["node"],
+    "emitDecoratorMetadata": true,
+    "sourceMap": true,
+    "noEmitOnError": true
+  },
+  "include": ["src/**/*.ts", "../../../libs/backend/**/*.ts", "../../../libs/shared/**/*.ts"]
+}

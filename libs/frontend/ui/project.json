@@ -1,0 +1,8 @@
+{
+  "name": "frontend-ui",
+  "projectType": "library",
+  "sourceRoot": "libs/frontend/ui/src",
+  "tags": [
+    "scope:frontend"
+  ]
+}

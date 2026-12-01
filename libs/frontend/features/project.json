@@ -1,0 +1,8 @@
+{
+  "name": "frontend-features",
+  "projectType": "library",
+  "sourceRoot": "libs/frontend/features/src",
+  "tags": [
+    "scope:frontend"
+  ]
+}

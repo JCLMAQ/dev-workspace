@@ -1,0 +1,17 @@
+// use prisma-8
+
+model Member {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  projects     Project[]
+}
+
+model Project {
+  id      Int    @id @default(autoincrement())
+  name    String
+  ownerId Int
+  owner   Member @relation(fields: [ownerId], references: [id])
+
+  @@index([ownerId, id])
+}

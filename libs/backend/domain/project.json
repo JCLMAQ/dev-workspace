@@ -1,0 +1,8 @@
+{
+  "name": "backend-domain",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/domain/src",
+  "tags": [
+    "scope:backend"
+  ]
+}

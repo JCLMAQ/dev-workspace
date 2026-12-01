@@ -1,0 +1,8 @@
+{
+  "name": "frontend-data-access",
+  "projectType": "library",
+  "sourceRoot": "libs/frontend/data-access/src",
+  "tags": [
+    "scope:frontend"
+  ]
+}

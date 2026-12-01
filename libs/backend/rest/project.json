@@ -1,0 +1,8 @@
+{
+  "name": "backend-rest",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/rest/src",
+  "tags": [
+    "scope:backend"
+  ]
+}

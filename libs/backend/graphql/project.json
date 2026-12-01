@@ -1,0 +1,8 @@
+{
+  "name": "backend-graphql",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/graphql/src",
+  "tags": [
+    "scope:backend"
+  ]
+}
