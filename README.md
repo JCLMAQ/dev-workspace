@@ -33,7 +33,7 @@ openssl rand -hex 32
 Reporter la valeur générée dans `JWT_SECRET` dans `.env`. Ensuite, depuis la racine du projet :
 
 ```sh
-docker compose up -d --wait
+docker compose -f docker/docker-compose.yml up -d --wait
 pnpm run db:migrate
 pnpm run db:verify
 ```
