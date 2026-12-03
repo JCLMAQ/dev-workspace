@@ -8,6 +8,7 @@
   "scripts": {
     "build": "nx run-many -t build --exclude=dev-workspace",
     "test": "nx run-many -t test -p nest-app angular-app",
+    "test:integration": "nx build nest-app && dotenvx run -- node scripts/integration.mjs",
     "test:e2e": "nx run nest-app:test-e2e",
     "typecheck": "nx run-many -t typecheck",
     "lint": "nx run dev-workspace:lint",

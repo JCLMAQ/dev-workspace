@@ -100,7 +100,8 @@ Le build serveur passe d’abord par `tsc` avec `emitDecoratorMetadata` pour les
 pnpm run build           # Builds Nest et Angular, avec génération du contrat et des types
 pnpm run codegen         # Régénère le schéma et les documents typés
 pnpm test                # Tests unitaires NestJS et Angular (Vitest)
-pnpm run test:e2e        # Auth, relation GraphQL, REST, isolation et OpenAPI
+pnpm run test:integration # Compile et teste l’API via HTTP avec Node.js
+pnpm run test:e2e         # Exécute le même scénario via Nx et Vitest
 ```
 
 Les tests de bout en bout utilisent la base configurée par `.env` et y créent des comptes et projets de test. Utiliser la base locale de développement ou une base dédiée.
