@@ -9,6 +9,8 @@
     "build": "nx run-many -t build",
     "test": "nx run nest-app:test",
     "test:e2e": "nx run nest-app:test-e2e",
+    "typecheck": "nx run-many -t typecheck",
+    "lint": "nx run dev-workspace:lint",
     "dev:api": "nx serve nest-app",
     "dev:web": "nx serve angular-app",
     "db:from Empty" : "prisma migration plan --from @empty --name init",

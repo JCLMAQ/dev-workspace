@@ -5,6 +5,10 @@
   "tags": ["scope:backend"],
   "targets": {
     "contract": {"command": "prisma contract emit"},
+    "typecheck": {
+      "dependsOn": ["contract"],
+      "command": "tsc --noEmit -p apps/backend/nest-app/tsconfig.json"
+    },
     "build": {
       "dependsOn": ["contract"],
       "command": "node tools/build-api.mjs",

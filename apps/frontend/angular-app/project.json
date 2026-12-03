@@ -4,6 +4,10 @@
   "sourceRoot": "apps/frontend/angular-app/src",
   "tags": ["scope:frontend"],
   "targets": {
+    "typecheck": {
+      "dependsOn": ["codegen"],
+      "command": "ngc --noEmit -p apps/frontend/angular-app/tsconfig.json"
+    },
     "codegen": {
       "dependsOn": [{"projects": ["nest-app"], "target": "schema"}],
       "command": "graphql-codegen --config graphql-codegen.ts"
