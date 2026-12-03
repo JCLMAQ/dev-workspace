@@ -75,18 +75,21 @@ libs/
   shared/
     types/               Contrats REST partagés
     utils/               Fonctions de normalisation partagées
-prisma/                  Proposition de modèles répartis par domaine
-migrations/
-  app/                   Migration initiale, évolutions du schéma et références
-  snapshots/             Instantanés des contrats associés aux migrations
+prisma/                  Contrat Prisma 8 réparti par domaine
+  migrations/
+    app/                 Migration initiale, évolutions du schéma et références
+    snapshots/           Instantanés des contrats associés aux migrations
 docker/                  Configuration Docker Compose pour PostgreSQL
+scripts/
+  integration.mjs        Point d’entrée du test d’intégration avec Node.js
 tools/
   build-api.mjs          Compilation et assemblage de l’API
-  api.e2e.mjs            Test de bout en bout de l’API
+  api.e2e.mjs            Point d’entrée Vitest du test de bout en bout
+  api.integration.mjs    Scénario HTTP partagé par les deux commandes
 angular.json             Configuration Angular CLI et cible de tests unitaires
 graphql-codegen.ts       Configuration de la génération du client GraphQL
 nx.json                  Configuration du workspace Nx
-prisma.config.ts         Configuration Prisma 8 et chemin du contrat actif
+prisma.config.ts         Configuration Prisma 8, génération et migrations
 vitest.config.ts         Configuration des suites NestJS unitaires et e2e
 ```
 
@@ -100,10 +103,27 @@ Le build serveur passe d’abord par `tsc` avec `emitDecoratorMetadata` pour les
 pnpm run build           # Builds Nest et Angular, avec génération du contrat et des types
 pnpm run codegen         # Régénère le schéma et les documents typés
 pnpm test                # Tests unitaires NestJS et Angular (Vitest)
-pnpm run test:integration # Compile et teste l’API via HTTP avec Node.js
-pnpm run test:e2e         # Exécute le même scénario via Nx et Vitest
 ```
 
-Les tests de bout en bout utilisent la base configurée par `.env` et y créent des comptes et projets de test. Utiliser la base locale de développement ou une base dédiée.
+## Tests d’intégration de l’API
 
-Pour une évolution du modèle, modifier `libs/backend/database/src/contract.prisma`, lancer `pnpm exec prisma contract emit`, puis `pnpm exec prisma migration plan --name nom-du-changement`. Relire les opérations générées avant `pnpm run db:migrate` et `pnpm run db:verify`. Versionner les migrations, leurs instantanés et les fichiers de contrat régénérés.
+Configurer `.env` comme indiqué dans [Démarrage](#démarrage), puis démarrer PostgreSQL et appliquer les migrations. Depuis la racine du workspace, lancer la commande suivante.
+
+```sh
+pnpm run test:integration
+```
+
+La commande compile l’API NestJS, charge `.env` avec `dotenvx` et exécute le scénario avec `node:test`. Le test démarre sa propre instance de l’API sur un port local attribué automatiquement et l’arrête en fin d’exécution. `pnpm run test:e2e` exécute le même scénario via Nx et Vitest.
+
+Le scénario vérifie les comportements suivants.
+
+- Inscription et connexion, avec rejet d’une adresse e-mail invalide, d’une inscription en double et d’un mot de passe incorrect.
+- Refus des requêtes non authentifiées sur les routes de projets REST et GraphQL.
+- Création et lecture d’un projet via GraphQL, lecture du même projet via REST et isolation entre comptes.
+- Réponse de `/api/health` et disponibilité du document OpenAPI sur `/docs-json`.
+
+Chaque exécution crée des comptes et un projet qui restent dans la base PostgreSQL configurée. Utiliser la base locale de développement ou une base dédiée aux tests.
+
+## Évolution du modèle
+
+Pour une évolution du modèle, modifier les fichiers `prisma/**/*.prisma` concernés, lancer `pnpm exec prisma contract emit`, puis `pnpm exec prisma migration plan --name nom-du-changement`. Relire les opérations générées avant `pnpm run db:migrate` et `pnpm run db:verify`. Versionner les migrations et leurs instantanés sous `prisma/migrations`, ainsi que les fichiers de contrat régénérés dans `libs/backend/database/src/generated`.
