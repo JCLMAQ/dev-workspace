@@ -59,23 +59,35 @@ Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), cr�
 
 ```text
 apps/
-  backend/nest-app/       Démarrage Nest, compilation et export du schéma
-  frontend/angular-app/   Application Angular et proxy de développement
+  backend/nest-app/       Point d’entrée NestJS, export du schéma et tests d’authentification
+  frontend/angular-app/  Point d’entrée Angular, proxy et tests unitaires
 libs/
   backend/
-    database/             Contrat PostgreSQL, client et PrismaService
-    domain/               Règles métier et requêtes pour les projets
-    graphql/              Apollo, résolveurs Code First et DataLoader par requête
-    rest/                 Contrôleurs, validation et DTO OpenAPI
-    auth/                 Inscription, login, JWT et garde REST/GraphQL
+    auth/                Inscription, connexion, JWT et garde REST/GraphQL
+    database/            Contrat Prisma 8 actif, artefacts générés et PrismaService
+    domain/              Règles métier et requêtes pour les projets
+    graphql/             Résolveurs Code First, DataLoader et lecture du catalogue
+    rest/                Contrôleurs, validation et DTO OpenAPI
   frontend/
-    data-access/          Apollo Angular, opérations typées et HttpClient
-    features/             Connexion et gestion des projets
-    ui/                   Composants de présentation
+    data-access/         Clients GraphQL et REST, opérations et types générés
+    features/            Connexion et gestion des projets
+    ui/                  Composants de présentation
   shared/
-    types/                Contrats REST partagés
-    utils/                Normalisation partagée
-migrations/               Migration initiale Prisma 8 et instantané du contrat
+    types/               Contrats REST partagés
+    utils/               Fonctions de normalisation partagées
+prisma/                  Proposition de modèles répartis par domaine
+migrations/
+  app/                   Migration initiale, évolutions du schéma et références
+  snapshots/             Instantanés des contrats associés aux migrations
+docker/                  Configuration Docker Compose pour PostgreSQL
+tools/
+  build-api.mjs          Compilation et assemblage de l’API
+  api.e2e.mjs            Test de bout en bout de l’API
+angular.json             Configuration Angular CLI et cible de tests unitaires
+graphql-codegen.ts       Configuration de la génération du client GraphQL
+nx.json                  Configuration du workspace Nx
+prisma.config.ts         Configuration Prisma 8 et chemin du contrat actif
+vitest.config.ts         Configuration des suites NestJS unitaires et e2e
 ```
 
 `Member` et `Project` forment une relation un-à-plusieurs. Le serveur déduit le propriétaire du JWT et limite les listes aux 100 premiers projets du compte. DataLoader regroupe les lectures de propriétaires au sein de chaque requête GraphQL. Les mots de passe sont salés et hachés avec scrypt. Le frontend garde le JWT en mémoire avec une expiration serveur d’une heure. Un rechargement de la page termine la session côté navigateur.
