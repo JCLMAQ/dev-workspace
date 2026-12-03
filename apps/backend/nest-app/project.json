@@ -21,7 +21,7 @@
     "serve": {
       "dependsOn": ["build"],
       "continuous": true,
-      "command": "node --enable-source-maps dist/apps/backend/nest-app/main.js"
+      "command": "dotenvx run -- node --enable-source-maps dist/apps/backend/nest-app/main.js"
     },
     "test": {
       "dependsOn": ["build"],
@@ -29,7 +29,7 @@
     },
     "test-e2e": {
       "dependsOn": ["build"],
-      "command": "vitest run --project nest-e2e"
+      "command": "dotenvx run -- vitest run --project nest-e2e"
     }
   }
 }

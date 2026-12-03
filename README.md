@@ -33,10 +33,12 @@ openssl rand -hex 32
 Reporter la valeur générée dans `JWT_SECRET` dans `.env`. Ensuite, depuis la racine du projet :
 
 ```sh
-docker compose -f docker/docker-compose.yml up -d --wait
+pnpm exec dotenvx run -- docker compose -f docker/docker-compose.yml up -d --wait
 pnpm run db:migrate
 pnpm run db:verify
 ```
+
+Sur un nouveau checkout, `.env.example` fournit les valeurs initiales. Pour chiffrer les paramètres PostgreSQL avec une clé propre au workspace, lancer `pnpm exec dotenvx encrypt -k POSTGRES_PORT DATABASE_URL`. Dotenvx écrit la clé publique dans `.env` et la clé privée dans `.env.keys`, qui est ignoré par Git. Garder les deux fichiers ensemble pour le déchiffrement.
 
 Pour démarrer les deux serveurs dans le même terminal :
 
