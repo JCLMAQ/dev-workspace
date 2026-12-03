@@ -7,7 +7,10 @@ import {
 import DataLoader from 'dataloader';
 import type { Request } from 'express';
 import { AuthModule, JwtGuard, MemberId } from '../../auth/src';
+import { DatabaseModule } from '../../database/src';
 import { DomainModule, ProjectsService } from '../../domain/src';
+import { CatalogResolver } from './catalog.resolver';
+import { domainModelTypes } from './domain-models';
 
 @ObjectType('Member')
 class MemberNode {
@@ -46,9 +49,13 @@ export class ProjectsResolver {
   }
 }
 
+export const graphqlResolvers = [ProjectsResolver, CatalogResolver];
+export const graphqlBuildOptions = { orphanedTypes: domainModelTypes };
+
 @Module({
   imports: [
     AuthModule,
+    DatabaseModule,
     DomainModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
@@ -56,6 +63,7 @@ export class ProjectsResolver {
       inject: [ProjectsService],
       useFactory: (projects: ProjectsService) => ({
         autoSchemaFile: true,
+        buildSchemaOptions: graphqlBuildOptions,
         path: '/graphql',
         context: ({ req }: { req: Request }) => ({
           req,
@@ -68,6 +76,6 @@ export class ProjectsResolver {
       }),
     }),
   ],
-  providers: [ProjectsResolver],
+  providers: graphqlResolvers,
 })
 export class ApiGraphqlModule {}

@@ -10,7 +10,7 @@
     "test": "nx run nest-app:test",
     "test:e2e": "nx run nest-app:test-e2e",
     "dev:api": "nx serve nest-app",
-    "dev:web": "nx serve angular-app --port 4500",
+    "dev:web": "nx serve angular-app",
     "db:migrate": "prisma db migrate --no-advance-ref",
     "db:verify": "prisma db verify",
     "db:from Empty" : "prisma migration plan --from @empty --name init",
