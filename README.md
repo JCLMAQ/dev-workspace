@@ -38,7 +38,13 @@ pnpm run db:migrate
 pnpm run db:verify
 ```
 
-Dans deux terminaux :
+Pour démarrer les deux serveurs dans le même terminal :
+
+```sh
+pnpm run "dev:start API and Web"
+```
+
+Pour les démarrer séparément, utiliser deux terminaux :
 
 ```sh
 pnpm run dev:api
