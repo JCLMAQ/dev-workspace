@@ -16,7 +16,7 @@
     "serve": {
       "dependsOn": ["codegen"],
       "continuous": true,
-      "command": "env -u PORT ng serve angular-app"
+      "command": "dotenvx run -- sh -c 'exec ng serve angular-app --port \"${WEB_PORT:-4500}\" \"$@\"' --"
     }
   }
 }

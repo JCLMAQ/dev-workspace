@@ -7,7 +7,7 @@ import 'dotenv/config';
 
 test('authentification, relation GraphQL et lecture REST isolée par compte', { timeout: 30_000 }, async (t) => {
   const server = spawn(process.execPath, ['dist/apps/backend/nest-app/main.js'], {
-    env: { ...process.env, PORT: '0', NO_COLOR: '1' },
+    env: { ...process.env, API_PORT: '0', NO_COLOR: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   t.after(async () => {

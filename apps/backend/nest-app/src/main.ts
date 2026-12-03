@@ -15,7 +15,7 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
   const config = new DocumentBuilder().setTitle('Dev Workspace API').setVersion('1.0').addBearerAuth().build();
   SwaggerModule.setup('docs', app, () => SwaggerModule.createDocument(app, config));
-  await app.listen(Number(process.env.PORT ?? 3000), '127.0.0.1');
+  await app.listen(Number(process.env.API_PORT ?? process.env.PORT ?? 3300), '127.0.0.1');
   new Logger('Bootstrap').log('API disponible sur ' + await app.getUrl());
 }
 
