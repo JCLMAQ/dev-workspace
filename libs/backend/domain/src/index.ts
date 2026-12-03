@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, Module } from '@nestjs/common';
-import { DatabaseModule, PrismaService } from '../../database/src';
+import { DatabaseModule, PrismaService } from '@workspace/backend-database';
 
 @Injectable()
 export class ProjectsService {

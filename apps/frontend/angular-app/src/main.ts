@@ -4,8 +4,8 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { InMemoryCache } from '@apollo/client';
 import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
-import { RestApi } from '../../../../libs/frontend/data-access/src/rest/api';
-import { Workspace } from '../../../../libs/frontend/features/src/workspace';
+import { RestApi } from '@workspace/frontend-data-access/rest/api';
+import { Workspace } from '@workspace/frontend-features/workspace';
 
 const authInterceptor: HttpInterceptorFn = (request, next) => {
   const token = inject(RestApi).token();

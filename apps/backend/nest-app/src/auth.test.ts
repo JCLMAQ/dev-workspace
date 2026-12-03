@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { expect, test } from 'vitest';
-import { hashPassword, verifyPassword } from '../../../../libs/backend/auth/src';
-import { normalizeEmail } from '../../../../libs/shared/utils/src';
+import { hashPassword, verifyPassword } from '@workspace/backend-auth';
+import { normalizeEmail } from '@workspace/shared-utils';
 
 test('le mot de passe est salé et la vérification rejette un mauvais mot de passe', async () => {
   const password = 'phrase de passe locale';

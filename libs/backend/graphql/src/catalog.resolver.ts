@@ -1,5 +1,5 @@
 import { Query, Resolver } from '@nestjs/graphql';
-import { PrismaService } from '../../database/src';
+import { PrismaService } from '@workspace/backend-database';
 import {
   CategoryNode,
   LanguageNode,

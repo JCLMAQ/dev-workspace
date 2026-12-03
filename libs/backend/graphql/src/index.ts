@@ -6,9 +6,9 @@ import {
 } from '@nestjs/graphql';
 import DataLoader from 'dataloader';
 import type { Request } from 'express';
-import { AuthModule, JwtGuard, MemberId } from '../../auth/src';
-import { DatabaseModule } from '../../database/src';
-import { DomainModule, ProjectsService } from '../../domain/src';
+import { AuthModule, JwtGuard, MemberId } from '@workspace/backend-auth';
+import { DatabaseModule } from '@workspace/backend-database';
+import { DomainModule, ProjectsService } from '@workspace/backend-domain';
 import { CatalogResolver } from './catalog.resolver';
 import { domainModelTypes } from './domain-models';
 

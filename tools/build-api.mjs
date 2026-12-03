@@ -1,11 +1,19 @@
 import { execFileSync } from 'node:child_process';
 import { build } from 'esbuild';
+import tsconfig from '../tsconfig.base.json' with { type: 'json' };
 
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'apps/backend/nest-app/tsconfig.json'], {
   stdio: 'inherit',
 });
 
-const compiled = '.build/nest-app/apps/backend/nest-app/src';
+const outDir = '.build/nest-app';
+const compiled = outDir + '/apps/backend/nest-app/src';
+// TypeScript leaves path aliases in the emitted JavaScript.
+const alias = Object.fromEntries(
+  Object.entries(tsconfig.compilerOptions.paths)
+    .filter(([, [source]]) => /^\.\/libs\/(backend|shared)\//.test(source))
+    .map(([name, [source]]) => [name, './' + outDir + '/' + source.slice(2, -3) + '.js']),
+);
 await build({
   entryPoints: {
     main: compiled + '/main.js',
@@ -14,6 +22,7 @@ await build({
   },
   outdir: 'dist/apps/backend/nest-app',
   bundle: true,
+  alias,
   packages: 'external',
   platform: 'node',
   format: 'esm',

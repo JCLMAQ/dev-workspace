@@ -7,9 +7,9 @@ import {
 import { GqlExecutionContext } from '@nestjs/graphql';
 import { JwtModule, JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
-import { DatabaseModule, PrismaService } from '../../database/src';
-import type { Credentials, Session } from '../../../shared/types/src';
-import { normalizeEmail } from '../../../shared/utils/src';
+import { DatabaseModule, PrismaService } from '@workspace/backend-database';
+import type { Credentials, Session } from '@workspace/shared-types';
+import { normalizeEmail } from '@workspace/shared-utils';
 
 const derive = promisify(scrypt);
 

@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { expect, test } from 'vitest';
-import { RestApi } from '../../../../libs/frontend/data-access/src/rest/api';
+import { RestApi } from '@workspace/frontend-data-access/rest/api';
 
 test('mémorise le jeton de connexion puis l’efface à la déconnexion', () => {
   TestBed.configureTestingModule({

@@ -32,7 +32,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "buildTarget": "angular-app:build:development",
-            "proxyConfig": "apps/frontend/angular-app/proxy.conf.cjs"
+            "proxyConfig": "apps/frontend/angular-app/proxy.conf.mjs"
           }
         }
       }

@@ -3,8 +3,8 @@ import 'dotenv/config';
 import { Logger, Module, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ApiGraphqlModule } from '../../../../libs/backend/graphql/src';
-import { ApiRestModule } from '../../../../libs/backend/rest/src';
+import { ApiGraphqlModule } from '@workspace/backend-graphql';
+import { ApiRestModule } from '@workspace/backend-rest';
 
 @Module({ imports: [ApiGraphqlModule, ApiRestModule] })
 class AppModule {}

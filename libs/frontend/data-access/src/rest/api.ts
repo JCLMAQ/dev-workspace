@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
-import type { Credentials, ProjectSummary, Session } from '../../../../shared/types/src';
+import type { Credentials, ProjectSummary, Session } from '@workspace/shared-types';
 
 @Injectable({ providedIn: 'root' })
 export class RestApi {

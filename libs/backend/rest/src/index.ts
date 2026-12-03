@@ -3,9 +3,9 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsEmail, IsString, Length, MaxLength } from 'class-validator';
-import { AuthModule, AuthService, JwtGuard, MemberId } from '../../auth/src';
-import { DomainModule, ProjectsService } from '../../domain/src';
-import type { Credentials, ProjectSummary, Session } from '../../../shared/types/src';
+import { AuthModule, AuthService, JwtGuard, MemberId } from '@workspace/backend-auth';
+import { DomainModule, ProjectsService } from '@workspace/backend-domain';
+import type { Credentials, ProjectSummary, Session } from '@workspace/shared-types';
 
 class CredentialsBody implements Credentials {
   @ApiProperty({ format: 'email', maxLength: 254 })

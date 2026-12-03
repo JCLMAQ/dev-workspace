@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { NestFactory } from '@nestjs/core';
 import { GraphQLSchemaBuilderModule, GraphQLSchemaFactory } from '@nestjs/graphql';
 import { printSchema } from 'graphql';
-import { graphqlBuildOptions, graphqlResolvers } from '../../../../libs/backend/graphql/src';
+import { graphqlBuildOptions, graphqlResolvers } from '@workspace/backend-graphql';
 
 const app = await NestFactory.createApplicationContext(GraphQLSchemaBuilderModule, { logger: false });
 try {

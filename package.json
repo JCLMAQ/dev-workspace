@@ -6,7 +6,7 @@
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "build": "nx run-many -t build",
+    "build": "nx run-many -t build --exclude=dev-workspace",
     "test": "nx run-many -t test -p nest-app angular-app",
     "test:e2e": "nx run nest-app:test-e2e",
     "typecheck": "nx run-many -t typecheck",

@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ProjectsApi, type ProjectsQuery } from '../../data-access/src/graphql/api';
-import { RestApi } from '../../data-access/src/rest/api';
-import { Panel } from '../../ui/src/panel';
-import type { ProjectSummary } from '../../../shared/types/src';
+import { ProjectsApi, type ProjectsQuery } from '@workspace/frontend-data-access/graphql/api';
+import { RestApi } from '@workspace/frontend-data-access/rest/api';
+import { Panel } from '@workspace/frontend-ui/panel';
+import type { ProjectSummary } from '@workspace/shared-types';
 
 @Component({
   selector: 'workspace-app',
