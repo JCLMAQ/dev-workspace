@@ -10,7 +10,7 @@
     "test": "nx run-many -t test -p nest-app angular-app",
     "test:integration": "nx build nest-app && dotenvx run -- node scripts/integration.mjs",
     "test:e2e": "nx run nest-app:test-e2e",
-    "typecheck": "nx run-many -t typecheck",
+    "typecheck": "nx run dev-workspace:typecheck",
     "lint": "nx run dev-workspace:lint",
     "dev:start Api and Web": "dotenvx run -- nx run-many -t serve --projects=nest-app,angular-app --parallel=2",
     "dev:api": "nx serve nest-app",
@@ -82,6 +82,15 @@
   },
   "nx": {
     "targets": {
+      "typecheck": {
+        "executor": "nx:noop",
+        "dependsOn": [
+          {
+            "target": "typecheck",
+            "projects": ["angular-app", "nest-app"]
+          }
+        ]
+      },
       "lint": {
         "executor": "nx:run-commands",
         "options": {
