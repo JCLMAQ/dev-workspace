@@ -17,6 +17,9 @@
       "command": "ng build angular-app",
       "outputs": ["{workspaceRoot}/dist/apps/frontend/angular-app"]
     },
+    "test": {
+      "command": "ng test angular-app --watch=false"
+    },
     "serve": {
       "dependsOn": ["codegen"],
       "continuous": true,

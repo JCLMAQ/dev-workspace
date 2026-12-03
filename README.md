@@ -81,7 +81,7 @@ Le build serveur passe d’abord par `tsc` avec `emitDecoratorMetadata` pour les
 ```sh
 pnpm run build           # Builds Nest et Angular, avec génération du contrat et des types
 pnpm run codegen         # Régénère le schéma et les documents typés
-pnpm test                # Tests unitaires
+pnpm test                # Tests unitaires NestJS et Angular (Vitest)
 pnpm run test:e2e        # Auth, relation GraphQL, REST, isolation et OpenAPI
 ```
 

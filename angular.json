@@ -21,6 +21,13 @@
             "development": {"optimization": false, "sourceMap": true}
           }
         },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "angular-app:build:development",
+            "runner": "vitest"
+          }
+        },
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {

@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import 'dotenv/config';
 
-test('authentification, relation GraphQL et lecture REST isolée par compte', { timeout: 30_000 }, async (t) => {
+test('authentification, relation GraphQL et lecture REST isolée par compte', { timeout: 30_000 }, async ({ onTestFinished, signal }) => {
   const server = spawn(process.execPath, ['dist/apps/backend/nest-app/main.js'], {
     env: { ...process.env, API_PORT: '0', NO_COLOR: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  t.after(async () => {
-    if (server.exitCode === null && server.signalCode === null) {
+  onTestFinished(async () => {
+    if (server.pid && server.exitCode === null && server.signalCode === null) {
       const exit = once(server, 'exit');
       server.kill();
       await exit;
@@ -29,7 +29,7 @@ test('authentification, relation GraphQL et lecture REST isolée par compte', { 
     server.stderr.on('data', capture);
     server.once('error', reject);
     server.once('exit', (code) => reject(new Error('Nest a quitté (' + code + ')\n' + log)));
-    t.signal.addEventListener('abort', () => reject(t.signal.reason), { once: true });
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
   });
 
   async function request(path, payload, token) {
@@ -40,7 +40,7 @@ test('authentification, relation GraphQL et lecture REST isolée par compte', { 
         ...(token && { authorization: 'Bearer ' + token }),
       },
       body: payload === undefined ? undefined : JSON.stringify(payload),
-      signal: t.signal,
+      signal,
     });
     return { status: response.status, body: await response.json() };
   }

@@ -25,11 +25,11 @@
     },
     "test": {
       "dependsOn": ["build"],
-      "command": "node --test dist/apps/backend/nest-app/auth.test.js"
+      "command": "vitest run --project nest-unit"
     },
     "test-e2e": {
       "dependsOn": ["build"],
-      "command": "node --test tools/api.e2e.mjs"
+      "command": "vitest run --project nest-e2e"
     }
   }
 }
