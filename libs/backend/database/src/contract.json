@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "AccountValidation": {
       "model": "AccountValidation",
@@ -7767,26 +7767,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Comment_postId_idx_a7a72715"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "postId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Comment"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Post"
-                  }
-                },
-                {
-                  "index": {
                     "name": "Comment_authorId_idx_e47547ed"
                   },
                   "onDelete": "cascade",
@@ -7803,6 +7783,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "User"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Comment_postId_idx_a7a72715"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "postId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Comment"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Post"
                   }
                 }
               ],
@@ -8193,32 +8193,12 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "File_ownerId_idx_e2d0c1ef"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "ownerId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "File"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "File_uploadedById_idx_b92fad21"
+                    "name": "File_commentId_idx_b5a4f615"
                   },
                   "onDelete": "setNull",
                   "source": {
                     "columns": [
-                      "uploadedById"
+                      "commentId"
                     ],
                     "namespaceId": "public",
                     "tableName": "File"
@@ -8228,7 +8208,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "Comment"
                   }
                 },
                 {
@@ -8253,6 +8233,26 @@
                 },
                 {
                   "index": {
+                    "name": "File_ownerId_idx_e2d0c1ef"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "ownerId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "File"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                },
+                {
+                  "index": {
                     "name": "File_postId_idx_a7a72715"
                   },
                   "onDelete": "setNull",
@@ -8269,26 +8269,6 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Post"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "File_storyId_idx_cd452158"
-                  },
-                  "onDelete": "setNull",
-                  "source": {
-                    "columns": [
-                      "storyId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "File"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Story"
                   }
                 },
                 {
@@ -8313,12 +8293,12 @@
                 },
                 {
                   "index": {
-                    "name": "File_commentId_idx_b5a4f615"
+                    "name": "File_storyId_idx_cd452158"
                   },
                   "onDelete": "setNull",
                   "source": {
                     "columns": [
-                      "commentId"
+                      "storyId"
                     ],
                     "namespaceId": "public",
                     "tableName": "File"
@@ -8328,7 +8308,27 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Comment"
+                    "tableName": "Story"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "File_uploadedById_idx_b92fad21"
+                  },
+                  "onDelete": "setNull",
+                  "source": {
+                    "columns": [
+                      "uploadedById"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "File"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -8557,25 +8557,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Group_ownerId_idx_e2d0c1ef"
-                  },
-                  "source": {
-                    "columns": [
-                      "ownerId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Group"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "Group_orgId_idx_c5e5aabe"
                   },
                   "source": {
@@ -8591,6 +8572,25 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Organization"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Group_ownerId_idx_e2d0c1ef"
+                  },
+                  "source": {
+                    "columns": [
+                      "ownerId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Group"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -8818,12 +8818,12 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Image_uploadedById_idx_b92fad21"
+                    "name": "Image_associatedUserId_idx_55e66850"
                   },
                   "onDelete": "setNull",
                   "source": {
                     "columns": [
-                      "uploadedById"
+                      "associatedUserId"
                     ],
                     "namespaceId": "public",
                     "tableName": "Image"
@@ -8878,26 +8878,6 @@
                 },
                 {
                   "index": {
-                    "name": "Image_associatedUserId_idx_55e66850"
-                  },
-                  "onDelete": "setNull",
-                  "source": {
-                    "columns": [
-                      "associatedUserId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Image"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "Image_profileUserId_idx_1e609fd7"
                   },
                   "onDelete": "setNull",
@@ -8934,6 +8914,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Story"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Image_uploadedById_idx_b92fad21"
+                  },
+                  "onDelete": "setNull",
+                  "source": {
+                    "columns": [
+                      "uploadedById"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Image"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -9756,26 +9756,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Post_ownerId_idx_e2d0c1ef"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "ownerId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Post"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "Post_orgId_idx_c5e5aabe"
                   },
                   "onDelete": "cascade",
@@ -9792,6 +9772,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Organization"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Post_ownerId_idx_e2d0c1ef"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "ownerId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Post"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -10040,12 +10040,12 @@
               "uniques": [
                 {
                   "columns": [
-                    "userId"
+                    "tokenId"
                   ]
                 },
                 {
                   "columns": [
-                    "tokenId"
+                    "userId"
                   ]
                 }
               ]
@@ -10502,25 +10502,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "TagValue_tagCategoriesId_idx_88b86b0f"
-                  },
-                  "source": {
-                    "columns": [
-                      "tagCategoriesId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "TagValue"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "TagCategories"
-                  }
-                },
-                {
-                  "index": {
                     "name": "TagValue_mainTag_idx_3c19dc13"
                   },
                   "onDelete": "setNull",
@@ -10538,6 +10519,25 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "TagValue"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "TagValue_tagCategoriesId_idx_88b86b0f"
+                  },
+                  "source": {
+                    "columns": [
+                      "tagCategoriesId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "TagValue"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "TagCategories"
                   }
                 }
               ],
@@ -10691,12 +10691,13 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Task_ownerId_idx_e2d0c1ef"
+                    "name": "Task_mainTask_idx_9dee897f"
                   },
-                  "onDelete": "cascade",
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
-                      "ownerId"
+                      "mainTask"
                     ],
                     "namespaceId": "public",
                     "tableName": "Task"
@@ -10706,7 +10707,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "Task"
                   }
                 },
                 {
@@ -10731,13 +10732,12 @@
                 },
                 {
                   "index": {
-                    "name": "Task_mainTask_idx_9dee897f"
+                    "name": "Task_ownerId_idx_e2d0c1ef"
                   },
-                  "onDelete": "setNull",
-                  "onUpdate": "cascade",
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "mainTask"
+                      "ownerId"
                     ],
                     "namespaceId": "public",
                     "tableName": "Task"
@@ -10747,7 +10747,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Task"
+                    "tableName": "User"
                   }
                 },
                 {
@@ -10927,12 +10927,13 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Todo_ownerId_idx_e2d0c1ef"
+                    "name": "Todo_mainTodo_idx_abc441cd"
                   },
-                  "onDelete": "cascade",
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
-                      "ownerId"
+                      "mainTodo"
                     ],
                     "namespaceId": "public",
                     "tableName": "Todo"
@@ -10942,7 +10943,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "Todo"
                   }
                 },
                 {
@@ -10967,13 +10968,12 @@
                 },
                 {
                   "index": {
-                    "name": "Todo_mainTodo_idx_abc441cd"
+                    "name": "Todo_ownerId_idx_e2d0c1ef"
                   },
-                  "onDelete": "setNull",
-                  "onUpdate": "cascade",
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "mainTodo"
+                      "ownerId"
                     ],
                     "namespaceId": "public",
                     "tableName": "Todo"
@@ -10983,7 +10983,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Todo"
+                    "tableName": "User"
                   }
                 }
               ],
@@ -11164,12 +11164,12 @@
               "uniques": [
                 {
                   "columns": [
-                    "tokenId"
+                    "emailToken"
                   ]
                 },
                 {
                   "columns": [
-                    "emailToken"
+                    "tokenId"
                   ]
                 }
               ]
@@ -11209,26 +11209,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Translation_wordId_idx_123c525a"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "wordId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Translation"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Word"
-                  }
-                },
-                {
-                  "index": {
                     "name": "Translation_languageId_idx_7aa66047"
                   },
                   "onDelete": "cascade",
@@ -11245,6 +11225,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Language"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Translation_wordId_idx_123c525a"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "wordId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Translation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Word"
                   }
                 }
               ],
@@ -11578,6 +11578,25 @@
               "foreignKeys": [
                 {
                   "index": {
+                    "name": "User_groupId_idx_e2fb5578"
+                  },
+                  "source": {
+                    "columns": [
+                      "groupId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Group"
+                  }
+                },
+                {
+                  "index": {
                     "name": "User_languageId_idx_7aa66047"
                   },
                   "source": {
@@ -11612,25 +11631,6 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "User_groupId_idx_e2fb5578"
-                  },
-                  "source": {
-                    "columns": [
-                      "groupId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Group"
                   }
                 }
               ],
@@ -11705,11 +11705,11 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "UserFollowerLink_user_id_idx_6c952402"
+                    "name": "UserFollowerLink_follower_id_idx_e343d705"
                   },
                   "source": {
                     "columns": [
-                      "user_id"
+                      "follower_id"
                     ],
                     "namespaceId": "public",
                     "tableName": "UserFollowerLink"
@@ -11724,11 +11724,11 @@
                 },
                 {
                   "index": {
-                    "name": "UserFollowerLink_follower_id_idx_e343d705"
+                    "name": "UserFollowerLink_user_id_idx_6c952402"
                   },
                   "source": {
                     "columns": [
-                      "follower_id"
+                      "user_id"
                     ],
                     "namespaceId": "public",
                     "tableName": "UserFollowerLink"
@@ -11800,26 +11800,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "UserPostLikeLink_user_id_idx_6c952402"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "user_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "UserPostLikeLink"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "UserPostLikeLink_post_id_idx_865a6df2"
                   },
                   "onDelete": "cascade",
@@ -11836,6 +11816,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Post"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "UserPostLikeLink_user_id_idx_6c952402"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "UserPostLikeLink"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -12010,25 +12010,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "UserTaskLink_userId_idx_a489d58a"
-                  },
-                  "source": {
-                    "columns": [
-                      "userId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "UserTaskLink"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "UserTaskLink_taskId_idx_4965c936"
                   },
                   "source": {
@@ -12044,6 +12025,25 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Task"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "UserTaskLink_userId_idx_a489d58a"
+                  },
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "UserTaskLink"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -12128,27 +12128,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "UserTodoLink_userId_idx_a489d58a"
-                  },
-                  "onDelete": "cascade",
-                  "onUpdate": "cascade",
-                  "source": {
-                    "columns": [
-                      "userId"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "UserTodoLink"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "User"
-                  }
-                },
-                {
-                  "index": {
                     "name": "UserTodoLink_todoId_idx_6e8c4480"
                   },
                   "onDelete": "cascade",
@@ -12166,6 +12145,27 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "Todo"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "UserTodoLink_userId_idx_a489d58a"
+                  },
+                  "onDelete": "cascade",
+                  "onUpdate": "cascade",
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "UserTodoLink"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
                   }
                 }
               ],
@@ -12400,10 +12400,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0de833283f6b11ff633ecb52fa6f701273b498c74a4fc0c12bc3c19584f73354"
+    "storageHash": "cfca75963ac0f808c1df1c6d185c70235d715cff8a487b8c9d5e4aeb55f55e76"
   },
   "execution": {
-    "executionHash": "d4174b6ff0837304461efd1bf06ab28689a22c7058f1f37ac7d0832ecd1dd0e5",
+    "executionHash": "00eea284a16aaa64bb83309f9c5a197f3614c9e14a9e824ff1c2dcdcab7f29d2",
     "mutations": {
       "defaults": [
         {
@@ -13720,37 +13720,28 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {

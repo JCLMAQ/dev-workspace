@@ -7,4 +7,14 @@ allowBuilds:
   msgpackr-extract: true
   nx: true
 minimumReleaseAgeExclude:
-  - '@apollo/server@5.5.3'
+  - '@apollo/server@5.5.3 || 5.5.4'
+  - '@apollo/client@4.3.9'
+  - '@prisma/composer-cli@0.41.2'
+  - '@prisma/composer-prisma-cloud@0.41.2'
+  - '@prisma/composer@0.41.2'
+  - '@prisma/orm-family-sql@8.0.0-rc.28'
+  - '@prisma/orm-framework@8.0.0-rc.28'
+  - '@prisma/orm-postgres@8.0.0-rc.28'
+  - '@prisma/orm-target-postgres@8.0.0-rc.28'
+  - '@prisma/orm-toolchain@8.0.0-rc.28'
+  - prisma@8.0.0-rc.39
