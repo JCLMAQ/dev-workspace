@@ -3,6 +3,7 @@ import 'dotenv/config';
 import { definePrismaConfig } from 'prisma/config';
 
 export default definePrismaConfig({
+  skills: { agents: ['agents'] },
   orm: defineConfig({
     contract: './prisma/**/*.prisma',
     output: './libs/backend/database/src/generated',
