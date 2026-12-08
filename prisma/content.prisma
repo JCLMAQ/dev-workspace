@@ -1,87 +1,90 @@
 // use prisma-8
-model Post {
-  id        String             @id() @onCreate(uuid(7))
-  numSeq    Int                @default(autoincrement())
-  createdAt DateTime           @onCreate(now())
-  updatedAt DateTime           @onCreate(now()) @onUpdate(now())
-  published Boolean            @default(true)
-  deletedAt DateTime?
-  isPublic  Boolean            @default(false)
-  owner     User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  ownerId   String
-  org       Organization?      @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  orgId     String?
-  orderPost Int?
-  title     String
-  content   String?
-  Comments  Comment[]
-  LikedBys  UserPostLikeLink[]
-  Images    Image[]            @relation("PostImages")
-  Files     File[]             @relation("PostFiles")
-}
 
-model Category {
-  id            String    @id() @onCreate(uuid(7))
-  numSeq        Int       @default(autoincrement())
-  createdAt     DateTime  @onCreate(now())
-  updatedAt     DateTime  @onCreate(now()) @onUpdate(now())
-  published     Boolean?  @default(false)
-  isPublic      Boolean?  @default(true)
-  deletedAt     DateTime?
-  orderCategory Int
-  name          String
-}
+  // Models and types
 
-model Comment {
-  id           String    @id() @onCreate(uuid(7))
-  numSeq       Int       @default(autoincrement())
-  createdAt    DateTime  @onCreate(now())
-  updatedAt    DateTime  @onCreate(now()) @onUpdate(now())
-  published    Boolean?  @default(false)
-  isPublic     Boolean?  @default(true)
-  deletedAt    DateTime?
-  orderComment Int
-  content      String?
-  post         Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
-  postId       String
-  author       User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  authorId     String
-  Files        File[]    @relation("CommentFiles")
-}
+  model Post {
+    id         String             @id() @onCreate(uuid(7))
+    numSeq     Int                @default(autoincrement())
+    createdAt  DateTime           @onCreate(now())
+    updatedAt  DateTime           @onUpdate(now()) 
+    published  Boolean            @default(true)
+    deletedAt  DateTime?         
+    isPublic   Boolean            @default(false)
+    owner      User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    ownerId    String
+    org        Organization?      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+    orgId      String?
+    orderPost  Int?
+    title      String
+    content    String?
+    Comments   Comment[]
+    LikedBys   UserPostLikeLink[]
+    Images     Image[]            @relation("PostImages")
+    Files      File[]             @relation("PostFiles")
+  }
 
-model UserFollowerLink {
-  user_id     String
-  user        User     @relation("followers", fields: [user_id], references: [id])
-  follower_id String
-  follower    User     @relation("followings", fields: [follower_id], references: [id])
-  createdAt   DateTime @onCreate(now())
-  updatedAt   DateTime @onCreate(now()) @onUpdate(now())
+  model Category {
+    id            String    @id() @onCreate(uuid(7))
+    numSeq        Int       @default(autoincrement())
+    createdAt     DateTime  @onCreate(now())
+    updatedAt     DateTime  @onUpdate(now())
+    published     Boolean?  @default(false)
+    isPublic      Boolean?  @default(true)
+    deletedAt     DateTime? 
+    orderCategory Int
+    name          String
+  }
 
-  @@id([user_id, follower_id])
-}
+  model Comment {
+    id           String    @id() @onCreate(uuid(7))
+    numSeq       Int       @default(autoincrement())
+    createdAt    DateTime  @onCreate(now())
+    updatedAt    DateTime  @onUpdate(now())
+    published    Boolean?  @default(false)
+    isPublic     Boolean?  @default(true)
+    deletedAt    DateTime? 
+    orderComment Int
+    content      String?
+    post         Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+    postId       String
+    author       User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+    authorId     String
+    Files        File[]    @relation("CommentFiles")
+  }
 
-model UserPostLikeLink {
-  user_id   String
-  user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  post_id   String
-  post      Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
-  createdAt DateTime @onCreate(now())
-  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+  model UserFollowerLink {
+    user_id     String
+    user        User     @relation("followers", fields: [user_id], references: [id])
+    follower_id String
+    follower    User     @relation("followings", fields: [follower_id], references: [id])
+    createdAt   DateTime @onCreate(now())
+    updatedAt   DateTime @onUpdate(now())
 
-  @@id([user_id, post_id])
-}
+    @@id([user_id, follower_id])
+  }
 
-model Story {
-  id        String    @id() @onCreate(uuid(7))
-  numSeq    Int       @default(autoincrement())
-  createdAt DateTime  @onCreate(now())
-  updatedAt DateTime  @onCreate(now()) @onUpdate(now())
-  published Boolean?  @default(false)
-  isPublic  Boolean?  @default(true)
-  deletedAt DateTime?
-  caption   String
-  user_id   String
-  user      User      @relation(fields: [user_id], references: [id])
-  Images    Image[]   @relation("StoryImages")
-  Files     File[]    @relation("StoryFiles")
-}
+  model UserPostLikeLink {
+    user_id   String
+    user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    post_id   String
+    post      Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
+    createdAt DateTime @onCreate(now())
+    updatedAt DateTime @onUpdate(now())
+
+    @@id([user_id, post_id])
+  }
+
+  model Story {
+    id        String    @id() @onCreate(uuid(7))
+    numSeq    Int       @default(autoincrement())
+    createdAt DateTime  @onCreate(now())
+    updatedAt DateTime  @onUpdate(now())
+    published Boolean?  @default(false)
+    isPublic  Boolean?  @default(true)
+    deletedAt DateTime? 
+    caption   String
+    user_id   String
+    user      User      @relation(fields: [user_id], references: [id])
+    Images    Image[]   @relation("StoryImages")
+    Files     File[]    @relation("StoryFiles")
+  }

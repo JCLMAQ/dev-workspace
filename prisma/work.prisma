@@ -1,89 +1,90 @@
 // use prisma-8
-enum TodoState {
-  CREATION
-  STANDBY
-  RUNNING
-  DONE
-}
 
 enum TaskState {
-  CREATION
-  STANDBY
-  RUNNING
-  DONE
-}
+    CREATION
+    STANDBY
+    RUNNING
+    DONE
+  }
 
-model Todo {
-  id         String         @id() @onCreate(uuid(7))
-  numSeq     Int            @default(autoincrement())
-  createdAt  DateTime       @onCreate(now())
-  updatedAt  DateTime       @onCreate(now()) @onUpdate(now())
-  published  Boolean        @default(true)
-  deletedAt  DateTime?      @map("isDeletedDT")
-  isPublic   Boolean        @default(false)
-  owner      User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  ownerId    String
-  org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  orgId      String?
-  orderTodo  Int
-  title      String
-  content    String?
-  todoState  TodoState      @default(CREATION)
-  mainTodo   Todo?          @relation("MainSubTodo", fields: [mainTodoId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  mainTodoId String?        @map("mainTodo")
-  SubTodos   Todo[]         @relation("MainSubTodo")
-  Users      UserTodoLink[]
-  Tasks      Task[]
-}
+  enum TodoState {
+    CREATION
+    STANDBY
+    RUNNING
+    DONE
+  }
 
-model UserTodoLink {
-  user       User     @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  userId     String
-  todo       Todo     @relation(fields: [todoId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  todoId     String
-  isAuthor   Boolean  @default(true)
-  isAssigned Boolean  @default(true)
-  createdAt  DateTime @onCreate(now())
-  updatedAt  DateTime @onCreate(now()) @onUpdate(now())
-  comment    String
+  model Todo {
+    id         String         @id() @onCreate(uuid(7))
+    numSeq     Int            @default(autoincrement())
+    createdAt  DateTime       @onCreate(now())
+    updatedAt  DateTime       @onUpdate(now())
+    published  Boolean        @default(true)
+    deletedAt  DateTime?      @map("isDeletedDT")
+    isPublic   Boolean        @default(false)
+    owner      User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    ownerId    String
+    org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+    orgId      String?
+    orderTodo  Int
+    title      String
+    content    String?
+    todoState  TodoState      @default(CREATION)
+    mainTodo   Todo?          @relation("MainSubTodo", fields: [mainTodoId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+    mainTodoId String?        @map("mainTodo")
+    SubTodos   Todo[]         @relation("MainSubTodo")
+    Users      UserTodoLink[]
+    Tasks      Task[]
+  }
 
-  @@id([userId, todoId])
-}
+  model UserTodoLink {
+    user       User     @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+    userId     String
+    todo       Todo     @relation(fields: [todoId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+    todoId     String
+    isAuthor   Boolean  @default(true)
+    isAssigned Boolean  @default(true)
+    createdAt  DateTime @onCreate(now())
+    updatedAt  DateTime @onUpdate(now())
+    comment    String
 
-model Task {
-  id         String         @id() @onCreate(uuid(7))
-  numSeq     Int            @default(autoincrement())
-  createdAt  DateTime       @onCreate(now())
-  updatedAt  DateTime       @onCreate(now()) @onUpdate(now())
-  published  Boolean        @default(true)
-  deletedAt  DateTime?      @map("isDeletedDT")
-  isPublic   Boolean        @default(false)
-  owner      User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  ownerId    String
-  org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  orgId      String?
-  orderTask  Int
-  title      String
-  content    String?
-  taskState  TaskState      @default(CREATION)
-  mainTask   Task?          @relation("MainSubTask", fields: [mainTaskId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  mainTaskId String?        @map("mainTask")
-  SubTasks   Task[]         @relation("MainSubTask")
-  Users      UserTaskLink[]
-  todo       Todo?          @relation(fields: [todoId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  todoId     String?
-}
+    @@id([userId, todoId])
+  }
 
-model UserTaskLink {
-  user       User     @relation(fields: [userId], references: [id])
-  userId     String
-  task       Task     @relation(fields: [taskId], references: [id])
-  taskId     String
-  isAuthor   Boolean  @default(true)
-  isAssigned Boolean  @default(true)
-  createdAt  DateTime @onCreate(now())
-  updatedAt  DateTime @onCreate(now()) @onUpdate(now())
-  comment    String
+  model Task {
+    id         String         @id() @onCreate(uuid(7))
+    numSeq     Int            @default(autoincrement())
+    createdAt  DateTime       @onCreate(now())
+    updatedAt  DateTime       @onUpdate(now())
+    published  Boolean        @default(true)
+    deletedAt  DateTime?      @map("isDeletedDT")
+    isPublic   Boolean        @default(false)
+    owner      User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    ownerId    String
+    org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+    orgId      String?
+    orderTask  Int
+    title      String
+    content    String?
+    taskState  TaskState      @default(CREATION)
+    mainTask   Task?          @relation("MainSubTask", fields: [mainTaskId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+    mainTaskId String?        @map("mainTask")
+    SubTasks   Task[]         @relation("MainSubTask")
+    Users      UserTaskLink[]
+    todo       Todo?          @relation(fields: [todoId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+    todoId     String?
+  }
 
-  @@id([userId, taskId])
-}
+  model UserTaskLink {
+    user       User     @relation(fields: [userId], references: [id])
+    userId     String
+    task       Task     @relation(fields: [taskId], references: [id])
+    taskId     String
+    isAuthor   Boolean  @default(true)
+    isAssigned Boolean  @default(true)
+    createdAt  DateTime @onCreate(now())
+    updatedAt  DateTime @onUpdate(now())
+    comment    String
+
+    @@id([userId, taskId])
+  }

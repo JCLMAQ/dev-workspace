@@ -1,4 +1,5 @@
 // use prisma-8
+
 enum Gender {
   MALE
   FEMELE
@@ -56,81 +57,89 @@ enum TokenType {
   REFREZH
 }
 
+
+// model User {
+//   id    Int    @id @default(autoincrement())
+//   email String @unique
+//   name  String
+// }
+
+
 model User {
-  id                    String             @id() @onCreate(uuid(7))
+  id                    String    @id() @onCreate(uuid(7))
   name                  String
-  numSeq                Int                @default(autoincrement())
-  createdAt             DateTime           @onCreate(now())
-  updatedAt             DateTime           @onCreate(now()) @onUpdate(now())
-  published             Boolean?           @default(false)
-  isPublic              Boolean?           @default(true)
-  deletedAt             DateTime?          @map("isDeletedDT")
-  email                 String             @unique()
+  numSeq                Int       @default(autoincrement())
+  createdAt             DateTime  @onCreate(now())
+  updatedAt             DateTime  @onCreate(now()) @onUpdate(now())
+  published             Boolean?  @default(false)
+  isPublic              Boolean?  @default(true)
+  deletedAt             DateTime? @map("isDeletedDT")
+  email                 String    @unique()
   lastName              String?
   firstName             String?
   title                 Title?
   nickName              String?
-  Gender                Gender?            @default(UNKNOWN)
+  Gender                Gender?   @default(UNKNOWN)
   social                PlainJson?
-  Language              Language?          @relation(fields: [languageId], references: [id])
+  Language              Language? @relation(fields: [languageId], references: [id])
   languageId            Int?
   photoUrl              String?
   dateOfBirth           DateTime?
-  hasEmergencyContact   Boolean            @default(false)
+  hasEmergencyContact   Boolean   @default(false)
   emergencyContactName  String?
   emergencyContactPhone String?
 
-  position              Position?          @default(Individual)
-  preference            PlainJson?
-  jobTitle              String?
+  position   Position? @default(Individual)
+  preference PlainJson?
+  jobTitle   String?
 
-  isValidated           DateTime?
-  isSuspended           DateTime?
+  isValidated DateTime?
+  isSuspended DateTime?
 
-  Address               Address[]
-  Phones                Phone[]
-  manager               User?              @relation("ManagerTeams", fields: [managerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  managerId             String?
-  Team                  User[]             @relation("ManagerTeams")
-  Groups                Group[]            @relation("GroupOwner")
-  Posts                 Post[]
-  Comments              Comment[]
-  Stories               Story[]
-  Todo                  UserTodoLink[]
-  TodosAuthor           Todo[]
-  Tasks                 UserTaskLink[]
-  TasksAuthor           Task[]
+  Address     Address[]
+  Phones      Phone[]
+  manager     User?          @relation("ManagerTeams", fields: [managerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  managerId   String?
+  Team        User[]         @relation("ManagerTeams")
+  Groups      Group[]        @relation("GroupOwner")
+  Posts       Post[]
+  Comments    Comment[]
+  Stories     Story[]
+  Todo        UserTodoLink[]
+  TodosAuthor Todo[]
+  Tasks       UserTaskLink[]
+  TasksAuthor Task[]
 
   // File relations
-  ownedFiles            File[]             @relation("FilesOwned")
-  uploadedFiles         File[]             @relation("FilesUploaded")
-  profileFiles          File[]             @relation("UserProfileFiles")
+  ownedFiles    File[] @relation("FilesOwned")
+  uploadedFiles File[] @relation("FilesUploaded")
+  profileFiles  File[] @relation("UserProfileFiles")
 
-  ChangesLogs           ChangesTracking[]
-  Roles                 Role[]             @default([])
-  Permissions           PermissionClaim[]  @default([])
-  Tokens                Token[]
-  ApiKeys               ApiKey[]
-  isTfaEnable           Boolean            @default(false)
-  tfaSecret             String?
-  userSecret            UserSecret?
-  Followers             UserFollowerLink[] @relation("followers")
-  Followings            UserFollowerLink[] @relation("followings")
-  posts_liked           UserPostLikeLink[]
-  passWordFaker         String?
+  ChangesLogs   ChangesTracking[]
+  Roles         Role[]            @default([])
+  Permissions   PermissionClaim[] @default([])
+  Tokens        Token[]
+  ApiKeys       ApiKey[]
+  isTfaEnable   Boolean            @default(false)
+  tfaSecret     String?
+  userSecret    UserSecret?
+  Followers     UserFollowerLink[] @relation("followers")
+  Followings    UserFollowerLink[] @relation("followings")
+  posts_liked   UserPostLikeLink[]
+  passWordFaker String?
 
   // Image relations
-  associatedImages      Image[]            @relation("UserAssociatedImages")
-  uploadedImages        Image[]            @relation("ImageUploads")
-  profileImages         Image[]            @relation("UserProfileImages")
-  group                 Group?             @relation(fields: [groupId], references: [id])
-  groupId               Int?
+  associatedImages Image[] @relation("UserAssociatedImages")
+  uploadedImages   Image[] @relation("ImageUploads")
+  profileImages    Image[] @relation("UserProfileImages")
+  group            Group?  @relation(fields: [groupId], references: [id])
+  groupId          Int?
 }
 
 model Phone {
   id          Int        @id() @default(autoincrement())
   createdAt   DateTime   @onCreate(now())
-  updatedAt   DateTime   @onCreate(now()) @onUpdate(now())
+  updatedAt   DateTime   @onUpdate(now())
   user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId      String
   countryCode String
@@ -144,7 +153,7 @@ model Phone {
 model Address {
   id          Int          @id() @default(autoincrement())
   createdAt   DateTime     @onCreate(now())
-  updatedAt   DateTime     @onCreate(now()) @onUpdate(now())
+  updatedAt   DateTime     @onUpdate(now())
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId      String
   street      String
@@ -162,7 +171,7 @@ model Address {
 model UserSecret {
   id        Int      @id() @default(autoincrement())
   createdAt DateTime @onCreate(now())
-  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+  updatedAt DateTime @onUpdate(now())
   user      User     @relation(fields: [userId], references: [email], onDelete: Cascade)
   userId    String   @unique()
   pwdHash   String?
@@ -173,7 +182,7 @@ model UserSecret {
 model Profile {
   id           Int       @id() @default(autoincrement())
   createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt    DateTime  @onUpdate(now())
   published    Boolean   @default(true)
   isPublic     Boolean   @default(true)
   deletedAt    DateTime? @map("isDeletedDT")
@@ -184,7 +193,7 @@ model Profile {
 model RefreshToken {
   id        Int       @id() @default(autoincrement())
   createdAt DateTime  @onCreate(now())
-  updatedAt DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt DateTime  @onUpdate(now())
   published Boolean   @default(true)
   isPublic  Boolean   @default(true)
   deletedAt DateTime? @map("isDeletedDT")
@@ -195,7 +204,7 @@ model RefreshToken {
 model ApiKey {
   id        Int       @id() @default(autoincrement())
   createdAt DateTime  @onCreate(now())
-  updatedAt DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt DateTime  @onUpdate(now())
   published Boolean   @default(true)
   isPublic  Boolean   @default(true)
   deletedAt DateTime? @map("isDeletedDT")
@@ -208,7 +217,7 @@ model ApiKey {
 model Scope {
   id        Int       @id() @default(autoincrement())
   createdAt DateTime  @onCreate(now())
-  updatedAt DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt DateTime  @onUpdate(now())
   published Boolean   @default(true)
   isPublic  Boolean   @default(true)
   deletedAt DateTime? @map("isDeletedDT")
@@ -218,7 +227,7 @@ model Scope {
 model Token {
   id         Int       @id() @default(autoincrement())
   createdAt  DateTime  @onCreate(now())
-  updatedAt  DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt  DateTime  @onUpdate(now())
   published  Boolean   @default(true)
   isPublic   Boolean   @default(true)
   deletedAt  DateTime? @map("isDeletedDT")
@@ -235,7 +244,7 @@ model AccountValidation {
   id          String    @id() @onCreate(uuid(7))
   numSeq      Int       @default(autoincrement())
   createdAt   DateTime  @onCreate(now())
-  updatedAt   DateTime  @onCreate(now()) @onUpdate(now())
+  updatedAt   DateTime  @onUpdate(now())
   published   Boolean?  @default(false)
   isPublic    Boolean?  @default(true)
   deletedAt   DateTime? @map("isDeletedDT")

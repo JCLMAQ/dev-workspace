@@ -1,158 +1,159 @@
 // use prisma-8
-model File {
-  id               String        @id @onCreate(uuid())
-  numSeq           Int           @default(autoincrement())
-  createdAt        DateTime      @onCreate(now())
-  updatedAt        DateTime      @onCreate(now()) @onUpdate(now())
-  published        Boolean       @default(true)
-  isPublic         Boolean       @default(false)
-  deletedAt        DateTime?     @map("isDeletedDT")
 
-  // File identification and metadata
-  filename         String // Current filename in storage
-  originalName     String // Original filename as uploaded
-  mimeType         String // MIME type (application/pdf, text/plain, etc.)
-  fileSize         Int // Size in bytes
-  extension        String? // File extension (.pdf, .doc, .txt, etc.)
-  encoding         String? // File encoding (UTF-8, etc.)
+  model File {
+    id        String    @id @onCreate(uuid())
+    numSeq    Int       @default(autoincrement())
+    createdAt DateTime  @onCreate(now())
+    updatedAt DateTime  @onUpdate(now())
+    published Boolean   @default(true)
+    isPublic  Boolean   @default(false)
+    deletedAt DateTime? @map("isDeletedDT")
 
-  // Storage information
-  storageType      String        @default("local") // 'local', 's3', 'azure', 'gcs', etc.
-  storagePath      String? // Path where file is stored
-  storageUrl       String? // Public URL if available
-  bucketName       String? // Bucket/container name for cloud storage
-  storageName      String?       @unique // Unique storage identifier
+    // File identification and metadata
+    filename     String // Current filename in storage
+    originalName String // Original filename as uploaded
+    mimeType     String // MIME type (application/pdf, text/plain, etc.)
+    fileSize     Int // Size in bytes
+    extension    String? // File extension (.pdf, .doc, .txt, etc.)
+    encoding     String? // File encoding (UTF-8, etc.)
 
-  // Binary data storage (for database storage mode)
-  binaryData       Bytes? // File content stored as binary data in database
+    // Storage information
+    storageType String  @default("local") // 'local', 's3', 'azure', 'gcs', etc.
+    storagePath String? // Path where file is stored
+    storageUrl  String? // Public URL if available
+    bucketName  String? // Bucket/container name for cloud storage
+    storageName String? @unique // Unique storage identifier
 
-  // File categorization and metadata
-  category         String? // Document category (pdf, document, spreadsheet, etc.)
-  tags             String[]      @default([]) // Array of tags for categorization
+    // Binary data storage (for database storage mode)
+    binaryData Bytes? // File content stored as binary data in database
 
-  description      String? // File description
-  version          String?       @default("1.0") // File version
+    // File categorization and metadata
+    category String? // Document category (pdf, document, spreadsheet, etc.)
+    tags     String[]   @default([]) // Array of tags for categorization
 
-  // File processing and validation
-  checksum         String? // File checksum for integrity
-  isProcessed      Boolean       @default(false) // Whether file has been processed
-  processingStatus String?       @default("pending") // processing, completed, failed
-  virusScanStatus  String?       @default("pending") // clean, infected, scanning, failed
-  ocrText          String? // Extracted text content (for searchable documents)
+    description String? // File description
+    version     String? @default("1.0") // File version
 
-  // Access control and permissions
-  isPublicDownload Boolean       @default(false) // Whether file can be downloaded publicly
-  downloadCount    Int           @default(0) // Number of times file was downloaded
-  lastAccessedAt   DateTime? // Last time file was accessed
-  expiresAt        DateTime? // Expiration date for temporary files
-  isArchived       DateTime? // Archive timestamp
+    // File processing and validation
+    checksum         String? // File checksum for integrity
+    isProcessed      Boolean @default(false) // Whether file has been processed
+    processingStatus String? @default("pending") // processing, completed, failed
+    virusScanStatus  String? @default("pending") // clean, infected, scanning, failed
+    ocrText          String? // Extracted text content (for searchable documents)
 
-  // Associations - owner and uploader
-  owner            User          @relation("FilesOwned", fields: [ownerId], references: [id], onDelete: Cascade)
-  ownerId          String
-  uploadedBy       User?         @relation("FilesUploaded", fields: [uploadedById], references: [id], onDelete: SetNull)
-  uploadedById     String?
+    // Access control and permissions
+    isPublicDownload Boolean   @default(false) // Whether file can be downloaded publicly
+    downloadCount    Int       @default(0) // Number of times file was downloaded
+    lastAccessedAt   DateTime? // Last time file was accessed
+    expiresAt        DateTime? // Expiration date for temporary files
+    isArchived       DateTime? // Archive timestamp
 
-  // Organization association
-  org              Organization? @relation("OrganizationFiles", fields: [orgId], references: [id], onDelete: Cascade)
-  orgId            String?
+    // Associations - owner and uploader
+    owner        User    @relation("FilesOwned", fields: [ownerId], references: [id], onDelete: Cascade)
+    ownerId      String
+    uploadedBy   User?   @relation("FilesUploaded", fields: [uploadedById], references: [id], onDelete: SetNull)
+    uploadedById String?
 
-  // Groups association (many-to-many)
+    // Organization association
+    org   Organization? @relation("OrganizationFiles", fields: [orgId], references: [id], onDelete: Cascade)
+    orgId String?
 
-  // Post association (documents attached to posts)
-  post             Post?         @relation("PostFiles", fields: [postId], references: [id], onDelete: SetNull)
-  postId           String?
+    // Groups association (many-to-many)
 
-  // Story association (files attached to stories)
-  story            Story?        @relation("StoryFiles", fields: [storyId], references: [id], onDelete: SetNull)
-  storyId          String?
+    // Post association (documents attached to posts)
+    post   Post?   @relation("PostFiles", fields: [postId], references: [id], onDelete: SetNull)
+    postId String?
 
-  // User association (profile documents, CV, etc.)
-  profileUser      User?         @relation("UserProfileFiles", fields: [profileUserId], references: [id], onDelete: SetNull)
-  profileUserId    String?
+    // Story association (files attached to stories)
+    story   Story?  @relation("StoryFiles", fields: [storyId], references: [id], onDelete: SetNull)
+    storyId String?
 
-  // Comment association (files attached to comments)
-  comment          Comment?      @relation("CommentFiles", fields: [commentId], references: [id], onDelete: SetNull)
-  commentId        String?
+    // User association (profile documents, CV, etc.)
+    profileUser   User?   @relation("UserProfileFiles", fields: [profileUserId], references: [id], onDelete: SetNull)
+    profileUserId String?
 
-  // Indexing for performance
-  @@index([ownerId])
-  @@index([uploadedById])
-  @@index([orgId])
-  @@index([createdAt])
-  @@index([mimeType])
-  @@index([category])
-  @@index([deletedAt])
-  @@index([checksum])
-  @@index([processingStatus])
-  @@index([virusScanStatus])
-  @@index([tags])
-}
+    // Comment association (files attached to comments)
+    comment   Comment? @relation("CommentFiles", fields: [commentId], references: [id], onDelete: SetNull)
+    commentId String?
 
-model Image {
-  id               String        @id() @onCreate(uuid(7))
-  numSeq           Int           @default(autoincrement())
-  createdAt        DateTime      @onCreate(now())
-  updatedAt        DateTime      @onCreate(now()) @onUpdate(now())
-  published        Boolean       @default(true)
-  isPublic         Boolean       @default(true)
-  deletedAt        DateTime?     @map("isDeletedDT")
+    // Indexing for performance
+    @@index([ownerId])
+    @@index([uploadedById])
+    @@index([orgId])
+    @@index([createdAt])
+    @@index([mimeType])
+    @@index([category])
+    @@index([deletedAt])
+    @@index([checksum])
+    @@index([processingStatus])
+    @@index([virusScanStatus])
+    @@index([tags])
+  }
 
-  // Image metadata
-  filename         String
-  originalName     String
-  mimeType         String
-  fileSize         Int // Size in bytes
-  width            Int? // Image width in pixels
-  height           Int? // Image height in pixels
+  model Image {
+    id        String    @id() @onCreate(uuid(7))
+    numSeq    Int       @default(autoincrement())
+    createdAt DateTime  @onCreate(now())
+    updatedAt DateTime  @onUpdate(now())
+    published Boolean   @default(true)
+    isPublic  Boolean   @default(true)
+    deletedAt DateTime? @map("isDeletedDT")
 
-  // Storage information
-  storageType      String        @default("local") // "local", "s3", "cloudinary", etc.
-  storagePath      String? // Local file path or cloud storage path
-  storageUrl       String? // Public URL to access the image
-  bucketName       String? // For cloud storage (S3, GCS, etc.)
+    // Image metadata
+    filename     String
+    originalName String
+    mimeType     String
+    fileSize     Int // Size in bytes
+    width        Int? // Image width in pixels
+    height       Int? // Image height in pixels
 
-  // Image processing
-  isProcessed      Boolean       @default(false)
-  thumbnailUrl     String? // URL for thumbnail version
-  variants         PlainJson? // Store different image variants (sizes, formats)
+    // Storage information
+    storageType String  @default("local") // "local", "s3", "cloudinary", etc.
+    storagePath String? // Local file path or cloud storage path
+    storageUrl  String? // Public URL to access the image
+    bucketName  String? // For cloud storage (S3, GCS, etc.)
 
-  // Image classification and tagging
-  tags             String[] // Array of tags for categorization
-  altText          String? // Alt text for accessibility
-  description      String? // Image description
+    // Image processing
+    isProcessed  Boolean @default(false)
+    thumbnailUrl String? // URL for thumbnail version
+    variants     PlainJson? // Store different image variants (sizes, formats)
 
-  // Relations and associations
-  uploadedBy       User?         @relation("ImageUploads", fields: [uploadedById], references: [id], onDelete: SetNull)
-  uploadedById     String?
+    // Image classification and tagging
+    tags        String[] // Array of tags for categorization
+    altText     String? // Alt text for accessibility
+    description String? // Image description
 
-  sequence         Int           @default(0) // Order in a collection
+    // Relations and associations
+    uploadedBy   User?   @relation("ImageUploads", fields: [uploadedById], references: [id], onDelete: SetNull)
+    uploadedById String?
 
-  // Organization context
-  org              Organization? @relation("OrgImages", fields: [orgId], references: [id], onDelete: SetNull)
-  orgId            String?
+    sequence Int @default(0) // Order in a collection
 
-  // Post association
-  post             Post?         @relation("PostImages", fields: [postId], references: [id], onDelete: SetNull)
-  postId           String?
+    // Organization context
+    org   Organization? @relation("OrgImages", fields: [orgId], references: [id], onDelete: SetNull)
+    orgId String?
 
-  // User association independent of profile images
-  associatedUser   User?         @relation("UserAssociatedImages", fields: [associatedUserId], references: [id], onDelete: SetNull)
-  associatedUserId String?
+    // Post association
+    post   Post?   @relation("PostImages", fields: [postId], references: [id], onDelete: SetNull)
+    postId String?
 
-  // User profile association (for profile pictures, etc.)
-  profileUser      User?         @relation("UserProfileImages", fields: [profileUserId], references: [id], onDelete: SetNull)
-  profileUserId    String?
+    // User association independent of profile images
+    associatedUser   User?   @relation("UserAssociatedImages", fields: [associatedUserId], references: [id], onDelete: SetNull)
+    associatedUserId String?
 
-  // Story association
-  story            Story?        @relation("StoryImages", fields: [storyId], references: [id], onDelete: SetNull)
-  storyId          String?
+    // User profile association (for profile pictures, etc.)
+    profileUser   User?   @relation("UserProfileImages", fields: [profileUserId], references: [id], onDelete: SetNull)
+    profileUserId String?
 
-  // Indexing for performance
-  @@index([uploadedById])
-  @@index([associatedUserId])
-  @@index([orgId])
-  @@index([createdAt])
-  @@index([mimeType])
-  @@index([deletedAt])
-}
+    // Story association
+    story   Story?  @relation("StoryImages", fields: [storyId], references: [id], onDelete: SetNull)
+    storyId String?
+
+    // Indexing for performance
+    @@index([uploadedById])
+    @@index([associatedUserId])
+    @@index([orgId])
+    @@index([createdAt])
+    @@index([mimeType])
+    @@index([deletedAt])
+  }
