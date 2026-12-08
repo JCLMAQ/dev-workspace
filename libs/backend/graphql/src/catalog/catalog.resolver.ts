@@ -8,7 +8,7 @@ import {
   StoryNode,
   TagValueNode,
   WordNode,
-} from './domain-models';
+} from '../models/domain-models';
 
 const publicContent = { published: true, isPublic: true, deletedAt: null };
 
