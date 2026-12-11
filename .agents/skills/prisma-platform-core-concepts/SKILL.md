@@ -2,7 +2,7 @@
 name: prisma-platform-core-concepts
 metadata:
   library: "prisma"
-  library_version: "8.0.0-rc.39"
+  library_version: "8.0.0-rc.42"
   version: 2026.9.2
 description: >-
   Use when hosting, deploying, or operating an app on the Prisma Platform:
@@ -105,7 +105,10 @@ export default definePrismaConfig({
 
 `dev` reads the `composer` section and nothing else; what goes in it belongs
 to `prisma-composer-core-concepts`. `deploy` reads the `composer` section
-when a file declares one. When none does, `deploy` deploys the folder as one
+when a file declares one. The `deploy` key, the section's new name, needs the
+Composer release that names it; with that release installed, `composer` is
+still read, and a file that sets both is refused with `CONFIG.SECTION_TWICE`.
+When no file declares the section, `deploy` deploys the folder as one
 Service and reads the `service` section (see below). A separate
 `prisma-composer.config.ts` is no longer read, and the old setup is refused,
 never silently ignored: `CONFIG.SECTION_MISSING` when no loaded
@@ -260,7 +263,8 @@ Service needs with `prisma project env add`. The generated files and a copy
 of what is uploaded go to `.prisma/deploy/`, which git ignores. A failed
 install, a failed build and a missing start stop the deploy before anything
 is created: `DEPLOY.SERVICE_INSTALL_FAILED`, `DEPLOY.SERVICE_BUILD_FAILED`,
-`DEPLOY.SERVICE_NO_START`.
+`DEPLOY.SERVICE_NO_START`. A member of a workspace (monorepo) cannot be
+deployed as a Service yet: `DEPLOY.SERVICE_FILES_OUTSIDE_FOLDER`.
 
 ## Services and versions
 

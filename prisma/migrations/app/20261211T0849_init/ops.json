@@ -1,5 +1,22 @@
 [
   {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
     "id": "table.AccountValidation",
     "label": "Create table \"AccountValidation\"",
     "summary": "Creates table \"AccountValidation\"",
@@ -588,6 +605,55 @@
     ]
   },
   {
+    "id": "table.Member",
+    "label": "Create table \"Member\"",
+    "summary": "Creates table \"Member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Member\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Member\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Member\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Member\"",
+        "sql": "CREATE TABLE \"public\".\"Member\" (\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"passwordHash\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Member\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Member\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Member\""
+        }
+      }
+    ]
+  },
+  {
     "id": "table.OrgDomain",
     "label": "Create table \"OrgDomain\"",
     "summary": "Creates table \"OrgDomain\"",
@@ -926,6 +992,55 @@
         "expectation": {
           "expects": "present",
           "object": "table \"Profile\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Project",
+    "label": "Create table \"Project\"",
+    "summary": "Creates table \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Project\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Project\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Project\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Project\"",
+        "sql": "CREATE TABLE \"public\".\"Project\" (\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"ownerId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Project\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Project\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Project\""
         }
       }
     ]
@@ -2004,6 +2119,54 @@
     ]
   },
   {
+    "id": "unique.Member.Member_email_key",
+    "label": "Add unique constraint on \"Member\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Member_email_key",
+        "table": "Member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Member_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Member_email_key",
+          "public",
+          "\"public\".\"Member\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Member_email_key\" on \"Member\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Member_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"Member\" ADD CONSTRAINT \"Member_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Member_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Member_email_key",
+          "public",
+          "\"public\".\"Member\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
     "id": "unique.Organization.Organization_name_key",
     "label": "Add unique constraint on \"Organization\" (name)",
     "operationClass": "additive",
@@ -2047,54 +2210,6 @@
           "\"public\".\"Organization\"",
           "u",
           "[\"name\"]"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "unique.RefreshToken.RefreshToken_userId_key",
-    "label": "Add unique constraint on \"RefreshToken\" (userId)",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "unique",
-        "name": "RefreshToken_userId_key",
-        "table": "RefreshToken"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure constraint \"RefreshToken_userId_key\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "RefreshToken_userId_key",
-          "public",
-          "\"public\".\"RefreshToken\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "constraint \"RefreshToken_userId_key\" on \"RefreshToken\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add unique constraint \"RefreshToken_userId_key\"",
-        "sql": "ALTER TABLE \"public\".\"RefreshToken\" ADD CONSTRAINT \"RefreshToken_userId_key\" UNIQUE (\"userId\")"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify unique constraint \"RefreshToken_userId_key\" exists on (userId)",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
-        "params": [
-          "RefreshToken_userId_key",
-          "public",
-          "\"public\".\"RefreshToken\"",
-          "u",
-          "[\"userId\"]"
         ]
       }
     ]
@@ -2148,6 +2263,54 @@
     ]
   },
   {
+    "id": "unique.RefreshToken.RefreshToken_userId_key",
+    "label": "Add unique constraint on \"RefreshToken\" (userId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "RefreshToken_userId_key",
+        "table": "RefreshToken"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"RefreshToken_userId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RefreshToken_userId_key",
+          "public",
+          "\"public\".\"RefreshToken\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"RefreshToken_userId_key\" on \"RefreshToken\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"RefreshToken_userId_key\"",
+        "sql": "ALTER TABLE \"public\".\"RefreshToken\" ADD CONSTRAINT \"RefreshToken_userId_key\" UNIQUE (\"userId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"RefreshToken_userId_key\" exists on (userId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "RefreshToken_userId_key",
+          "public",
+          "\"public\".\"RefreshToken\"",
+          "u",
+          "[\"userId\"]"
+        ]
+      }
+    ]
+  },
+  {
     "id": "unique.TagValue.TagValue_name_key",
     "label": "Add unique constraint on \"TagValue\" (name)",
     "operationClass": "additive",
@@ -2196,54 +2359,6 @@
     ]
   },
   {
-    "id": "unique.Token.Token_tokenId_key",
-    "label": "Add unique constraint on \"Token\" (tokenId)",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "unique",
-        "name": "Token_tokenId_key",
-        "table": "Token"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure constraint \"Token_tokenId_key\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Token_tokenId_key",
-          "public",
-          "\"public\".\"Token\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "constraint \"Token_tokenId_key\" on \"Token\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add unique constraint \"Token_tokenId_key\"",
-        "sql": "ALTER TABLE \"public\".\"Token\" ADD CONSTRAINT \"Token_tokenId_key\" UNIQUE (\"tokenId\")"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify unique constraint \"Token_tokenId_key\" exists on (tokenId)",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
-        "params": [
-          "Token_tokenId_key",
-          "public",
-          "\"public\".\"Token\"",
-          "u",
-          "[\"tokenId\"]"
-        ]
-      }
-    ]
-  },
-  {
     "id": "unique.Token.Token_emailToken_key",
     "label": "Add unique constraint on \"Token\" (emailToken)",
     "operationClass": "additive",
@@ -2287,6 +2402,54 @@
           "\"public\".\"Token\"",
           "u",
           "[\"emailToken\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Token.Token_tokenId_key",
+    "label": "Add unique constraint on \"Token\" (tokenId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Token_tokenId_key",
+        "table": "Token"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Token_tokenId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Token_tokenId_key",
+          "public",
+          "\"public\".\"Token\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Token_tokenId_key\" on \"Token\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Token_tokenId_key\"",
+        "sql": "ALTER TABLE \"public\".\"Token\" ADD CONSTRAINT \"Token_tokenId_key\" UNIQUE (\"tokenId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Token_tokenId_key\" exists on (tokenId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Token_tokenId_key",
+          "public",
+          "\"public\".\"Token\"",
+          "u",
+          "[\"tokenId\"]"
         ]
       }
     ]
@@ -4308,6 +4471,102 @@
     ]
   },
   {
+    "id": "index.Project.Project_ownerId_id_idx_ff12573b",
+    "label": "Create index \"Project_ownerId_id_idx_ff12573b\" on \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Project_ownerId_id_idx_ff12573b",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Project_ownerId_id_idx_ff12573b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Project_ownerId_id_idx_ff12573b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Project_ownerId_id_idx_ff12573b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Project_ownerId_id_idx_ff12573b\"",
+        "sql": "CREATE INDEX \"Project_ownerId_id_idx_ff12573b\" ON \"public\".\"Project\" (\"ownerId\", \"id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Project_ownerId_id_idx_ff12573b\" exists on \"Project\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Project_ownerId_id_idx_ff12573b\"",
+          "i",
+          "I",
+          "\"public\".\"Project\"",
+          "btree",
+          "[\"ownerId\",\"id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Project.Project_ownerId_idx_e2d0c1ef",
+    "label": "Create index \"Project_ownerId_idx_e2d0c1ef\" on \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Project_ownerId_idx_e2d0c1ef",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Project_ownerId_idx_e2d0c1ef\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Project_ownerId_idx_e2d0c1ef\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Project_ownerId_idx_e2d0c1ef\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Project_ownerId_idx_e2d0c1ef\"",
+        "sql": "CREATE INDEX \"Project_ownerId_idx_e2d0c1ef\" ON \"public\".\"Project\" (\"ownerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Project_ownerId_idx_e2d0c1ef\" exists on \"Project\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Project_ownerId_idx_e2d0c1ef\"",
+          "i",
+          "I",
+          "\"public\".\"Project\"",
+          "btree",
+          "[\"ownerId\"]"
+        ]
+      }
+    ]
+  },
+  {
     "id": "index.Story.Story_user_id_idx_6c952402",
     "label": "Create index \"Story_user_id_idx_6c952402\" on \"Story\"",
     "operationClass": "additive",
@@ -5712,58 +5971,6 @@
     ]
   },
   {
-    "id": "foreignKey.Comment.Comment_postId_fkey",
-    "label": "Add foreign key \"Comment_postId_fkey\" on \"Comment\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "Comment_postId_fkey",
-        "table": "Comment"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"Comment_postId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Comment_postId_fkey",
-          "public",
-          "\"public\".\"Comment\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"Comment_postId_fkey\" on \"Comment\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"Comment_postId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Comment\"\nADD CONSTRAINT \"Comment_postId_fkey\"\nFOREIGN KEY (\"postId\")\nREFERENCES \"public\".\"Post\" (\"id\")\nON DELETE CASCADE"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"Comment_postId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "Comment_postId_fkey",
-          "public",
-          "\"public\".\"Comment\"",
-          "f",
-          "[\"postId\"]",
-          "\"public\".\"Post\"",
-          "[\"id\"]",
-          "c",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
     "id": "foreignKey.Comment.Comment_authorId_fkey",
     "label": "Add foreign key \"Comment_authorId_fkey\" on \"Comment\"",
     "operationClass": "additive",
@@ -5816,50 +6023,50 @@
     ]
   },
   {
-    "id": "foreignKey.File.File_ownerId_fkey",
-    "label": "Add foreign key \"File_ownerId_fkey\" on \"File\"",
+    "id": "foreignKey.Comment.Comment_postId_fkey",
+    "label": "Add foreign key \"Comment_postId_fkey\" on \"Comment\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "File_ownerId_fkey",
-        "table": "File"
+        "name": "Comment_postId_fkey",
+        "table": "Comment"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"File_ownerId_fkey\" does not exist",
+        "description": "ensure FK \"Comment_postId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "File_ownerId_fkey",
+          "Comment_postId_fkey",
           "public",
-          "\"public\".\"File\""
+          "\"public\".\"Comment\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"File_ownerId_fkey\" on \"File\""
+          "object": "FK \"Comment_postId_fkey\" on \"Comment\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"File_ownerId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+        "description": "add FK \"Comment_postId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Comment\"\nADD CONSTRAINT \"Comment_postId_fkey\"\nFOREIGN KEY (\"postId\")\nREFERENCES \"public\".\"Post\" (\"id\")\nON DELETE CASCADE"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"File_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"Comment_postId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "File_ownerId_fkey",
+          "Comment_postId_fkey",
           "public",
-          "\"public\".\"File\"",
+          "\"public\".\"Comment\"",
           "f",
-          "[\"ownerId\"]",
-          "\"public\".\"User\"",
+          "[\"postId\"]",
+          "\"public\".\"Post\"",
           "[\"id\"]",
           "c",
           "a"
@@ -5868,50 +6075,50 @@
     ]
   },
   {
-    "id": "foreignKey.File.File_uploadedById_fkey",
-    "label": "Add foreign key \"File_uploadedById_fkey\" on \"File\"",
+    "id": "foreignKey.File.File_commentId_fkey",
+    "label": "Add foreign key \"File_commentId_fkey\" on \"File\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "File_uploadedById_fkey",
+        "name": "File_commentId_fkey",
         "table": "File"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"File_uploadedById_fkey\" does not exist",
+        "description": "ensure FK \"File_commentId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "File_uploadedById_fkey",
+          "File_commentId_fkey",
           "public",
           "\"public\".\"File\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"File_uploadedById_fkey\" on \"File\""
+          "object": "FK \"File_commentId_fkey\" on \"File\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"File_uploadedById_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_uploadedById_fkey\"\nFOREIGN KEY (\"uploadedById\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
+        "description": "add FK \"File_commentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_commentId_fkey\"\nFOREIGN KEY (\"commentId\")\nREFERENCES \"public\".\"Comment\" (\"id\")\nON DELETE SET NULL"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"File_uploadedById_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"File_commentId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "File_uploadedById_fkey",
+          "File_commentId_fkey",
           "public",
           "\"public\".\"File\"",
           "f",
-          "[\"uploadedById\"]",
-          "\"public\".\"User\"",
+          "[\"commentId\"]",
+          "\"public\".\"Comment\"",
           "[\"id\"]",
           "n",
           "a"
@@ -5972,6 +6179,58 @@
     ]
   },
   {
+    "id": "foreignKey.File.File_ownerId_fkey",
+    "label": "Add foreign key \"File_ownerId_fkey\" on \"File\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "File_ownerId_fkey",
+        "table": "File"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"File_ownerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "File_ownerId_fkey",
+          "public",
+          "\"public\".\"File\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"File_ownerId_fkey\" on \"File\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"File_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"File_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "File_ownerId_fkey",
+          "public",
+          "\"public\".\"File\"",
+          "f",
+          "[\"ownerId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foreignKey.File.File_postId_fkey",
     "label": "Add foreign key \"File_postId_fkey\" on \"File\"",
     "operationClass": "additive",
@@ -6016,58 +6275,6 @@
           "f",
           "[\"postId\"]",
           "\"public\".\"Post\"",
-          "[\"id\"]",
-          "n",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foreignKey.File.File_storyId_fkey",
-    "label": "Add foreign key \"File_storyId_fkey\" on \"File\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "File_storyId_fkey",
-        "table": "File"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"File_storyId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "File_storyId_fkey",
-          "public",
-          "\"public\".\"File\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"File_storyId_fkey\" on \"File\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"File_storyId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_storyId_fkey\"\nFOREIGN KEY (\"storyId\")\nREFERENCES \"public\".\"Story\" (\"id\")\nON DELETE SET NULL"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"File_storyId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "File_storyId_fkey",
-          "public",
-          "\"public\".\"File\"",
-          "f",
-          "[\"storyId\"]",
-          "\"public\".\"Story\"",
           "[\"id\"]",
           "n",
           "a"
@@ -6128,50 +6335,50 @@
     ]
   },
   {
-    "id": "foreignKey.File.File_commentId_fkey",
-    "label": "Add foreign key \"File_commentId_fkey\" on \"File\"",
+    "id": "foreignKey.File.File_storyId_fkey",
+    "label": "Add foreign key \"File_storyId_fkey\" on \"File\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "File_commentId_fkey",
+        "name": "File_storyId_fkey",
         "table": "File"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"File_commentId_fkey\" does not exist",
+        "description": "ensure FK \"File_storyId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "File_commentId_fkey",
+          "File_storyId_fkey",
           "public",
           "\"public\".\"File\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"File_commentId_fkey\" on \"File\""
+          "object": "FK \"File_storyId_fkey\" on \"File\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"File_commentId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_commentId_fkey\"\nFOREIGN KEY (\"commentId\")\nREFERENCES \"public\".\"Comment\" (\"id\")\nON DELETE SET NULL"
+        "description": "add FK \"File_storyId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_storyId_fkey\"\nFOREIGN KEY (\"storyId\")\nREFERENCES \"public\".\"Story\" (\"id\")\nON DELETE SET NULL"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"File_commentId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"File_storyId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "File_commentId_fkey",
+          "File_storyId_fkey",
           "public",
           "\"public\".\"File\"",
           "f",
-          "[\"commentId\"]",
-          "\"public\".\"Comment\"",
+          "[\"storyId\"]",
+          "\"public\".\"Story\"",
           "[\"id\"]",
           "n",
           "a"
@@ -6180,52 +6387,52 @@
     ]
   },
   {
-    "id": "foreignKey.Group.Group_ownerId_fkey",
-    "label": "Add foreign key \"Group_ownerId_fkey\" on \"Group\"",
+    "id": "foreignKey.File.File_uploadedById_fkey",
+    "label": "Add foreign key \"File_uploadedById_fkey\" on \"File\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "Group_ownerId_fkey",
-        "table": "Group"
+        "name": "File_uploadedById_fkey",
+        "table": "File"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"Group_ownerId_fkey\" does not exist",
+        "description": "ensure FK \"File_uploadedById_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "Group_ownerId_fkey",
+          "File_uploadedById_fkey",
           "public",
-          "\"public\".\"Group\""
+          "\"public\".\"File\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"Group_ownerId_fkey\" on \"Group\""
+          "object": "FK \"File_uploadedById_fkey\" on \"File\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"Group_ownerId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Group\"\nADD CONSTRAINT \"Group_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+        "description": "add FK \"File_uploadedById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"File\"\nADD CONSTRAINT \"File_uploadedById_fkey\"\nFOREIGN KEY (\"uploadedById\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"Group_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"File_uploadedById_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "Group_ownerId_fkey",
+          "File_uploadedById_fkey",
           "public",
-          "\"public\".\"Group\"",
+          "\"public\".\"File\"",
           "f",
-          "[\"ownerId\"]",
+          "[\"uploadedById\"]",
           "\"public\".\"User\"",
           "[\"id\"]",
-          "a",
+          "n",
           "a"
         ]
       }
@@ -6284,49 +6491,101 @@
     ]
   },
   {
-    "id": "foreignKey.Image.Image_uploadedById_fkey",
-    "label": "Add foreign key \"Image_uploadedById_fkey\" on \"Image\"",
+    "id": "foreignKey.Group.Group_ownerId_fkey",
+    "label": "Add foreign key \"Group_ownerId_fkey\" on \"Group\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "Image_uploadedById_fkey",
-        "table": "Image"
+        "name": "Group_ownerId_fkey",
+        "table": "Group"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"Image_uploadedById_fkey\" does not exist",
+        "description": "ensure FK \"Group_ownerId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "Image_uploadedById_fkey",
+          "Group_ownerId_fkey",
           "public",
-          "\"public\".\"Image\""
+          "\"public\".\"Group\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"Image_uploadedById_fkey\" on \"Image\""
+          "object": "FK \"Group_ownerId_fkey\" on \"Group\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"Image_uploadedById_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Image\"\nADD CONSTRAINT \"Image_uploadedById_fkey\"\nFOREIGN KEY (\"uploadedById\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
+        "description": "add FK \"Group_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Group\"\nADD CONSTRAINT \"Group_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"Image_uploadedById_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"Group_ownerId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "Image_uploadedById_fkey",
+          "Group_ownerId_fkey",
+          "public",
+          "\"public\".\"Group\"",
+          "f",
+          "[\"ownerId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Image.Image_associatedUserId_fkey",
+    "label": "Add foreign key \"Image_associatedUserId_fkey\" on \"Image\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Image_associatedUserId_fkey",
+        "table": "Image"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Image_associatedUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Image_associatedUserId_fkey",
+          "public",
+          "\"public\".\"Image\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Image_associatedUserId_fkey\" on \"Image\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Image_associatedUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Image\"\nADD CONSTRAINT \"Image_associatedUserId_fkey\"\nFOREIGN KEY (\"associatedUserId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Image_associatedUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Image_associatedUserId_fkey",
           "public",
           "\"public\".\"Image\"",
           "f",
-          "[\"uploadedById\"]",
+          "[\"associatedUserId\"]",
           "\"public\".\"User\"",
           "[\"id\"]",
           "n",
@@ -6440,58 +6699,6 @@
     ]
   },
   {
-    "id": "foreignKey.Image.Image_associatedUserId_fkey",
-    "label": "Add foreign key \"Image_associatedUserId_fkey\" on \"Image\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "Image_associatedUserId_fkey",
-        "table": "Image"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"Image_associatedUserId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Image_associatedUserId_fkey",
-          "public",
-          "\"public\".\"Image\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"Image_associatedUserId_fkey\" on \"Image\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"Image_associatedUserId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Image\"\nADD CONSTRAINT \"Image_associatedUserId_fkey\"\nFOREIGN KEY (\"associatedUserId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"Image_associatedUserId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "Image_associatedUserId_fkey",
-          "public",
-          "\"public\".\"Image\"",
-          "f",
-          "[\"associatedUserId\"]",
-          "\"public\".\"User\"",
-          "[\"id\"]",
-          "n",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
     "id": "foreignKey.Image.Image_profileUserId_fkey",
     "label": "Add foreign key \"Image_profileUserId_fkey\" on \"Image\"",
     "operationClass": "additive",
@@ -6588,6 +6795,58 @@
           "f",
           "[\"storyId\"]",
           "\"public\".\"Story\"",
+          "[\"id\"]",
+          "n",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Image.Image_uploadedById_fkey",
+    "label": "Add foreign key \"Image_uploadedById_fkey\" on \"Image\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Image_uploadedById_fkey",
+        "table": "Image"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Image_uploadedById_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Image_uploadedById_fkey",
+          "public",
+          "\"public\".\"Image\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Image_uploadedById_fkey\" on \"Image\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Image_uploadedById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Image\"\nADD CONSTRAINT \"Image_uploadedById_fkey\"\nFOREIGN KEY (\"uploadedById\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Image_uploadedById_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Image_uploadedById_fkey",
+          "public",
+          "\"public\".\"Image\"",
+          "f",
+          "[\"uploadedById\"]",
+          "\"public\".\"User\"",
           "[\"id\"]",
           "n",
           "a"
@@ -6856,6 +7115,58 @@
     ]
   },
   {
+    "id": "foreignKey.Post.Post_orgId_fkey",
+    "label": "Add foreign key \"Post_orgId_fkey\" on \"Post\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Post_orgId_fkey",
+        "table": "Post"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Post_orgId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Post_orgId_fkey",
+          "public",
+          "\"public\".\"Post\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Post_orgId_fkey\" on \"Post\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Post_orgId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Post\"\nADD CONSTRAINT \"Post_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Post_orgId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Post_orgId_fkey",
+          "public",
+          "\"public\".\"Post\"",
+          "f",
+          "[\"orgId\"]",
+          "\"public\".\"Organization\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foreignKey.Post.Post_ownerId_fkey",
     "label": "Add foreign key \"Post_ownerId_fkey\" on \"Post\"",
     "operationClass": "additive",
@@ -6908,52 +7219,52 @@
     ]
   },
   {
-    "id": "foreignKey.Post.Post_orgId_fkey",
-    "label": "Add foreign key \"Post_orgId_fkey\" on \"Post\"",
+    "id": "foreignKey.Project.Project_ownerId_fkey",
+    "label": "Add foreign key \"Project_ownerId_fkey\" on \"Project\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "Post_orgId_fkey",
-        "table": "Post"
+        "name": "Project_ownerId_fkey",
+        "table": "Project"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"Post_orgId_fkey\" does not exist",
+        "description": "ensure FK \"Project_ownerId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "Post_orgId_fkey",
+          "Project_ownerId_fkey",
           "public",
-          "\"public\".\"Post\""
+          "\"public\".\"Project\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"Post_orgId_fkey\" on \"Post\""
+          "object": "FK \"Project_ownerId_fkey\" on \"Project\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"Post_orgId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Post\"\nADD CONSTRAINT \"Post_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
+        "description": "add FK \"Project_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Project\"\nADD CONSTRAINT \"Project_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"Member\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"Post_orgId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"Project_ownerId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "Post_orgId_fkey",
+          "Project_ownerId_fkey",
           "public",
-          "\"public\".\"Post\"",
+          "\"public\".\"Project\"",
           "f",
-          "[\"orgId\"]",
-          "\"public\".\"Organization\"",
+          "[\"ownerId\"]",
+          "\"public\".\"Member\"",
           "[\"id\"]",
-          "c",
+          "a",
           "a"
         ]
       }
@@ -7116,58 +7427,6 @@
     ]
   },
   {
-    "id": "foreignKey.TagValue.TagValue_tagCategoriesId_fkey",
-    "label": "Add foreign key \"TagValue_tagCategoriesId_fkey\" on \"TagValue\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "TagValue_tagCategoriesId_fkey",
-        "table": "TagValue"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"TagValue_tagCategoriesId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "TagValue_tagCategoriesId_fkey",
-          "public",
-          "\"public\".\"TagValue\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"TagValue_tagCategoriesId_fkey\" on \"TagValue\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"TagValue_tagCategoriesId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"TagValue\"\nADD CONSTRAINT \"TagValue_tagCategoriesId_fkey\"\nFOREIGN KEY (\"tagCategoriesId\")\nREFERENCES \"public\".\"TagCategories\" (\"id\")"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"TagValue_tagCategoriesId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "TagValue_tagCategoriesId_fkey",
-          "public",
-          "\"public\".\"TagValue\"",
-          "f",
-          "[\"tagCategoriesId\"]",
-          "\"public\".\"TagCategories\"",
-          "[\"id\"]",
-          "a",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
     "id": "foreignKey.TagValue.TagValue_mainTag_fkey",
     "label": "Add foreign key \"TagValue_mainTag_fkey\" on \"TagValue\"",
     "operationClass": "additive",
@@ -7220,104 +7479,52 @@
     ]
   },
   {
-    "id": "foreignKey.Task.Task_ownerId_fkey",
-    "label": "Add foreign key \"Task_ownerId_fkey\" on \"Task\"",
+    "id": "foreignKey.TagValue.TagValue_tagCategoriesId_fkey",
+    "label": "Add foreign key \"TagValue_tagCategoriesId_fkey\" on \"TagValue\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "Task_ownerId_fkey",
-        "table": "Task"
+        "name": "TagValue_tagCategoriesId_fkey",
+        "table": "TagValue"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"Task_ownerId_fkey\" does not exist",
+        "description": "ensure FK \"TagValue_tagCategoriesId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "Task_ownerId_fkey",
+          "TagValue_tagCategoriesId_fkey",
           "public",
-          "\"public\".\"Task\""
+          "\"public\".\"TagValue\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"Task_ownerId_fkey\" on \"Task\""
+          "object": "FK \"TagValue_tagCategoriesId_fkey\" on \"TagValue\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"Task_ownerId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Task\"\nADD CONSTRAINT \"Task_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+        "description": "add FK \"TagValue_tagCategoriesId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"TagValue\"\nADD CONSTRAINT \"TagValue_tagCategoriesId_fkey\"\nFOREIGN KEY (\"tagCategoriesId\")\nREFERENCES \"public\".\"TagCategories\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"Task_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"TagValue_tagCategoriesId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "Task_ownerId_fkey",
+          "TagValue_tagCategoriesId_fkey",
           "public",
-          "\"public\".\"Task\"",
+          "\"public\".\"TagValue\"",
           "f",
-          "[\"ownerId\"]",
-          "\"public\".\"User\"",
+          "[\"tagCategoriesId\"]",
+          "\"public\".\"TagCategories\"",
           "[\"id\"]",
-          "c",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foreignKey.Task.Task_orgId_fkey",
-    "label": "Add foreign key \"Task_orgId_fkey\" on \"Task\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "Task_orgId_fkey",
-        "table": "Task"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"Task_orgId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Task_orgId_fkey",
-          "public",
-          "\"public\".\"Task\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"Task_orgId_fkey\" on \"Task\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"Task_orgId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Task\"\nADD CONSTRAINT \"Task_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"Task_orgId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "Task_orgId_fkey",
-          "public",
-          "\"public\".\"Task\"",
-          "f",
-          "[\"orgId\"]",
-          "\"public\".\"Organization\"",
-          "[\"id\"]",
-          "c",
+          "a",
           "a"
         ]
       }
@@ -7376,6 +7583,110 @@
     ]
   },
   {
+    "id": "foreignKey.Task.Task_orgId_fkey",
+    "label": "Add foreign key \"Task_orgId_fkey\" on \"Task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Task_orgId_fkey",
+        "table": "Task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Task_orgId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Task_orgId_fkey",
+          "public",
+          "\"public\".\"Task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Task_orgId_fkey\" on \"Task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Task_orgId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Task\"\nADD CONSTRAINT \"Task_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Task_orgId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Task_orgId_fkey",
+          "public",
+          "\"public\".\"Task\"",
+          "f",
+          "[\"orgId\"]",
+          "\"public\".\"Organization\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Task.Task_ownerId_fkey",
+    "label": "Add foreign key \"Task_ownerId_fkey\" on \"Task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Task_ownerId_fkey",
+        "table": "Task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Task_ownerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Task_ownerId_fkey",
+          "public",
+          "\"public\".\"Task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Task_ownerId_fkey\" on \"Task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Task_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Task\"\nADD CONSTRAINT \"Task_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Task_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Task_ownerId_fkey",
+          "public",
+          "\"public\".\"Task\"",
+          "f",
+          "[\"ownerId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foreignKey.Task.Task_todoId_fkey",
     "label": "Add foreign key \"Task_todoId_fkey\" on \"Task\"",
     "operationClass": "additive",
@@ -7423,110 +7734,6 @@
           "[\"id\"]",
           "c",
           "c"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foreignKey.Todo.Todo_ownerId_fkey",
-    "label": "Add foreign key \"Todo_ownerId_fkey\" on \"Todo\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "Todo_ownerId_fkey",
-        "table": "Todo"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"Todo_ownerId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Todo_ownerId_fkey",
-          "public",
-          "\"public\".\"Todo\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"Todo_ownerId_fkey\" on \"Todo\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"Todo_ownerId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Todo\"\nADD CONSTRAINT \"Todo_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"Todo_ownerId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "Todo_ownerId_fkey",
-          "public",
-          "\"public\".\"Todo\"",
-          "f",
-          "[\"ownerId\"]",
-          "\"public\".\"User\"",
-          "[\"id\"]",
-          "c",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foreignKey.Todo.Todo_orgId_fkey",
-    "label": "Add foreign key \"Todo_orgId_fkey\" on \"Todo\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "Todo_orgId_fkey",
-        "table": "Todo"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"Todo_orgId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "Todo_orgId_fkey",
-          "public",
-          "\"public\".\"Todo\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"Todo_orgId_fkey\" on \"Todo\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"Todo_orgId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Todo\"\nADD CONSTRAINT \"Todo_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"Todo_orgId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "Todo_orgId_fkey",
-          "public",
-          "\"public\".\"Todo\"",
-          "f",
-          "[\"orgId\"]",
-          "\"public\".\"Organization\"",
-          "[\"id\"]",
-          "c",
-          "a"
         ]
       }
     ]
@@ -7584,6 +7791,110 @@
     ]
   },
   {
+    "id": "foreignKey.Todo.Todo_orgId_fkey",
+    "label": "Add foreign key \"Todo_orgId_fkey\" on \"Todo\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Todo_orgId_fkey",
+        "table": "Todo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Todo_orgId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Todo_orgId_fkey",
+          "public",
+          "\"public\".\"Todo\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Todo_orgId_fkey\" on \"Todo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Todo_orgId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Todo\"\nADD CONSTRAINT \"Todo_orgId_fkey\"\nFOREIGN KEY (\"orgId\")\nREFERENCES \"public\".\"Organization\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Todo_orgId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Todo_orgId_fkey",
+          "public",
+          "\"public\".\"Todo\"",
+          "f",
+          "[\"orgId\"]",
+          "\"public\".\"Organization\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Todo.Todo_ownerId_fkey",
+    "label": "Add foreign key \"Todo_ownerId_fkey\" on \"Todo\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Todo_ownerId_fkey",
+        "table": "Todo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Todo_ownerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Todo_ownerId_fkey",
+          "public",
+          "\"public\".\"Todo\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Todo_ownerId_fkey\" on \"Todo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Todo_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Todo\"\nADD CONSTRAINT \"Todo_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Todo_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Todo_ownerId_fkey",
+          "public",
+          "\"public\".\"Todo\"",
+          "f",
+          "[\"ownerId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foreignKey.Token.Token_userId_fkey",
     "label": "Add foreign key \"Token_userId_fkey\" on \"Token\"",
     "operationClass": "additive",
@@ -7628,6 +7939,58 @@
           "f",
           "[\"userId\"]",
           "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Translation.Translation_languageId_fkey",
+    "label": "Add foreign key \"Translation_languageId_fkey\" on \"Translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Translation_languageId_fkey",
+        "table": "Translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Translation_languageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Translation_languageId_fkey",
+          "public",
+          "\"public\".\"Translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Translation_languageId_fkey\" on \"Translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Translation_languageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Translation\"\nADD CONSTRAINT \"Translation_languageId_fkey\"\nFOREIGN KEY (\"languageId\")\nREFERENCES \"public\".\"Language\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Translation_languageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Translation_languageId_fkey",
+          "public",
+          "\"public\".\"Translation\"",
+          "f",
+          "[\"languageId\"]",
+          "\"public\".\"Language\"",
           "[\"id\"]",
           "c",
           "a"
@@ -7688,52 +8051,52 @@
     ]
   },
   {
-    "id": "foreignKey.Translation.Translation_languageId_fkey",
-    "label": "Add foreign key \"Translation_languageId_fkey\" on \"Translation\"",
+    "id": "foreignKey.User.User_groupId_fkey",
+    "label": "Add foreign key \"User_groupId_fkey\" on \"User\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "Translation_languageId_fkey",
-        "table": "Translation"
+        "name": "User_groupId_fkey",
+        "table": "User"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"Translation_languageId_fkey\" does not exist",
+        "description": "ensure FK \"User_groupId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "Translation_languageId_fkey",
+          "User_groupId_fkey",
           "public",
-          "\"public\".\"Translation\""
+          "\"public\".\"User\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"Translation_languageId_fkey\" on \"Translation\""
+          "object": "FK \"User_groupId_fkey\" on \"User\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"Translation_languageId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"Translation\"\nADD CONSTRAINT \"Translation_languageId_fkey\"\nFOREIGN KEY (\"languageId\")\nREFERENCES \"public\".\"Language\" (\"id\")\nON DELETE CASCADE"
+        "description": "add FK \"User_groupId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"User\"\nADD CONSTRAINT \"User_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"Group\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"Translation_languageId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"User_groupId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "Translation_languageId_fkey",
+          "User_groupId_fkey",
           "public",
-          "\"public\".\"Translation\"",
+          "\"public\".\"User\"",
           "f",
-          "[\"languageId\"]",
-          "\"public\".\"Language\"",
+          "[\"groupId\"]",
+          "\"public\".\"Group\"",
           "[\"id\"]",
-          "c",
+          "a",
           "a"
         ]
       }
@@ -7844,50 +8207,50 @@
     ]
   },
   {
-    "id": "foreignKey.User.User_groupId_fkey",
-    "label": "Add foreign key \"User_groupId_fkey\" on \"User\"",
+    "id": "foreignKey.UserFollowerLink.UserFollowerLink_follower_id_fkey",
+    "label": "Add foreign key \"UserFollowerLink_follower_id_fkey\" on \"UserFollowerLink\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "User_groupId_fkey",
-        "table": "User"
+        "name": "UserFollowerLink_follower_id_fkey",
+        "table": "UserFollowerLink"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"User_groupId_fkey\" does not exist",
+        "description": "ensure FK \"UserFollowerLink_follower_id_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "User_groupId_fkey",
+          "UserFollowerLink_follower_id_fkey",
           "public",
-          "\"public\".\"User\""
+          "\"public\".\"UserFollowerLink\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"User_groupId_fkey\" on \"User\""
+          "object": "FK \"UserFollowerLink_follower_id_fkey\" on \"UserFollowerLink\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"User_groupId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"User\"\nADD CONSTRAINT \"User_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"Group\" (\"id\")"
+        "description": "add FK \"UserFollowerLink_follower_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserFollowerLink\"\nADD CONSTRAINT \"UserFollowerLink_follower_id_fkey\"\nFOREIGN KEY (\"follower_id\")\nREFERENCES \"public\".\"User\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"User_groupId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"UserFollowerLink_follower_id_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "User_groupId_fkey",
+          "UserFollowerLink_follower_id_fkey",
           "public",
-          "\"public\".\"User\"",
+          "\"public\".\"UserFollowerLink\"",
           "f",
-          "[\"groupId\"]",
-          "\"public\".\"Group\"",
+          "[\"follower_id\"]",
+          "\"public\".\"User\"",
           "[\"id\"]",
           "a",
           "a"
@@ -7948,52 +8311,52 @@
     ]
   },
   {
-    "id": "foreignKey.UserFollowerLink.UserFollowerLink_follower_id_fkey",
-    "label": "Add foreign key \"UserFollowerLink_follower_id_fkey\" on \"UserFollowerLink\"",
+    "id": "foreignKey.UserPostLikeLink.UserPostLikeLink_post_id_fkey",
+    "label": "Add foreign key \"UserPostLikeLink_post_id_fkey\" on \"UserPostLikeLink\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "UserFollowerLink_follower_id_fkey",
-        "table": "UserFollowerLink"
+        "name": "UserPostLikeLink_post_id_fkey",
+        "table": "UserPostLikeLink"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"UserFollowerLink_follower_id_fkey\" does not exist",
+        "description": "ensure FK \"UserPostLikeLink_post_id_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "UserFollowerLink_follower_id_fkey",
+          "UserPostLikeLink_post_id_fkey",
           "public",
-          "\"public\".\"UserFollowerLink\""
+          "\"public\".\"UserPostLikeLink\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"UserFollowerLink_follower_id_fkey\" on \"UserFollowerLink\""
+          "object": "FK \"UserPostLikeLink_post_id_fkey\" on \"UserPostLikeLink\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"UserFollowerLink_follower_id_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"UserFollowerLink\"\nADD CONSTRAINT \"UserFollowerLink_follower_id_fkey\"\nFOREIGN KEY (\"follower_id\")\nREFERENCES \"public\".\"User\" (\"id\")"
+        "description": "add FK \"UserPostLikeLink_post_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserPostLikeLink\"\nADD CONSTRAINT \"UserPostLikeLink_post_id_fkey\"\nFOREIGN KEY (\"post_id\")\nREFERENCES \"public\".\"Post\" (\"id\")\nON DELETE CASCADE"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"UserFollowerLink_follower_id_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"UserPostLikeLink_post_id_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "UserFollowerLink_follower_id_fkey",
+          "UserPostLikeLink_post_id_fkey",
           "public",
-          "\"public\".\"UserFollowerLink\"",
+          "\"public\".\"UserPostLikeLink\"",
           "f",
-          "[\"follower_id\"]",
-          "\"public\".\"User\"",
+          "[\"post_id\"]",
+          "\"public\".\"Post\"",
           "[\"id\"]",
-          "a",
+          "c",
           "a"
         ]
       }
@@ -8044,58 +8407,6 @@
           "f",
           "[\"user_id\"]",
           "\"public\".\"User\"",
-          "[\"id\"]",
-          "c",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foreignKey.UserPostLikeLink.UserPostLikeLink_post_id_fkey",
-    "label": "Add foreign key \"UserPostLikeLink_post_id_fkey\" on \"UserPostLikeLink\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "UserPostLikeLink_post_id_fkey",
-        "table": "UserPostLikeLink"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"UserPostLikeLink_post_id_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "UserPostLikeLink_post_id_fkey",
-          "public",
-          "\"public\".\"UserPostLikeLink\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"UserPostLikeLink_post_id_fkey\" on \"UserPostLikeLink\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"UserPostLikeLink_post_id_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"UserPostLikeLink\"\nADD CONSTRAINT \"UserPostLikeLink_post_id_fkey\"\nFOREIGN KEY (\"post_id\")\nREFERENCES \"public\".\"Post\" (\"id\")\nON DELETE CASCADE"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"UserPostLikeLink_post_id_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "UserPostLikeLink_post_id_fkey",
-          "public",
-          "\"public\".\"UserPostLikeLink\"",
-          "f",
-          "[\"post_id\"]",
-          "\"public\".\"Post\"",
           "[\"id\"]",
           "c",
           "a"
@@ -8156,58 +8467,6 @@
     ]
   },
   {
-    "id": "foreignKey.UserTaskLink.UserTaskLink_userId_fkey",
-    "label": "Add foreign key \"UserTaskLink_userId_fkey\" on \"UserTaskLink\"",
-    "operationClass": "additive",
-    "target": {
-      "id": "postgres",
-      "details": {
-        "schema": "public",
-        "objectType": "foreignKey",
-        "name": "UserTaskLink_userId_fkey",
-        "table": "UserTaskLink"
-      }
-    },
-    "precheck": [
-      {
-        "description": "ensure FK \"UserTaskLink_userId_fkey\" does not exist",
-        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
-        "params": [
-          "UserTaskLink_userId_fkey",
-          "public",
-          "\"public\".\"UserTaskLink\""
-        ],
-        "expectation": {
-          "expects": "absent",
-          "object": "FK \"UserTaskLink_userId_fkey\" on \"UserTaskLink\""
-        }
-      }
-    ],
-    "execute": [
-      {
-        "description": "add FK \"UserTaskLink_userId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"UserTaskLink\"\nADD CONSTRAINT \"UserTaskLink_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")"
-      }
-    ],
-    "postcheck": [
-      {
-        "description": "verify FK \"UserTaskLink_userId_fkey\" exists with the planned columns, referenced table and actions",
-        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
-        "params": [
-          "UserTaskLink_userId_fkey",
-          "public",
-          "\"public\".\"UserTaskLink\"",
-          "f",
-          "[\"userId\"]",
-          "\"public\".\"User\"",
-          "[\"id\"]",
-          "a",
-          "a"
-        ]
-      }
-    ]
-  },
-  {
     "id": "foreignKey.UserTaskLink.UserTaskLink_taskId_fkey",
     "label": "Add foreign key \"UserTaskLink_taskId_fkey\" on \"UserTaskLink\"",
     "operationClass": "additive",
@@ -8260,53 +8519,53 @@
     ]
   },
   {
-    "id": "foreignKey.UserTodoLink.UserTodoLink_userId_fkey",
-    "label": "Add foreign key \"UserTodoLink_userId_fkey\" on \"UserTodoLink\"",
+    "id": "foreignKey.UserTaskLink.UserTaskLink_userId_fkey",
+    "label": "Add foreign key \"UserTaskLink_userId_fkey\" on \"UserTaskLink\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "UserTodoLink_userId_fkey",
-        "table": "UserTodoLink"
+        "name": "UserTaskLink_userId_fkey",
+        "table": "UserTaskLink"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"UserTodoLink_userId_fkey\" does not exist",
+        "description": "ensure FK \"UserTaskLink_userId_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "UserTodoLink_userId_fkey",
+          "UserTaskLink_userId_fkey",
           "public",
-          "\"public\".\"UserTodoLink\""
+          "\"public\".\"UserTaskLink\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"UserTodoLink_userId_fkey\" on \"UserTodoLink\""
+          "object": "FK \"UserTaskLink_userId_fkey\" on \"UserTaskLink\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"UserTodoLink_userId_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"UserTodoLink\"\nADD CONSTRAINT \"UserTodoLink_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+        "description": "add FK \"UserTaskLink_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserTaskLink\"\nADD CONSTRAINT \"UserTaskLink_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"UserTodoLink_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"UserTaskLink_userId_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "UserTodoLink_userId_fkey",
+          "UserTaskLink_userId_fkey",
           "public",
-          "\"public\".\"UserTodoLink\"",
+          "\"public\".\"UserTaskLink\"",
           "f",
           "[\"userId\"]",
           "\"public\".\"User\"",
           "[\"id\"]",
-          "c",
-          "c"
+          "a",
+          "a"
         ]
       }
     ]
@@ -8356,6 +8615,58 @@
           "f",
           "[\"todoId\"]",
           "\"public\".\"Todo\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserTodoLink.UserTodoLink_userId_fkey",
+    "label": "Add foreign key \"UserTodoLink_userId_fkey\" on \"UserTodoLink\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserTodoLink_userId_fkey",
+        "table": "UserTodoLink"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserTodoLink_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserTodoLink_userId_fkey",
+          "public",
+          "\"public\".\"UserTodoLink\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"UserTodoLink_userId_fkey\" on \"UserTodoLink\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserTodoLink_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserTodoLink\"\nADD CONSTRAINT \"UserTodoLink_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserTodoLink_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "UserTodoLink_userId_fkey",
+          "public",
+          "\"public\".\"UserTodoLink\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
           "[\"id\"]",
           "c",
           "c"

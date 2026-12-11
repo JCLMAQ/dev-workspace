@@ -1,8 +1,6 @@
 #!/usr/bin/env -S node
-import type { Contract as End } from '../../snapshots/0de833283f6b11ff633ecb52fa6f701273b498c74a4fc0c12bc3c19584f73354/contract';
-import endContract from '../../snapshots/0de833283f6b11ff633ecb52fa6f701273b498c74a4fc0c12bc3c19584f73354/contract.json' with { type: 'json' };
-import type { Contract as Start } from '../../snapshots/a6d6a1f09c29d5a6e53f588c7a5cf674ec60697a521361e06bf01c8ff15eb7e3/contract';
-import startContract from '../../snapshots/a6d6a1f09c29d5a6e53f588c7a5cf674ec60697a521361e06bf01c8ff15eb7e3/contract.json' with { type: 'json' };
+import type { Contract as End } from '../../snapshots/cfca75963ac0f808c1df1c6d185c70235d715cff8a487b8c9d5e4aeb55f55e76/contract';
+import endContract from '../../snapshots/cfca75963ac0f808c1df1c6d185c70235d715cff8a487b8c9d5e4aeb55f55e76/contract.json' with { type: 'json' };
 import {
   Migration,
   MigrationCLI,
@@ -14,12 +12,12 @@ import {
   sql,
 } from '@prisma/orm-postgres/migration';
 
-export default class M extends Migration<Start, End> {
-  override readonly startContractJson = startContract;
+export default class M extends Migration<never, End> {
   override readonly endContractJson = endContract;
 
   override get operations() {
     return [
+      this.createSchema({ schema: 'public' }),
       this.createTable({
         schema: 'public',
         table: 'AccountValidation',
@@ -494,6 +492,16 @@ export default class M extends Migration<Start, End> {
       }),
       this.createTable({
         schema: 'public',
+        table: 'Member',
+        columns: [
+          col('email', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
+          col('passwordHash', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+        ],
+        constraints: [primaryKey(['id'])],
+      }),
+      this.createTable({
+        schema: 'public',
         table: 'OrgDomain',
         columns: [
           col('createdAt', 'timestamptz(3)', {
@@ -713,6 +721,16 @@ export default class M extends Migration<Start, End> {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
+        ],
+        constraints: [primaryKey(['id'])],
+      }),
+      this.createTable({
+        schema: 'public',
+        table: 'Project',
+        columns: [
+          col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
+          col('name', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('ownerId', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -1321,6 +1339,12 @@ export default class M extends Migration<Start, End> {
       }),
       this.addUnique({
         schema: 'public',
+        table: 'Member',
+        constraint: 'Member_email_key',
+        columns: ['email'],
+      }),
+      this.addUnique({
+        schema: 'public',
         table: 'Organization',
         constraint: 'Organization_name_key',
         columns: ['name'],
@@ -1328,14 +1352,14 @@ export default class M extends Migration<Start, End> {
       this.addUnique({
         schema: 'public',
         table: 'RefreshToken',
-        constraint: 'RefreshToken_userId_key',
-        columns: ['userId'],
+        constraint: 'RefreshToken_tokenId_key',
+        columns: ['tokenId'],
       }),
       this.addUnique({
         schema: 'public',
         table: 'RefreshToken',
-        constraint: 'RefreshToken_tokenId_key',
-        columns: ['tokenId'],
+        constraint: 'RefreshToken_userId_key',
+        columns: ['userId'],
       }),
       this.addUnique({
         schema: 'public',
@@ -1346,14 +1370,14 @@ export default class M extends Migration<Start, End> {
       this.addUnique({
         schema: 'public',
         table: 'Token',
-        constraint: 'Token_tokenId_key',
-        columns: ['tokenId'],
+        constraint: 'Token_emailToken_key',
+        columns: ['emailToken'],
       }),
       this.addUnique({
         schema: 'public',
         table: 'Token',
-        constraint: 'Token_emailToken_key',
-        columns: ['emailToken'],
+        constraint: 'Token_tokenId_key',
+        columns: ['tokenId'],
       }),
       this.addUnique({
         schema: 'public',
@@ -1609,6 +1633,18 @@ export default class M extends Migration<Start, End> {
       }),
       this.createIndex({
         schema: 'public',
+        table: 'Project',
+        index: 'Project_ownerId_id_idx_ff12573b',
+        columns: ['ownerId', 'id'],
+      }),
+      this.createIndex({
+        schema: 'public',
+        table: 'Project',
+        index: 'Project_ownerId_idx_e2d0c1ef',
+        columns: ['ownerId'],
+      }),
+      this.createIndex({
+        schema: 'public',
         table: 'Story',
         index: 'Story_user_id_idx_6c952402',
         columns: ['user_id'],
@@ -1796,16 +1832,6 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Comment',
         foreignKey: {
-          name: 'Comment_postId_fkey',
-          columns: ['postId'],
-          references: { schema: 'public', table: 'Post', columns: ['id'] },
-          onDelete: 'cascade',
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'Comment',
-        foreignKey: {
           name: 'Comment_authorId_fkey',
           columns: ['authorId'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
@@ -1814,11 +1840,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'File',
+        table: 'Comment',
         foreignKey: {
-          name: 'File_ownerId_fkey',
-          columns: ['ownerId'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
+          name: 'Comment_postId_fkey',
+          columns: ['postId'],
+          references: { schema: 'public', table: 'Post', columns: ['id'] },
           onDelete: 'cascade',
         },
       }),
@@ -1826,9 +1852,9 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'File',
         foreignKey: {
-          name: 'File_uploadedById_fkey',
-          columns: ['uploadedById'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
+          name: 'File_commentId_fkey',
+          columns: ['commentId'],
+          references: { schema: 'public', table: 'Comment', columns: ['id'] },
           onDelete: 'setNull',
         },
       }),
@@ -1846,19 +1872,19 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'File',
         foreignKey: {
-          name: 'File_postId_fkey',
-          columns: ['postId'],
-          references: { schema: 'public', table: 'Post', columns: ['id'] },
-          onDelete: 'setNull',
+          name: 'File_ownerId_fkey',
+          columns: ['ownerId'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
+          onDelete: 'cascade',
         },
       }),
       this.addForeignKey({
         schema: 'public',
         table: 'File',
         foreignKey: {
-          name: 'File_storyId_fkey',
-          columns: ['storyId'],
-          references: { schema: 'public', table: 'Story', columns: ['id'] },
+          name: 'File_postId_fkey',
+          columns: ['postId'],
+          references: { schema: 'public', table: 'Post', columns: ['id'] },
           onDelete: 'setNull',
         },
       }),
@@ -1876,19 +1902,20 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'File',
         foreignKey: {
-          name: 'File_commentId_fkey',
-          columns: ['commentId'],
-          references: { schema: 'public', table: 'Comment', columns: ['id'] },
+          name: 'File_storyId_fkey',
+          columns: ['storyId'],
+          references: { schema: 'public', table: 'Story', columns: ['id'] },
           onDelete: 'setNull',
         },
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'Group',
+        table: 'File',
         foreignKey: {
-          name: 'Group_ownerId_fkey',
-          columns: ['ownerId'],
+          name: 'File_uploadedById_fkey',
+          columns: ['uploadedById'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
+          onDelete: 'setNull',
         },
       }),
       this.addForeignKey({
@@ -1902,10 +1929,19 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
+        table: 'Group',
+        foreignKey: {
+          name: 'Group_ownerId_fkey',
+          columns: ['ownerId'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
         table: 'Image',
         foreignKey: {
-          name: 'Image_uploadedById_fkey',
-          columns: ['uploadedById'],
+          name: 'Image_associatedUserId_fkey',
+          columns: ['associatedUserId'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
           onDelete: 'setNull',
         },
@@ -1934,16 +1970,6 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Image',
         foreignKey: {
-          name: 'Image_associatedUserId_fkey',
-          columns: ['associatedUserId'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
-          onDelete: 'setNull',
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'Image',
-        foreignKey: {
           name: 'Image_profileUserId_fkey',
           columns: ['profileUserId'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
@@ -1957,6 +1983,16 @@ export default class M extends Migration<Start, End> {
           name: 'Image_storyId_fkey',
           columns: ['storyId'],
           references: { schema: 'public', table: 'Story', columns: ['id'] },
+          onDelete: 'setNull',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'Image',
+        foreignKey: {
+          name: 'Image_uploadedById_fkey',
+          columns: ['uploadedById'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
           onDelete: 'setNull',
         },
       }),
@@ -2010,6 +2046,16 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Post',
         foreignKey: {
+          name: 'Post_orgId_fkey',
+          columns: ['orgId'],
+          references: { schema: 'public', table: 'Organization', columns: ['id'] },
+          onDelete: 'cascade',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'Post',
+        foreignKey: {
           name: 'Post_ownerId_fkey',
           columns: ['ownerId'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
@@ -2018,12 +2064,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'Post',
+        table: 'Project',
         foreignKey: {
-          name: 'Post_orgId_fkey',
-          columns: ['orgId'],
-          references: { schema: 'public', table: 'Organization', columns: ['id'] },
-          onDelete: 'cascade',
+          name: 'Project_ownerId_fkey',
+          columns: ['ownerId'],
+          references: { schema: 'public', table: 'Member', columns: ['id'] },
         },
       }),
       this.addForeignKey({
@@ -2057,15 +2102,6 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'TagValue',
         foreignKey: {
-          name: 'TagValue_tagCategoriesId_fkey',
-          columns: ['tagCategoriesId'],
-          references: { schema: 'public', table: 'TagCategories', columns: ['id'] },
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'TagValue',
-        foreignKey: {
           name: 'TagValue_mainTag_fkey',
           columns: ['mainTag'],
           references: { schema: 'public', table: 'TagValue', columns: ['id'] },
@@ -2075,22 +2111,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'Task',
+        table: 'TagValue',
         foreignKey: {
-          name: 'Task_ownerId_fkey',
-          columns: ['ownerId'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
-          onDelete: 'cascade',
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'Task',
-        foreignKey: {
-          name: 'Task_orgId_fkey',
-          columns: ['orgId'],
-          references: { schema: 'public', table: 'Organization', columns: ['id'] },
-          onDelete: 'cascade',
+          name: 'TagValue_tagCategoriesId_fkey',
+          columns: ['tagCategoriesId'],
+          references: { schema: 'public', table: 'TagCategories', columns: ['id'] },
         },
       }),
       this.addForeignKey({
@@ -2108,6 +2133,26 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Task',
         foreignKey: {
+          name: 'Task_orgId_fkey',
+          columns: ['orgId'],
+          references: { schema: 'public', table: 'Organization', columns: ['id'] },
+          onDelete: 'cascade',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'Task',
+        foreignKey: {
+          name: 'Task_ownerId_fkey',
+          columns: ['ownerId'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
+          onDelete: 'cascade',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'Task',
+        foreignKey: {
           name: 'Task_todoId_fkey',
           columns: ['todoId'],
           references: { schema: 'public', table: 'Todo', columns: ['id'] },
@@ -2119,10 +2164,11 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Todo',
         foreignKey: {
-          name: 'Todo_ownerId_fkey',
-          columns: ['ownerId'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
-          onDelete: 'cascade',
+          name: 'Todo_mainTodo_fkey',
+          columns: ['mainTodo'],
+          references: { schema: 'public', table: 'Todo', columns: ['id'] },
+          onDelete: 'setNull',
+          onUpdate: 'cascade',
         },
       }),
       this.addForeignKey({
@@ -2139,11 +2185,10 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Todo',
         foreignKey: {
-          name: 'Todo_mainTodo_fkey',
-          columns: ['mainTodo'],
-          references: { schema: 'public', table: 'Todo', columns: ['id'] },
-          onDelete: 'setNull',
-          onUpdate: 'cascade',
+          name: 'Todo_ownerId_fkey',
+          columns: ['ownerId'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
+          onDelete: 'cascade',
         },
       }),
       this.addForeignKey({
@@ -2160,6 +2205,16 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'Translation',
         foreignKey: {
+          name: 'Translation_languageId_fkey',
+          columns: ['languageId'],
+          references: { schema: 'public', table: 'Language', columns: ['id'] },
+          onDelete: 'cascade',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'Translation',
+        foreignKey: {
           name: 'Translation_wordId_fkey',
           columns: ['wordId'],
           references: { schema: 'public', table: 'Word', columns: ['id'] },
@@ -2168,12 +2223,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'Translation',
+        table: 'User',
         foreignKey: {
-          name: 'Translation_languageId_fkey',
-          columns: ['languageId'],
-          references: { schema: 'public', table: 'Language', columns: ['id'] },
-          onDelete: 'cascade',
+          name: 'User_groupId_fkey',
+          columns: ['groupId'],
+          references: { schema: 'public', table: 'Group', columns: ['id'] },
         },
       }),
       this.addForeignKey({
@@ -2196,11 +2250,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'User',
+        table: 'UserFollowerLink',
         foreignKey: {
-          name: 'User_groupId_fkey',
-          columns: ['groupId'],
-          references: { schema: 'public', table: 'Group', columns: ['id'] },
+          name: 'UserFollowerLink_follower_id_fkey',
+          columns: ['follower_id'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
         },
       }),
       this.addForeignKey({
@@ -2214,11 +2268,12 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'UserFollowerLink',
+        table: 'UserPostLikeLink',
         foreignKey: {
-          name: 'UserFollowerLink_follower_id_fkey',
-          columns: ['follower_id'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
+          name: 'UserPostLikeLink_post_id_fkey',
+          columns: ['post_id'],
+          references: { schema: 'public', table: 'Post', columns: ['id'] },
+          onDelete: 'cascade',
         },
       }),
       this.addForeignKey({
@@ -2228,16 +2283,6 @@ export default class M extends Migration<Start, End> {
           name: 'UserPostLikeLink_user_id_fkey',
           columns: ['user_id'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
-          onDelete: 'cascade',
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'UserPostLikeLink',
-        foreignKey: {
-          name: 'UserPostLikeLink_post_id_fkey',
-          columns: ['post_id'],
-          references: { schema: 'public', table: 'Post', columns: ['id'] },
           onDelete: 'cascade',
         },
       }),
@@ -2255,15 +2300,6 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'UserTaskLink',
         foreignKey: {
-          name: 'UserTaskLink_userId_fkey',
-          columns: ['userId'],
-          references: { schema: 'public', table: 'User', columns: ['id'] },
-        },
-      }),
-      this.addForeignKey({
-        schema: 'public',
-        table: 'UserTaskLink',
-        foreignKey: {
           name: 'UserTaskLink_taskId_fkey',
           columns: ['taskId'],
           references: { schema: 'public', table: 'Task', columns: ['id'] },
@@ -2271,13 +2307,11 @@ export default class M extends Migration<Start, End> {
       }),
       this.addForeignKey({
         schema: 'public',
-        table: 'UserTodoLink',
+        table: 'UserTaskLink',
         foreignKey: {
-          name: 'UserTodoLink_userId_fkey',
+          name: 'UserTaskLink_userId_fkey',
           columns: ['userId'],
           references: { schema: 'public', table: 'User', columns: ['id'] },
-          onDelete: 'cascade',
-          onUpdate: 'cascade',
         },
       }),
       this.addForeignKey({
@@ -2287,6 +2321,17 @@ export default class M extends Migration<Start, End> {
           name: 'UserTodoLink_todoId_fkey',
           columns: ['todoId'],
           references: { schema: 'public', table: 'Todo', columns: ['id'] },
+          onDelete: 'cascade',
+          onUpdate: 'cascade',
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'UserTodoLink',
+        foreignKey: {
+          name: 'UserTodoLink_userId_fkey',
+          columns: ['userId'],
+          references: { schema: 'public', table: 'User', columns: ['id'] },
           onDelete: 'cascade',
           onUpdate: 'cascade',
         },
