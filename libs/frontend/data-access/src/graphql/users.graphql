@@ -1,0 +1,33 @@
+fragment AdminUserFields on AdminUser {
+  id
+  name
+  email
+}
+
+query Users($offset: Int = 0) {
+  users(offset: $offset) {
+    ...AdminUserFields
+  }
+}
+
+query User($id: String!) {
+  user(id: $id) {
+    ...AdminUserFields
+  }
+}
+
+mutation CreateUser($input: CreateUserInput!) {
+  createUser(input: $input) {
+    ...AdminUserFields
+  }
+}
+
+mutation UpdateUser($id: String!, $input: UpdateUserInput!) {
+  updateUser(id: $id, input: $input) {
+    ...AdminUserFields
+  }
+}
+
+mutation DeleteUser($id: String!) {
+  deleteUser(id: $id)
+}

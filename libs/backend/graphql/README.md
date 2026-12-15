@@ -10,6 +10,12 @@ Importer `ApiGraphqlModule` depuis `@workspace/backend-graphql` dans le module r
 - La requête `projects` et la mutation `createProject(name: String!)` utilisent le membre authentifié. Fournir l’en-tête HTTP `Authorization: Bearer <jeton>`.
 - Le champ `Project.owner` utilise un DataLoader créé pour chaque requête GraphQL. Il regroupe les recherches de membres et réutilise les résultats au sein de cette requête.
 
+## Administration des utilisateurs
+
+Les requêtes `users(offset: Int = 0)` et `user(id: String!)` et les mutations `createUser(input: CreateUserInput!)`, `updateUser(id: String!, input: UpdateUserInput!)` et `deleteUser(id: String!)` utilisent le même service que l’API REST. Elles nécessitent un jeton Bearer dont l’identifiant de membre figure dans `USER_ADMIN_MEMBER_IDS`.
+
+`users` renvoie jusqu’à 100 utilisateurs par appel. `createUser` prend un nom et une adresse e-mail. Pour `updateUser`, fournir au moins l’un de ces champs. `deleteUser` effectue une suppression logique et renvoie `true` en cas de succès.
+
 ## Structure
 
 | Emplacement | Rôle |

@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { DatabaseModule } from '@workspace/backend-database';
 import { AuthService } from './auth.service';
 import { JwtGuard } from './jwt.guard';
+import { UsersAdminGuard } from './users-admin.guard';
 
 @Module({
   imports: [
@@ -19,7 +20,7 @@ import { JwtGuard } from './jwt.guard';
       },
     }),
   ],
-  providers: [AuthService, JwtGuard],
-  exports: [AuthService, JwtGuard, JwtModule],
+  providers: [AuthService, JwtGuard, UsersAdminGuard],
+  exports: [AuthService, JwtGuard, UsersAdminGuard, JwtModule],
 })
 export class AuthModule {}
