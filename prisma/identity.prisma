@@ -120,9 +120,12 @@ model User {
   Permissions   PermissionClaim[] @default([])
   Tokens        Token[]
   ApiKeys       ApiKey[]
+  authVersion   Int                @default(0)
+  lastTotpStep  Int?
   isTfaEnable   Boolean            @default(false)
   tfaSecret     String?
   userSecret    UserSecret?
+  projectMember Member?
   Followers     UserFollowerLink[] @relation("followers")
   Followings    UserFollowerLink[] @relation("followings")
   posts_liked   UserPostLikeLink[]
@@ -172,7 +175,7 @@ model UserSecret {
   id        Int      @id() @default(autoincrement())
   createdAt DateTime @onCreate(now())
   updatedAt DateTime @onUpdate(now())
-  user      User     @relation(fields: [userId], references: [email], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [email], onDelete: Cascade, onUpdate: Cascade)
   userId    String   @unique()
   pwdHash   String?
   salt      String?
@@ -191,6 +194,7 @@ model Profile {
 }
 
 model RefreshToken {
+  authVersion Int       @default(0)
   id        Int       @id() @default(autoincrement())
   createdAt DateTime  @onCreate(now())
   updatedAt DateTime  @onUpdate(now())
@@ -202,6 +206,8 @@ model RefreshToken {
 }
 
 model ApiKey {
+  authVersion Int       @default(0)
+  expiresAt   DateTime?
   id        Int       @id() @default(autoincrement())
   createdAt DateTime  @onCreate(now())
   updatedAt DateTime  @onUpdate(now())
@@ -225,6 +231,8 @@ model Scope {
 }
 
 model Token {
+  targetEmail String?
+  authVersion Int       @default(0)
   id         Int       @id() @default(autoincrement())
   createdAt  DateTime  @onCreate(now())
   updatedAt  DateTime  @onUpdate(now())

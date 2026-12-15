@@ -51,12 +51,28 @@ export class UsersService {
     }
 
     try {
-      const user = await this.users.where({ id, deletedAt: null }).update({
-        ...(name !== undefined && { name: name.trim() }),
-        ...(email !== undefined && { email: normalizeEmail(email) }),
+      const normalizedEmail = email === undefined ? undefined : normalizeEmail(email);
+      return await this.prisma.db.transaction(async ({ orm: { public: models } }) => {
+        const activeUser = models.User.where({ id, deletedAt: null });
+        const current = await activeUser.select('id', 'name', 'email', 'authVersion').first();
+        if (!current) throw new NotFoundException('Utilisateur introuvable.');
+        const emailChanged = normalizedEmail !== undefined && normalizedEmail !== current.email;
+        if (!emailChanged && name === undefined) {
+          return { id: current.id, name: current.name, email: current.email };
+        }
+        const user = await activeUser.select('id', 'name', 'email')
+          .where({ email: current.email, authVersion: current.authVersion }).update({
+            ...(name !== undefined && { name: name.trim() }),
+            ...(emailChanged && {
+              email: normalizedEmail, isValidated: null, authVersion: current.authVersion + 1,
+            }),
+          });
+        if (!user) throw new ConflictException('Le compte a été modifié. Réessayez.');
+        if (emailChanged) {
+          await models.Member.where({ userId: id }).updateAndCount({ email: normalizedEmail });
+        }
+        return user;
       });
-      if (!user) throw new NotFoundException('Utilisateur introuvable.');
-      return user;
     } catch (error) {
       this.handleWriteError(error);
     }

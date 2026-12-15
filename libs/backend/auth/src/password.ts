@@ -10,7 +10,9 @@ export async function hashPassword(password: string) {
 }
 
 export async function verifyPassword(password: string, hash: string) {
-  const [salt, encoded] = hash.split(':');
+  const match = /^([a-f0-9]{32}):([a-f0-9]{128})$/i.exec(hash);
+  const salt = match?.[1] ?? '0'.repeat(32);
+  const encoded = match?.[2] ?? '0'.repeat(128);
   const key = await derive(password, salt, 64) as Buffer;
-  return timingSafeEqual(key, Buffer.from(encoded, 'hex'));
+  return timingSafeEqual(key, Buffer.from(encoded, 'hex')) && match !== null;
 }

@@ -1,3 +1,4 @@
+import { Public } from '@workspace/backend-auth';
 import { Query, Resolver } from '@nestjs/graphql';
 import { PrismaService } from '@workspace/backend-database';
 import {
@@ -12,6 +13,7 @@ import {
 
 const publicContent = { published: true, isPublic: true, deletedAt: null };
 
+@Public(true)
 @Resolver()
 export class CatalogResolver {
   constructor(private readonly prisma: PrismaService) {}

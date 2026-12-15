@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from '@workspace/backend-auth';
 import { AuthController } from './auth.controller.js';
 
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, ThrottlerModule.forRoot([{ ttl: 60_000, limit: 10 }])],
   controllers: [AuthController],
 })
 export class AuthHttpModule {}

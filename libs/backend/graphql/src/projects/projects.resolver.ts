@@ -1,13 +1,12 @@
 import { UseGuards } from '@nestjs/common';
 import { Args, Context, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 import type DataLoader from 'dataloader';
-import { JwtGuard, MemberId } from '@workspace/backend-auth';
+import { MemberId } from '@workspace/backend-auth';
 import { ProjectsService } from '@workspace/backend-domain';
 import { MemberNode } from './models/member.model';
 import { ProjectNode } from './models/project.model';
 
 @Resolver(() => ProjectNode)
-@UseGuards(JwtGuard)
 export class ProjectsResolver {
   constructor(private readonly projectsService: ProjectsService) {}
 

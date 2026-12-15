@@ -1,11 +1,11 @@
 import { BadRequestException, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { Args, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { JwtGuard, UsersAdminGuard } from '@workspace/backend-auth';
+import { UsersAdminGuard } from '@workspace/backend-auth';
 import { UsersService } from '@workspace/backend-domain';
 import { AdminUserNode, CreateUserInput, UpdateUserInput } from './user.model';
 
 @Resolver(() => AdminUserNode)
-@UseGuards(JwtGuard, UsersAdminGuard)
+@UseGuards(UsersAdminGuard)
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 

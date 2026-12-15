@@ -1,0 +1,104 @@
+[
+  {
+    "id": "dropConstraint.UserSecret.UserSecret_userId_fkey",
+    "label": "Drop constraint \"UserSecret_userId_fkey\" on \"UserSecret\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserSecret_userId_fkey",
+        "table": "UserSecret"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"UserSecret_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserSecret_userId_fkey",
+          "public",
+          "\"public\".\"UserSecret\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"UserSecret_userId_fkey\" on \"UserSecret\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"UserSecret_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserSecret\" DROP CONSTRAINT \"UserSecret_userId_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"UserSecret_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserSecret_userId_fkey",
+          "public",
+          "\"public\".\"UserSecret\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"UserSecret_userId_fkey\" on \"UserSecret\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserSecret.UserSecret_userId_fkey",
+    "label": "Add foreign key \"UserSecret_userId_fkey\" on \"UserSecret\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserSecret_userId_fkey",
+        "table": "UserSecret"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserSecret_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserSecret_userId_fkey",
+          "public",
+          "\"public\".\"UserSecret\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"UserSecret_userId_fkey\" on \"UserSecret\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserSecret_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserSecret\"\nADD CONSTRAINT \"UserSecret_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"email\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserSecret_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "UserSecret_userId_fkey",
+          "public",
+          "\"public\".\"UserSecret\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
+          "[\"email\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  }
+]

@@ -5,11 +5,14 @@ import { getAuthRequest } from './auth-request';
 @Injectable()
 export class UsersAdminGuard implements CanActivate {
   private readonly adminIds = new Set(
-    (process.env.USER_ADMIN_MEMBER_IDS ?? '').split(',').map((id) => id.trim()),
+    (process.env.USER_ADMIN_USER_IDS ?? '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean),
   );
 
   canActivate(context: ExecutionContext): boolean {
-    const { memberId } = getAuthRequest(context);
-    return memberId !== undefined && this.adminIds.has(String(memberId));
+    const { userId } = getAuthRequest(context);
+    return userId !== undefined && this.adminIds.has(userId);
   }
 }

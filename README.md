@@ -27,10 +27,16 @@ Utiliser Node.js 24.15+ de la branche 24, ou Node.js 26, pnpm et Docker Compose.
 ```sh
 pnpm install --frozen-lockfile
 cp -n .env.example .env
-openssl rand -hex 32
 ```
 
-Reporter la valeur générée dans `JWT_SECRET` dans `.env`. Ensuite, depuis la racine du projet :
+À la première configuration, générer deux valeurs distinctes et les stocker chiffrées dans `.env`. Conserver la clé TOTP entre les déploiements pour que les secrets 2FA déjà enregistrés restent lisibles.
+
+```sh
+pnpm exec dotenvx set JWT_SECRET "$(openssl rand -hex 32)" -f .env
+pnpm exec dotenvx set IAM_TOTP_KEY "$(openssl rand -hex 32)" -f .env
+```
+
+Depuis la racine du projet, démarrer PostgreSQL et Mailpit puis appliquer les migrations.
 
 ```sh
 pnpm exec dotenvx run -- docker compose -f docker/docker-compose.yml up -d --wait
@@ -39,6 +45,10 @@ pnpm run db:verify
 ```
 
 Sur un nouveau checkout, `.env.example` fournit les valeurs initiales. Pour chiffrer les paramètres PostgreSQL avec une clé propre au workspace, lancer `pnpm exec dotenvx encrypt -k POSTGRES_PORT DATABASE_URL`. Dotenvx écrit la clé publique dans `.env` et la clé privée dans `.env.keys`, qui est ignoré par Git. Garder les deux fichiers ensemble pour le déchiffrement.
+
+En développement, `IAM_SMTP_URL=smtp://127.0.0.1:1025` et `IAM_MAIL_FROM=no-reply@dev-workspace.test` dirigent les courriels IAM vers [Mailpit](http://127.0.0.1:8025). Avec un `.env` existant, ajouter ces deux variables si elles manquent. Dans un environnement qui doit délivrer les courriels, renseigner l’URL SMTP avec TLS et l’adresse d’envoi autorisée par le fournisseur. [Guide Mailpit](docker/README.md)
+
+Pour donner accès aux routes d’administration, renseigner `USER_ADMIN_USER_IDS` avec les identifiants `User.id` autorisés, séparés par des virgules. Une liste vide refuse l’accès à tous les comptes. [Configuration et routes IAM](libs/backend/auth/README.md)
 
 Pour démarrer les deux serveurs dans le même terminal :
 
@@ -55,7 +65,7 @@ pnpm run dev:web
 
 Dans `.env`, `API_PORT` définit le port de NestJS et la cible du proxy Angular. `WEB_PORT` définit le port du serveur de développement Angular. Redémarrer les serveurs après une modification.
 
-Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), créer un compte avec un mot de passe d’au moins 12 caractères et ajouter un projet. Le bouton « Consulter la liste REST » lit les mêmes données via REST. La documentation API est disponible dans [Swagger](http://127.0.0.1:3300/docs) et le point d’accès GraphQL est [ici](http://127.0.0.1:3300/graphql).
+Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), créer un compte avec un mot de passe d’au moins 12 caractères et ajouter un projet. Le bouton « Consulter la liste REST » lit les mêmes données via REST. La documentation API est disponible dans [Swagger](http://127.0.0.1:3500/docs) et le point d’accès GraphQL est [ici](http://127.0.0.1:3500/graphql).
 
 ## Structure
 
@@ -65,7 +75,7 @@ apps/
   frontend/angular-app/  Point d’entrée Angular, proxy et tests unitaires
 libs/
   backend/
-    auth/                Inscription, connexion, JWT et garde REST/GraphQL
+    auth/                Sessions, 2FA, récupération, validation d’adresse et clés API
     database/            Contrat Prisma 8 actif, artefacts générés et PrismaService
     domain/              Règles métier et requêtes pour les projets
     graphql/             Résolveurs Code First, DataLoader et lecture du catalogue
@@ -122,6 +132,7 @@ Le scénario vérifie les comportements suivants.
 - Inscription et connexion, avec rejet d’une adresse e-mail invalide, d’une inscription en double et d’un mot de passe incorrect.
 - Refus des requêtes non authentifiées sur les routes de projets REST et GraphQL.
 - Création et lecture d’un projet via GraphQL, lecture du même projet via REST et isolation entre comptes.
+- Rotation du jeton de renouvellement, enrôlement 2FA, validation d’adresse, réinitialisation du mot de passe et cycle de vie des clés API. Le scénario capture les courriels avec son propre serveur SMTP local.
 - Réponse de `/api/health` et disponibilité du document OpenAPI sur `/docs-json`.
 
 Chaque exécution crée des comptes et un projet qui restent dans la base PostgreSQL configurée. Utiliser la base locale de développement ou une base dédiée aux tests.

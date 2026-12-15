@@ -1,4 +1,8 @@
+import { AccountTokensService } from './account-tokens.service';
+import { ApiKeysService } from './api-keys.service';
+import { TotpService } from './totp.service';
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { DatabaseModule } from '@workspace/backend-database';
 import { AuthService } from './auth.service';
@@ -11,16 +15,16 @@ import { UsersAdminGuard } from './users-admin.guard';
     JwtModule.registerAsync({
       useFactory: () => {
         const secret = process.env.JWT_SECRET;
-        if (!secret || secret.length < 32) throw new Error('JWT_SECRET doit contenir au moins 32 caractères.');
+        if (!secret || Buffer.byteLength(secret) < 32) throw new Error('JWT_SECRET doit contenir au moins 32 octets.');
         return {
           secret,
-          signOptions: { algorithm: 'HS256', expiresIn: '1h', issuer: 'dev-workspace' },
-          verifyOptions: { algorithms: ['HS256'], issuer: 'dev-workspace' },
+          signOptions: { algorithm: 'HS256', expiresIn: '15m', issuer: 'dev-workspace', audience: 'dev-workspace-api' },
+          verifyOptions: { algorithms: ['HS256'], issuer: 'dev-workspace', audience: 'dev-workspace-api' },
         };
       },
     }),
   ],
-  providers: [AuthService, JwtGuard, UsersAdminGuard],
-  exports: [AuthService, JwtGuard, UsersAdminGuard, JwtModule],
+  providers: [AuthService, AccountTokensService, ApiKeysService, TotpService, JwtGuard, UsersAdminGuard, { provide: APP_GUARD, useExisting: JwtGuard }],
+  exports: [AuthService, AccountTokensService, ApiKeysService, TotpService, JwtGuard, UsersAdminGuard, JwtModule],
 })
 export class AuthModule {}

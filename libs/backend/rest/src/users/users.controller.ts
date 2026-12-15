@@ -6,13 +6,13 @@ import {
 import {
   ApiBearerAuth, ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse, ApiTags,
 } from '@nestjs/swagger';
-import { JwtGuard, UsersAdminGuard } from '@workspace/backend-auth';
+import { UsersAdminGuard } from '@workspace/backend-auth';
 import { UsersService } from '@workspace/backend-domain';
 import { CreateUserDto, UpdateUserDto, UserResponseDto } from './user.dto.js';
 
 @ApiTags('Utilisateurs')
 @ApiBearerAuth()
-@UseGuards(JwtGuard, UsersAdminGuard)
+@UseGuards(UsersAdminGuard)
 @Controller('api/users')
 export class UsersController {
   constructor(private readonly users: UsersService) {}

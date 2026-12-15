@@ -5,6 +5,7 @@ export interface Credentials {
 
 export interface Session {
   accessToken: string;
+  refreshToken?: string;
 }
 
 export interface ProjectSummary {

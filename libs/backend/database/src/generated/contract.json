@@ -707,6 +707,13 @@
           },
           "ApiKey": {
             "fields": {
+              "authVersion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -718,6 +725,16 @@
                 }
               },
               "deletedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "expiresAt": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -800,11 +817,17 @@
             },
             "storage": {
               "fields": {
+                "authVersion": {
+                  "column": "authVersion"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
                 "deletedAt": {
                   "column": "isDeletedDT"
+                },
+                "expiresAt": {
+                  "column": "expiresAt"
                 },
                 "id": {
                   "column": "id"
@@ -2745,7 +2768,14 @@
                 }
               },
               "passwordHash": {
-                "nullable": false,
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -2767,6 +2797,22 @@
                   "model": "Project",
                   "namespace": "public"
                 }
+              },
+              "user": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
               }
             },
             "storage": {
@@ -2779,6 +2825,9 @@
                 },
                 "passwordHash": {
                   "column": "passwordHash"
+                },
+                "userId": {
+                  "column": "userId"
                 }
               },
               "namespaceId": "public",
@@ -3971,6 +4020,13 @@
           },
           "RefreshToken": {
             "fields": {
+              "authVersion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -4040,6 +4096,9 @@
             "relations": {},
             "storage": {
               "fields": {
+                "authVersion": {
+                  "column": "authVersion"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -5288,6 +5347,13 @@
           },
           "Token": {
             "fields": {
+              "authVersion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -5343,6 +5409,13 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "targetEmail": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -5411,6 +5484,9 @@
             },
             "storage": {
               "fields": {
+                "authVersion": {
+                  "column": "authVersion"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -5431,6 +5507,9 @@
                 },
                 "published": {
                   "column": "published"
+                },
+                "targetEmail": {
+                  "column": "targetEmail"
                 },
                 "tokenId": {
                   "column": "tokenId"
@@ -5593,6 +5672,13 @@
                   "plane": "domain"
                 }
               },
+              "authVersion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -5724,6 +5810,13 @@
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastTotpStep": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -6198,6 +6291,22 @@
                   "namespace": "public"
                 }
               },
+              "projectMember": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Member",
+                  "namespace": "public"
+                }
+              },
               "uploadedFiles": {
                 "cardinality": "1:N",
                 "on": {
@@ -6256,6 +6365,9 @@
                 "Roles": {
                   "column": "Roles"
                 },
+                "authVersion": {
+                  "column": "authVersion"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -6306,6 +6418,9 @@
                 },
                 "lastName": {
                   "column": "lastName"
+                },
+                "lastTotpStep": {
+                  "column": "lastTotpStep"
                 },
                 "managerId": {
                   "column": "managerId"
@@ -7247,10 +7362,27 @@
             },
             "ApiKey": {
               "columns": {
+                "authVersion": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "expiresAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
                   "typeParams": {
                     "precision": 3
                   }
@@ -9029,10 +9161,37 @@
                 "passwordHash": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": true
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 }
               },
-              "foreignKeys": [],
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "userId"
+                    ]
+                  },
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Member"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                }
+              ],
               "indexes": [],
               "primaryKey": {
                 "columns": [
@@ -9043,6 +9202,11 @@
                 {
                   "columns": [
                     "email"
+                  ]
+                },
+                {
+                  "columns": [
+                    "userId"
                   ]
                 }
               ]
@@ -9923,6 +10087,15 @@
             },
             "RefreshToken": {
               "columns": {
+                "authVersion": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -10984,6 +11157,15 @@
                 }
               ],
               "columns": {
+                "authVersion": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -11039,6 +11221,11 @@
                     "value": true
                   },
                   "nullable": false
+                },
+                "targetEmail": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 },
                 "tokenId": {
                   "codecId": "pg/text@1",
@@ -11325,6 +11512,15 @@
                     "plane": "storage"
                   }
                 },
+                "authVersion": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -11435,6 +11631,11 @@
                 "lastName": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
+                  "nullable": true
+                },
+                "lastTotpStep": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": true
                 },
                 "managerId": {
@@ -11880,6 +12081,7 @@
                     ]
                   },
                   "onDelete": "cascade",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "userId"
@@ -12355,7 +12557,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cfca75963ac0f808c1df1c6d185c70235d715cff8a487b8c9d5e4aeb55f55e76"
+    "storageHash": "095b000d83f678ef027a1f7ef5316c382acdfacb701ca69899d9bada462fddf1"
   },
   "execution": {
     "executionHash": "d6d316acdccb11cda30e3b69a5262e382300268e4b3388a78e66aa4fdfdf426e",
