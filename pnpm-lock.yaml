@@ -198,8 +198,8 @@ importers:
         specifier: ^22.3.3
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
       '@apollo/client':
-        specifier: ^4.3.10
-        version: 4.3.10(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
+        specifier: ^4.3.11
+        version: 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
       '@apollo/server':
         specifier: ^6.0.0
         version: 6.0.0(graphql@17.1.0)(supports-color@8.1.1)
@@ -211,31 +211,31 @@ importers:
         version: 3.2.0(graphql@17.1.0)
       '@nestjs/apollo':
         specifier: ^14.2.2
-        version: 14.2.2(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(@as-integrations/express5@2.0.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(express@5.3.0(supports-color@8.1.1)))(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(@nestjs/graphql@14.2.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3))(graphql@17.1.0)
+        version: 14.2.2(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(@as-integrations/express5@2.0.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(express@5.3.0(supports-color@8.1.1)))(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(@nestjs/graphql@14.2.2(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3))(graphql@17.1.0)
       '@nestjs/common':
-        specifier: ^12.6.3
-        version: 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+        specifier: ^12.7.0
+        version: 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/core':
-        specifier: ^12.6.3
-        version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+        specifier: ^12.7.0
+        version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/graphql':
         specifier: ^14.2.2
-        version: 14.2.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)
+        version: 14.2.2(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)
       '@nestjs/jwt':
         specifier: ^12.0.5
-        version: 12.0.5(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))
+        version: 12.0.5(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))
       '@nestjs/platform-express':
-        specifier: ^12.6.3
-        version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@8.1.1)
+        specifier: ^12.7.0
+        version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/swagger':
         specifier: ^12.1.3
-        version: 12.1.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)
+        version: 12.1.3(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)
       '@prisma/orm-postgres':
         specifier: ^8.0.0-rc.28
         version: 8.0.0-rc.28(148e2b945d819e0171414d8321a456e1)
       apollo-angular:
         specifier: ^14.2.0
-        version: 14.2.0(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@apollo/client@4.3.10(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)(rxjs@7.8.2)
+        version: 14.2.0(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)(rxjs@7.8.2)
       class-transformer:
         specifier: ^0.5.1
         version: 0.5.1
@@ -272,7 +272,7 @@ importers:
     devDependencies:
       '@angular/build':
         specifier: ^22.3.1
-        version: 22.3.1(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3))(@angular/compiler@22.3.3)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.34)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.2.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)))(yaml@2.9.1)
+        version: 22.3.1(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3))(@angular/compiler@22.3.3)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.34)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)))(yaml@2.9.1)
       '@angular/cli':
         specifier: ^22.3.1
         version: 22.3.1(@types/node@26.6.12)(chokidar@6.0.0)
@@ -290,7 +290,7 @@ importers:
         version: 7.0.1(graphql@17.1.0)
       '@nx/eslint-plugin':
         specifier: 24.1.1
-        version: 24.1.1(@babel/traverse@7.29.16(supports-color@8.1.1))(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(nx@24.1.1(typescript@6.0.3))(supports-color@8.1.1)(typescript-eslint@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+        version: 24.1.1(@babel/traverse@7.29.16(supports-color@8.1.1))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(nx@24.1.1(typescript@6.0.3))(supports-color@8.1.1)(typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
@@ -304,11 +304,11 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       eslint:
-        specifier: 10.16.0
-        version: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+        specifier: 10.17.0
+        version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       jsdom:
-        specifier: ^31.2.0
-        version: 31.2.0(@noble/hashes@2.4.0)
+        specifier: ^31.3.0
+        version: 31.3.0(@noble/hashes@2.4.0)
       nx:
         specifier: 24.1.1
         version: 24.1.1(typescript@6.0.3)
@@ -319,11 +319,11 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       typescript-eslint:
-        specifier: 8.75.0
-        version: 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+        specifier: 8.76.0
+        version: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(jsdom@31.2.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
 
 packages:
 
@@ -497,8 +497,8 @@ packages:
     peerDependencies:
       graphql: 14.x || 15.x || 16.x || 17.x
 
-  '@apollo/client@4.3.10':
-    resolution: {integrity: sha512-+PjwQSZTcvmRprmTG99nANujWLuESrQzoSyWFZFOKCDA0sxR0rzv7Eps+mFDgwTP0u8pzJv8yEE7Wc0iJ/iZmg==}
+  '@apollo/client@4.3.11':
+    resolution: {integrity: sha512-+3zqBQ9/AHvz+SxvAuo2LmzpsCCbHdWlqP58zicdI/W0vIM2cvvHnZnEaazEMte/0v/h0Vcvhigf0MjnnV3r2g==}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -2281,8 +2281,8 @@ packages:
       '@as-integrations/fastify':
         optional: true
 
-  '@nestjs/common@12.6.3':
-    resolution: {integrity: sha512-JRVLUHcammshqrMzWBNRsGNkHUM6H7HG3dTlye60F67HogVJE3zKYs/6rtTljL68prerKqB0sinh6M9Ch8MyIQ==}
+  '@nestjs/common@12.7.0':
+    resolution: {integrity: sha512-V7EzM69SjClol6kPrnq/u3RlDQoq6aQUN4iWIuqoZQ/CxX9LRrGLyQYPDHCleI2Jts8f2/T7Wph1cU3FQ3/dnQ==}
     peerDependencies:
       class-transformer: '>=0.4.1'
       class-validator: '>=0.13.2'
@@ -2294,8 +2294,8 @@ packages:
       class-validator:
         optional: true
 
-  '@nestjs/core@12.6.3':
-    resolution: {integrity: sha512-q5wtXasSuBAlBbnNk542nvTZylTV5ew30hxNpzjbB4eA3kKjbHq+LBiNgSOjlin5gWE1f1C56Q8SI9qyU4XOKQ==}
+  '@nestjs/core@12.7.0':
+    resolution: {integrity: sha512-QTbbA0H6XOUuGMfL/egSbH3na+c7PrwOcfvg4yHftACrjI3n7pirRymblwyS3/XvZuc+dzW/+wTwAAQj9DfbOg==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@nestjs/common': ^12.0.0
@@ -2355,8 +2355,8 @@ packages:
       class-validator:
         optional: true
 
-  '@nestjs/platform-express@12.6.3':
-    resolution: {integrity: sha512-lvyUZbtp8VC7sksQHcUkLWJRlxyGvlYFptwZvQXcBw9r85MeX3XAJO/4ETQzFP4atxTIJ9qcT8prMESjmYv3xQ==}
+  '@nestjs/platform-express@12.7.0':
+    resolution: {integrity: sha512-jbJMEcDWY7Ju1Aade0SrQq2iDC7/nAjnbjmB6AspFGq42NDGiWFSLtiiewdNGmc+d9yq+nqiewQ99aCgLPdzOA==}
     peerDependencies:
       '@nestjs/common': ^12.0.0
       '@nestjs/core': ^12.0.0
@@ -3261,9 +3261,6 @@ packages:
   '@types/esquery@1.5.4':
     resolution: {integrity: sha512-yYO4Q8H+KJHKW1rEeSzHxcZi90durqYgWVfnh5K6ZADVBjBv2e1NEveYX5yT2bffgN7RqzH3k9930m+i2yBoMA==}
 
-  '@types/esrecurse@4.3.1':
-    resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
-
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -3324,16 +3321,16 @@ packages:
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
-  '@typescript-eslint/eslint-plugin@8.75.0':
-    resolution: {integrity: sha512-v5P+L8ewNJEfnuJ7wxiSeBGsMc+iExY2nqAk5Yc57VPWBtZTh6PpNvnUlZ+KqqeWGPKjOe6S+aHkZVePCzrA/Q==}
+  '@typescript-eslint/eslint-plugin@8.76.0':
+    resolution: {integrity: sha512-zZlTnZBaPtAuFcbFsFjUU5DcAj47rn4YH6I1gmIt9KqWYwsSjVDM6Sw/HlahpynfX/a2tTu3ybRCqUeuLMWS2g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
-      '@typescript-eslint/parser': ^8.75.0
+      '@typescript-eslint/parser': ^8.76.0
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/parser@8.75.0':
-    resolution: {integrity: sha512-mhMAw99nJSrdPR+UWSy7UDvBGpfMGE9hPujCEY1vmYKj4QHos5numYOkRn+5qRmHyKX5LVjBtHVNZZNU+rmHJQ==}
+  '@typescript-eslint/parser@8.76.0':
+    resolution: {integrity: sha512-3eGOjslPhz/9Z+UMVI7G/4zPc1PseTX6OufRtD9kdEOyTLNgisAAMFs/3AdMUHzigs+Cdnqz74CsOKJcSouk6g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -3351,8 +3348,8 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/project-service@8.75.0':
-    resolution: {integrity: sha512-3D9zcinMobQCS9X/hdSJORXEgdzG57172peZak1I3bJiHQaZqBFyhDWdf+oUUcnOtytrL/vCZGUqGF40QsfEIQ==}
+  '@typescript-eslint/project-service@8.76.0':
+    resolution: {integrity: sha512-2gboj5OdZnSy8fa18oda9Tq1Ci12bkES1zKI1CGS3a2jHWaFQblglQdH6jbupOp7edEcEhrEG4Z03NaX4zEVpg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
@@ -3365,8 +3362,8 @@ packages:
     resolution: {integrity: sha512-kpOdpu4CpWN5U38ox3f727DwWRBtUAVhyUJtqTBYe5gf2wYoxac7PgKP14txrxN7ICVtcjlLdzjqfRgpSnDKvQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/scope-manager@8.75.0':
-    resolution: {integrity: sha512-c3F79eSLeoPUA1fHaazW9yaGGWms685tI776J97YYaQhcf+k5FggeOeQdc8TAkXixsSOMSbwFkCzCG21Dc/xeg==}
+  '@typescript-eslint/scope-manager@8.76.0':
+    resolution: {integrity: sha512-KVbsme1Zf4klZYq/1gzE3J2jtE/k34FrFv/Fx7il62SkIaL+d+nMOKDK8fe4wuaDpcAFMWsV5lZQeCdpV6AKfA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/tsconfig-utils@8.73.0':
@@ -3381,8 +3378,8 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/tsconfig-utils@8.75.0':
-    resolution: {integrity: sha512-e5qNxB9FM2WS11K68FG6wG8IOqu7chP+UF8a9iRE3qqUCn3xyJfTYtwV9UGkkjeYnIfRRhEKgAKLUuEJw/Wb5A==}
+  '@typescript-eslint/tsconfig-utils@8.76.0':
+    resolution: {integrity: sha512-YMfqFYyL+K7X+yE2n+NTgDbctdSfZUF4WkAb0KUFskdY59JSxLWfes7H891oRsDnUbG2RJR3IOy/krOlUsvr4A==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
@@ -3394,8 +3391,8 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/type-utils@8.75.0':
-    resolution: {integrity: sha512-Btuk2h4MGSPwgwssHV7NNwhZMobMD6X37SMsIazKc83g4jDqocXsAlCaR0HZP/ro/pxsleEqpIUujWu7qZRnyQ==}
+  '@typescript-eslint/type-utils@8.76.0':
+    resolution: {integrity: sha512-Jg1Ssxg6AwIv9oHJ3KjH2UPM00SwCg457s2cVxRcdsuE6Mh1ufdpRgnjOlpKNaitfUHIcPreu1UVD2ZhVZLiEg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -3409,8 +3406,8 @@ packages:
     resolution: {integrity: sha512-MpnMrJCVNpP1iVL8NiHkQZgQqIMBH5ewDGUPBh1pqQXwFtMFjsl1M03QcYPXmv6stCKEiF0PN7CGbU1ZbXFzEA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/types@8.75.0':
-    resolution: {integrity: sha512-bDZr54iF5Mv8+sgb4bMmR/mnEDW2MC8Ge0ZtCTWyHNOtNgYWrV4QzJsw6/pTXmpduX6TSKKExuX/ylh4rFIePg==}
+  '@typescript-eslint/types@8.76.0':
+    resolution: {integrity: sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/typescript-estree@8.73.0':
@@ -3433,14 +3430,17 @@ packages:
       '@typescript/native':
         optional: true
 
-  '@typescript-eslint/typescript-estree@8.75.0':
-    resolution: {integrity: sha512-/YV664D7yeU8cQDrEFZTBJQYJVHcCBS1KF5SvpxBdrLlSxC1Y/UYFZ63sg5EvsKa4ttmyVtWJ6esDn0oiShwiw==}
+  '@typescript-eslint/typescript-estree@8.76.0':
+    resolution: {integrity: sha512-EMNEt7arO9LBf2STCerEOuEmw8MPdIt3LDBAbvPM3w4vSrJomCto6p2kZ4QGUvPH8dEV86FyHLeZ5hEJ3Yoj7g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript/native': npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
+      tsrs: '>=7.1.0-beta.tsrs2'
       typescript: '>=4.8.4 <6.1.0'
     peerDependenciesMeta:
       '@typescript/native':
+        optional: true
+      tsrs:
         optional: true
 
   '@typescript-eslint/utils@8.73.0':
@@ -3457,8 +3457,8 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/utils@8.75.0':
-    resolution: {integrity: sha512-VEYPv7w9qaqhXWmrueSMdKvlMUyPKYzXuIaJNQsns/l/fcS/2mZ3RmL1RyW9fnO3Q+odgu7SF/Qv1idQigaAlQ==}
+  '@typescript-eslint/utils@8.76.0':
+    resolution: {integrity: sha512-jFiCteg98LbMXBmGG9/5LKd2o9YrM030MzvxST6mWAIZcVCAIqIqWq9R3OhUiglBWujn4DVwJid5dG3Afckq6g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -3472,8 +3472,8 @@ packages:
     resolution: {integrity: sha512-XSZmOtMUbWCBIM+2BK134FyMFxmll1mW2mPLk/PSwYQYzGIPMgJAqL929U4qXVizLv7Xq5b7r41/o7Ombuwk0g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/visitor-keys@8.75.0':
-    resolution: {integrity: sha512-uuz/zMKujKQzgU4k5ehS/H85l1tWgRq6W4Lk2YsQqPeNwM4YuiP1ri/jlhow3UZvGOdbVuphzKLojMml5YTEJQ==}
+  '@typescript-eslint/visitor-keys@8.76.0':
+    resolution: {integrity: sha512-6UpwGN+GRJHab+ultfBzfKzUMZL4yaRAWvcpZt/l8ZavFItPL25s+c+NmhkodlvngWmvVcrWMG6/g+aRClQmjg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@vercel/detect-agent@1.2.7':
@@ -4121,6 +4121,9 @@ packages:
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
 
+  character-entities@2.0.2:
+    resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
+
   chardet@2.2.0:
     resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
 
@@ -4522,8 +4525,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-scope@9.1.2:
-    resolution: {integrity: sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==}
+  eslint-scope@9.1.3:
+    resolution: {integrity: sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   eslint-visitor-keys@3.4.3:
@@ -4534,8 +4537,8 @@ packages:
     resolution: {integrity: sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  eslint@10.16.0:
-    resolution: {integrity: sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==}
+  eslint@10.17.0:
+    resolution: {integrity: sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     hasBin: true
     peerDependencies:
@@ -4555,10 +4558,6 @@ packages:
   esquery@1.7.0:
     resolution: {integrity: sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==}
     engines: {node: '>=0.10'}
-
-  esrecurse@4.3.0:
-    resolution: {integrity: sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==}
-    engines: {node: '>=4.0'}
 
   estraverse@5.3.0:
     resolution: {integrity: sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==}
@@ -5116,8 +5115,8 @@ packages:
     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
 
-  jsdom@31.2.0:
-    resolution: {integrity: sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA==}
+  jsdom@31.3.0:
+    resolution: {integrity: sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@napi-rs/canvas': ^1.0.13
@@ -6461,8 +6460,8 @@ packages:
     resolution: {integrity: sha512-s9euYHM//T3loJtbNUYdbAzsMlvKBeRS+XCLFy+UGosMQH19Hwjap5k19i4PPAEJJBsVIpMpVTxl4fIqCuNfUg==}
     engines: {node: '>=14.16'}
 
-  tough-cookie@6.1.0:
-    resolution: {integrity: sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==}
+  tough-cookie@6.1.1:
+    resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
     engines: {node: '>=16'}
 
   tr46@0.0.3:
@@ -6552,8 +6551,8 @@ packages:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
     engines: {node: '>= 0.4'}
 
-  typescript-eslint@8.75.0:
-    resolution: {integrity: sha512-78XFXqlBBqxVTIeaGGx4bRah1MR7c+QOofHwMYbb7stqu81k1ZN05e9/jF6LocJO79iYbh8omJieVyybXbYmzQ==}
+  typescript-eslint@8.76.0:
+    resolution: {integrity: sha512-PWauS8t9tmFysH7JwtWPnRc7Pw2B+b8v6YvqCJJFu4q6Sl5j42yIU3eCopRdEuH+H6O19G9esYBn0A1Xlcbq0g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -6809,8 +6808,8 @@ packages:
     resolution: {integrity: sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw==}
     engines: {node: '>=20'}
 
-  whatwg-url@17.3.1:
-    resolution: {integrity: sha512-PjZzw+QY5MEyuQkR+i/QYIEUk7/27xBTibgmox/azhKrvn/UzcZrIIE3JvLl7KHCD3LmIvUmkbvdLlSbyLRbLw==}
+  whatwg-url@17.3.2:
+    resolution: {integrity: sha512-geKklwTwLAni5atRuPoIyfEM4UnKir8/tK6UuloFwdtsZzf/7AHzqlKg0CAuY+ofhevq26WEub66RWVn9TTAAg==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
   whatwg-url@5.0.0:
@@ -7042,7 +7041,7 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@angular/build@22.3.1(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3))(@angular/compiler@22.3.3)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.34)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.2.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)))(yaml@2.9.1)':
+  '@angular/build@22.3.1(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3))(@angular/compiler@22.3.3)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.34)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)))(yaml@2.9.1)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2203.1(chokidar@6.0.0)
@@ -7082,7 +7081,7 @@ snapshots:
       '@oxc-parser/binding-wasm32-wasi': 0.158.0
       lmdb: 3.5.9
       postcss: 8.5.34
-      vitest: 5.1.2(@types/node@26.6.12)(jsdom@31.2.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -7162,7 +7161,7 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  '@apollo/client@4.3.10(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)':
+  '@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1
@@ -8380,9 +8379,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))':
+  '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))':
     dependencies:
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.4': {}
@@ -9200,12 +9199,12 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@nestjs/apollo@14.2.2(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(@as-integrations/express5@2.0.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(express@5.3.0(supports-color@8.1.1)))(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(@nestjs/graphql@14.2.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3))(graphql@17.1.0)':
+  '@nestjs/apollo@14.2.2(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(@as-integrations/express5@2.0.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(express@5.3.0(supports-color@8.1.1)))(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(@nestjs/graphql@14.2.2(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3))(graphql@17.1.0)':
     dependencies:
       '@apollo/server': 6.0.0(graphql@17.1.0)(supports-color@8.1.1)
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
-      '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/graphql': 14.2.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/graphql': 14.2.2(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)
       graphql: 17.1.0
       iterall: 1.3.0
       lodash.omit: 4.18.0
@@ -9213,7 +9212,7 @@ snapshots:
     optionalDependencies:
       '@as-integrations/express5': 2.0.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@8.1.1))(express@5.3.0(supports-color@8.1.1))
 
-  '@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)':
+  '@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       file-type: 22.3.0(supports-color@8.1.1)
@@ -9229,9 +9228,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@nestjs/core@12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
+  '@nestjs/core@12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
     dependencies:
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@standard-schema/spec': 1.1.0
       fast-safe-stringify: 2.1.1
       iterare: 1.2.1
       path-to-regexp: 8.4.2
@@ -9240,16 +9240,16 @@ snapshots:
       tslib: 2.9.1
       uid: 2.0.2
     optionalDependencies:
-      '@nestjs/platform-express': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/platform-express': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@8.1.1)
 
-  '@nestjs/graphql@14.2.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)':
+  '@nestjs/graphql@14.2.2(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(graphql@17.1.0)(reflect-metadata@0.2.2)(typescript@6.0.3)':
     dependencies:
       '@graphql-tools/merge': 9.2.8(graphql@17.1.0)
       '@graphql-tools/schema': 10.1.5(graphql@17.1.0)
       '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
-      '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/mapped-types': 12.0.1(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/mapped-types': 12.0.1(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)
       chokidar: 4.0.3
       es-toolkit: 1.53.2
       graphql: 17.1.0
@@ -9270,24 +9270,24 @@ snapshots:
       - crossws
       - utf-8-validate
 
-  '@nestjs/jwt@12.0.5(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))':
+  '@nestjs/jwt@12.0.5(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))':
     dependencies:
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@types/jsonwebtoken': 9.0.10
       jsonwebtoken: 9.0.3
 
-  '@nestjs/mapped-types@12.0.1(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)':
+  '@nestjs/mapped-types@12.0.1(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)':
     dependencies:
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       reflect-metadata: 0.2.2
     optionalDependencies:
       class-transformer: 0.5.1
       class-validator: 0.15.1
 
-  '@nestjs/platform-express@12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@8.1.1)':
+  '@nestjs/platform-express@12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@8.1.1)':
     dependencies:
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
-      '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       cors: 2.8.6
       express: 5.3.0(supports-color@8.1.1)
       multer: 2.5.0
@@ -9297,12 +9297,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@nestjs/swagger@12.1.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)':
+  '@nestjs/swagger@12.1.3(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.0)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)':
     dependencies:
       '@microsoft/tsdoc': 0.17.1
-      '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
-      '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/mapped-types': 12.0.1(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)
+      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+      '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/mapped-types': 12.0.1(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)
       '@standard-schema/spec': 1.1.0
       es-toolkit: 1.53.2
       js-yaml: 5.5.0
@@ -9325,24 +9325,24 @@ snapshots:
       tslib: 2.9.1
       yargs-parser: 21.1.1
 
-  '@nx/eslint-plugin@24.1.1(@babel/traverse@7.29.16(supports-color@8.1.1))(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(nx@24.1.1(typescript@6.0.3))(supports-color@8.1.1)(typescript-eslint@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)':
+  '@nx/eslint-plugin@24.1.1(@babel/traverse@7.29.16(supports-color@8.1.1))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(nx@24.1.1(typescript@6.0.3))(supports-color@8.1.1)(typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
       '@nx/devkit': 24.1.1(nx@24.1.1(typescript@6.0.3))
       '@nx/js': 24.1.1(@babel/traverse@7.29.16(supports-color@8.1.1))(nx@24.1.1(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)
       '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
-      '@typescript-eslint/type-utils': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.73.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/type-utils': 8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.73.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       confusing-browser-globals: 1.0.11
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       globals: 17.15.0
       jsonc-eslint-parser: 2.4.2
       picocolors: 1.1.1
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@typescript-eslint/parser': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       typescript: 6.0.3
-      typescript-eslint: 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -10089,8 +10089,6 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  '@types/esrecurse@4.3.1': {}
-
   '@types/estree@1.0.11': {}
 
   '@types/express-serve-static-core@5.1.3':
@@ -10158,15 +10156,15 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/scope-manager': 8.75.0
-      '@typescript-eslint/type-utils': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/visitor-keys': 8.75.0
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/type-utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/visitor-keys': 8.76.0
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       ignore: 7.0.12
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -10174,19 +10172,21 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
+      - tsrs
 
-  '@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/scope-manager': 8.75.0
-      '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/visitor-keys': 8.75.0
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
+      - tsrs
 
   '@typescript-eslint/project-service@8.73.0(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
@@ -10206,10 +10206,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/project-service@8.75.0(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/project-service@8.76.0(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
-      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -10225,10 +10225,10 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
 
-  '@typescript-eslint/scope-manager@8.75.0':
+  '@typescript-eslint/scope-manager@8.76.0':
     dependencies:
-      '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/visitor-keys': 8.75.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/visitor-keys': 8.76.0
 
   '@typescript-eslint/tsconfig-utils@8.73.0(typescript@6.0.3)':
     dependencies:
@@ -10238,41 +10238,42 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/tsconfig-utils@8.75.0(typescript@6.0.3)':
+  '@typescript-eslint/tsconfig-utils@8.76.0(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       debug: 4.4.3(supports-color@8.1.1)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/type-utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       debug: 4.4.3(supports-color@8.1.1)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
+      - tsrs
 
   '@typescript-eslint/types@8.73.0': {}
 
   '@typescript-eslint/types@8.74.0': {}
 
-  '@typescript-eslint/types@8.75.0': {}
+  '@typescript-eslint/types@8.76.0': {}
 
   '@typescript-eslint/typescript-estree@8.73.0(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
@@ -10304,12 +10305,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/typescript-estree@8.75.0(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/typescript-estree@8.76.0(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/project-service': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
-      '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/visitor-keys': 8.75.0
+      '@typescript-eslint/project-service': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 11.0.9
       semver: 7.8.6
@@ -10319,41 +10320,42 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.73.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.73.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.73.0
       '@typescript-eslint/types': 8.73.0
       '@typescript-eslint/typescript-estree': 8.73.0(supports-color@8.1.1)(typescript@6.0.3)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(supports-color@8.1.1)(typescript@6.0.3)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
-      '@typescript-eslint/scope-manager': 8.75.0
-      '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
+      - tsrs
 
   '@typescript-eslint/visitor-keys@8.73.0':
     dependencies:
@@ -10365,9 +10367,9 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       eslint-visitor-keys: 5.0.1
 
-  '@typescript-eslint/visitor-keys@8.75.0':
+  '@typescript-eslint/visitor-keys@8.76.0':
     dependencies:
-      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/types': 8.76.0
       eslint-visitor-keys: 5.0.1
 
   '@vercel/detect-agent@1.2.7': {}
@@ -10642,10 +10644,10 @@ snapshots:
 
   ansis@4.5.0: {}
 
-  apollo-angular@14.2.0(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@apollo/client@4.3.10(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)(rxjs@7.8.2):
+  apollo-angular@14.2.0(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)(rxjs@7.8.2):
     dependencies:
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
-      '@apollo/client': 4.3.10(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
+      '@apollo/client': 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
       graphql: 17.1.0
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -10937,6 +10939,8 @@ snapshots:
 
   change-case@5.4.4: {}
 
+  character-entities@2.0.2: {}
+
   chardet@2.2.0: {}
 
   chokidar@4.0.3:
@@ -11102,7 +11106,7 @@ snapshots:
   data-urls@8.0.0(@noble/hashes@2.4.0):
     dependencies:
       whatwg-mimetype: 5.0.0
-      whatwg-url: 17.3.1(@noble/hashes@2.4.0)
+      whatwg-url: 17.3.2(@noble/hashes@2.4.0)
     transitivePeerDependencies:
       - '@noble/hashes'
 
@@ -11284,20 +11288,18 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-scope@9.1.2:
+  eslint-scope@9.1.3:
     dependencies:
-      '@types/esrecurse': 4.3.1
       '@types/estree': 1.0.11
-      esrecurse: 4.3.0
       estraverse: 5.3.0
 
   eslint-visitor-keys@3.4.3: {}
 
   eslint-visitor-keys@5.0.1: {}
 
-  eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1):
+  eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@eslint-community/regexpp': 4.12.4
       '@eslint/config-array': 0.23.7(supports-color@8.1.1)
       '@eslint/config-helpers': 0.7.0
@@ -11311,7 +11313,7 @@ snapshots:
       cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@8.1.1)
       escape-string-regexp: 4.0.0
-      eslint-scope: 9.1.2
+      eslint-scope: 9.1.3
       eslint-visitor-keys: 5.0.1
       espree: 11.2.0
       esquery: 1.7.0
@@ -11345,10 +11347,6 @@ snapshots:
       eslint-visitor-keys: 3.4.3
 
   esquery@1.7.0:
-    dependencies:
-      estraverse: 5.3.0
-
-  esrecurse@4.3.0:
     dependencies:
       estraverse: 5.3.0
 
@@ -11884,11 +11882,12 @@ snapshots:
     dependencies:
       argparse: 3.0.4
 
-  jsdom@31.2.0(@noble/hashes@2.4.0):
+  jsdom@31.3.0(@noble/hashes@2.4.0):
     dependencies:
       '@exodus/bytes': 1.16.0(@noble/hashes@2.4.0)
       bcp-47: 3.0.1
       bcp-47-match: 3.0.0
+      character-entities: 2.0.2
       data-urls: 8.0.0(@noble/hashes@2.4.0)
       decimal.js: 10.6.0
       html-encoding-sniffer: 7.0.0(@noble/hashes@2.4.0)
@@ -11897,12 +11896,12 @@ snapshots:
       parse5: 8.1.1
       parse5-parser-stream: 8.1.1
       saxes: 6.0.0
-      tough-cookie: 6.1.0
+      tough-cookie: 6.1.1
       undici: 8.14.1
       w3c-xmlserializer: 6.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
-      whatwg-url: 17.3.1(@noble/hashes@2.4.0)
+      whatwg-url: 17.3.2(@noble/hashes@2.4.0)
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -13392,7 +13391,7 @@ snapshots:
       '@tokenizer/token': 0.3.0
       ieee754: 1.2.1
 
-  tough-cookie@6.1.0:
+  tough-cookie@6.1.1:
     dependencies:
       tldts: 7.6.4
 
@@ -13470,17 +13469,18 @@ snapshots:
       es-errors: 1.3.0
       is-typed-array: 1.1.15
 
-  typescript-eslint@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
+  typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/parser': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/typescript-estree': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
+      - tsrs
 
   typescript@6.0.3: {}
 
@@ -13580,7 +13580,7 @@ snapshots:
       sass-embedded: 1.108.2
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.2.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
@@ -13598,7 +13598,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
-      jsdom: 31.2.0(@noble/hashes@2.4.0)
+      jsdom: 31.3.0(@noble/hashes@2.4.0)
     transitivePeerDependencies:
       - msw
 
@@ -13636,7 +13636,7 @@ snapshots:
 
   whatwg-mimetype@5.0.0: {}
 
-  whatwg-url@17.3.1(@noble/hashes@2.4.0):
+  whatwg-url@17.3.2(@noble/hashes@2.4.0):
     dependencies:
       '@exodus/bytes': 1.16.0(@noble/hashes@2.4.0)
       tr46: 7.0.0
