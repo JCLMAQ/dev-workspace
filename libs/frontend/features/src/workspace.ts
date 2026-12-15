@@ -4,54 +4,70 @@ import { ProjectsApi, type ProjectsQuery } from '@workspace/frontend-data-access
 import { RestApi } from '@workspace/frontend-data-access/rest/api';
 import { IamAccess } from './iam-access';
 import { IamSettings } from './iam-settings';
+import { Layout } from '@workspace/frontend-ui/layout';
 import { Panel } from '@workspace/frontend-ui/panel';
 import type { ProjectSummary } from '@workspace/shared-types';
 
 @Component({
   selector: 'workspace-app',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IamAccess, IamSettings, Panel],
+  imports: [IamAccess, IamSettings, Layout, Panel],
   template: `
-    <main>
-      <header><h1>Dev Workspace</h1></header>
-      <workspace-panel>
+    <workspace-layout #layout>
+      <nav layout-navigation class="workspace-nav" aria-label="Espace de travail">
         @if (rest.token()) {
-          <nav class="actions workspace-nav" aria-label="Espace de travail">
-            <button type="button" class="secondary" [disabled]="busy()" [attr.aria-current]="view() === 'projects' ? 'page' : null"
-              (click)="show('projects')">Mes projets</button>
-            <button type="button" class="secondary" [disabled]="busy()" [attr.aria-current]="view() === 'security' ? 'page' : null"
-              (click)="show('security')">Sécurité du compte</button>
-            <button class="secondary" type="button" [disabled]="busy()" (click)="signOut()">Déconnexion</button>
-          </nav>
-          @if (view() === 'security') {
-            <workspace-iam-settings (totpActivated)="signOut(true)" />
-          } @else {
-            <h2>Mes projets</h2>
-            <form (submit)="create($event, name)">
-              <label for="name">Nom du projet</label>
-              <input #name id="name" required maxlength="100" />
-              <button [disabled]="busy()">Créer le projet</button>
-            </form>
-            <ul>
-              @for (project of projects(); track project.id) {
-                <li><strong>{{ project.name }}</strong><span>{{ project.owner.email }}</span></li>
-              } @empty {
-                <li>Aucun projet pour le moment.</li>
-              }
-            </ul>
-            <button class="secondary" type="button" [disabled]="busy()" (click)="loadRest()">Consulter la liste REST</button>
-            @if (restProjects(); as summary) {
-              <p>REST · {{ summary.length }} projet(s)</p>
-            }
-          }
+          <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'projects' ? 'page' : null"
+            aria-label="Mes projets" title="Mes projets" (click)="show('projects'); layout.dismissMenu()">
+            <span class="nav-icon" aria-hidden="true" data-icon="▤"></span><span class="nav-label">Mes projets</span>
+          </button>
+          <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'security' ? 'page' : null"
+            aria-label="Sécurité du compte" title="Sécurité du compte" (click)="show('security'); layout.dismissMenu()">
+            <span class="nav-icon" aria-hidden="true" data-icon="⚿"></span><span class="nav-label">Sécurité du compte</span>
+          </button>
+          <button type="button" [disabled]="busy()" aria-label="Déconnexion" title="Déconnexion"
+            (click)="signOut(); layout.dismissMenu()">
+            <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">Déconnexion</span>
+          </button>
         } @else {
-          @if (notice()) { <p role="status">{{ notice() }}</p> }
-          <workspace-iam-access (authenticated)="onAuthenticated()" />
+          <button type="button" aria-current="page" aria-label="Connexion" title="Connexion"
+            (click)="layout.dismissMenu(); access.focus()">
+            <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">Connexion</span>
+          </button>
         }
-        @if (busy()) { <p role="status">Chargement…</p> }
-        @if (error()) { <p role="alert">{{ error() }}</p> }
-      </workspace-panel>
-    </main>
+      </nav>
+      <div class="workspace-content" #access tabindex="-1">
+        <workspace-panel>
+          @if (rest.token()) {
+            @if (view() === 'security') {
+              <workspace-iam-settings (totpActivated)="signOut(true)" />
+            } @else {
+              <h2>Mes projets</h2>
+              <form (submit)="create($event, name)">
+                <label for="name">Nom du projet</label>
+                <input #name id="name" required maxlength="100" />
+                <button [disabled]="busy()">Créer le projet</button>
+              </form>
+              <ul>
+                @for (project of projects(); track project.id) {
+                  <li><strong>{{ project.name }}</strong><span>{{ project.owner.email }}</span></li>
+                } @empty {
+                  <li>Aucun projet pour le moment.</li>
+                }
+              </ul>
+              <button class="secondary" type="button" [disabled]="busy()" (click)="loadRest()">Consulter la liste REST</button>
+              @if (restProjects(); as summary) {
+                <p>REST · {{ summary.length }} projet(s)</p>
+              }
+            }
+          } @else {
+            @if (notice()) { <p role="status">{{ notice() }}</p> }
+            <workspace-iam-access (authenticated)="onAuthenticated()" />
+          }
+          @if (busy()) { <p role="status">Chargement…</p> }
+          @if (error()) { <p role="alert">{{ error() }}</p> }
+        </workspace-panel>
+      </div>
+    </workspace-layout>
   `,
 })
 export class Workspace {

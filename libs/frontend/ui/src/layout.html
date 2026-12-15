@@ -1,0 +1,23 @@
+<header class="toolbar">
+  <button #menuButton type="button" class="icon-button" aria-label="Menu de navigation"
+    aria-controls="workspace-sidebar" [attr.aria-expanded]="menu() !== 'closed'" (click)="toggleMenu()">
+    <span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <h1>Dev Workspace</h1>
+  <button type="button" class="icon-button theme-toggle" aria-label="Thème sombre"
+    [attr.aria-pressed]="dark()" (click)="dark.set(!dark())">
+    <span aria-hidden="true">{{ dark() ? '☀' : '☾' }}</span>
+  </button>
+</header>
+
+<div class="body">
+  <aside class="sidebar" id="workspace-sidebar" [inert]="menu() === 'closed'">
+    <ng-content select="[layout-navigation]" />
+  </aside>
+  @if (mobile() && menu() === 'open') {
+    <div class="backdrop" aria-hidden="true" (click)="dismissMenu()"></div>
+  }
+  <main [inert]="mobile() && menu() === 'open'">
+    <ng-content />
+  </main>
+</div>

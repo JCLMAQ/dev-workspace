@@ -1,0 +1,102 @@
+:host {
+  --layout-background: #f9f9ff;
+  --layout-surface: #fff;
+  --layout-sidebar: #eef0fa;
+  --layout-text: #1a1b22;
+  --layout-primary: #405f91;
+  --layout-on-primary: #fff;
+  --layout-border: #d7dbe7;
+  --layout-active: #dce7ff;
+  --layout-error: #a42e27;
+  --sidebar-width: 250px;
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--layout-background);
+  color: var(--layout-text);
+}
+
+:host(.dark) {
+  color-scheme: dark;
+  --layout-background: #121319;
+  --layout-surface: #1c1e26;
+  --layout-sidebar: #20232e;
+  --layout-text: #e2e2ec;
+  --layout-primary: #aac7ff;
+  --layout-on-primary: #0a305f;
+  --layout-border: #424755;
+  --layout-active: #2b456b;
+  --layout-error: #ffb4ab;
+}
+
+:host([data-menu='compact']) { --sidebar-width: 65px; }
+:host([data-menu='closed']) { --sidebar-width: 0px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 8px 16px;
+  z-index: 2;
+  background: var(--layout-primary);
+  color: var(--layout-on-primary);
+  box-shadow: 0 2px 6px #0003;
+}
+
+h1 { margin: 0; font-size: 1.25rem; font-weight: 500; }
+.theme-toggle { margin-inline-start: auto; font-size: 1.5rem; }
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+
+.icon-button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.menu-icon {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+.body { display: flex; position: relative; min-height: 0; }
+
+.sidebar {
+  flex: none;
+  width: var(--sidebar-width);
+  overflow: hidden auto;
+  background: var(--layout-sidebar);
+  box-shadow: inset -1px 0 var(--layout-border);
+  transition: width 500ms ease-in-out;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    max-width: 85%;
+  }
+
+  .backdrop { position: absolute; inset: 0; background: #0006; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
