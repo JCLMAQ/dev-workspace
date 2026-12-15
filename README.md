@@ -67,6 +67,8 @@ Dans `.env`, `API_PORT` définit le port de NestJS et la cible du proxy Angular.
 
 Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), créer un compte avec un mot de passe d’au moins 12 caractères et ajouter un projet. Le bouton « Consulter la liste REST » lit les mêmes données via REST. La documentation API est disponible dans [Swagger](http://127.0.0.1:3500/docs) et le point d’accès GraphQL est [ici](http://127.0.0.1:3500/graphql).
 
+Dans Angular, l’écran de connexion permet de saisir un code 2FA et d’utiliser les codes reçus par e-mail pour la récupération ou la validation d’un compte. Une fois connecté, **Sécurité du compte** permet de demander la validation, de configurer la 2FA et de gérer les clés API. Le client renouvelle les jetons pour les appels REST et GraphQL. La session est conservée en mémoire et une actualisation complète de la page nécessite une nouvelle connexion.
+
 ## Structure
 
 ```text

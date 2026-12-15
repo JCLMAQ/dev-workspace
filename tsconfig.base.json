@@ -27,6 +27,9 @@
       "@workspace/frontend-data-access/graphql/api": [
         "./libs/frontend/data-access/src/graphql/api.ts"
       ],
+      "@workspace/frontend-data-access/rest/auth-interceptor": [
+        "./libs/frontend/data-access/src/rest/auth-interceptor.ts"
+      ],
       "@workspace/frontend-data-access/rest/api": [
         "./libs/frontend/data-access/src/rest/api.ts"
       ],
