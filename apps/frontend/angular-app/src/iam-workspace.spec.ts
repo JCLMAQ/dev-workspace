@@ -24,6 +24,12 @@ function workspace() {
     root,
     http: TestBed.inject(HttpTestingController),
     api: TestBed.inject(RestApi),
+    openLogin() {
+      const button = root.querySelector<HTMLButtonElement>('header button[aria-label="Se connecter"]');
+      expect(button).not.toBeNull();
+      button!.click();
+      fixture.detectChanges();
+    },
     click(label: string) {
       const button = [...root.querySelectorAll('button')].find((item) => item.textContent?.trim() === label);
       expect(button).toBeDefined();
@@ -50,8 +56,25 @@ function workspace() {
   };
 }
 
+test('l’accueil public s’affiche au démarrage et le bouton de la barre ouvre la connexion', () => {
+  const ui = workspace();
+  expect(ui.root.querySelector('h2')?.textContent).toBe('Bienvenue dans Dev Workspace');
+  expect(ui.root.querySelector('#auth-email')).toBeNull();
+
+  ui.openLogin();
+  expect(ui.root.querySelector('h2')?.textContent).toBe('Connexion');
+  expect(ui.root.querySelector('#auth-email')).not.toBeNull();
+
+  ui.click('Accueil');
+  expect(ui.root.querySelector('h2')?.textContent).toBe('Bienvenue dans Dev Workspace');
+  ui.click('Se connecter');
+  expect(ui.root.querySelector('#auth-email')).not.toBeNull();
+  ui.http.verify();
+});
+
 test('la demande de récupération ouvre la saisie du code et ramène à la connexion après réinitialisation', async () => {
   const ui = workspace();
+  ui.openLogin();
   ui.click('Mot de passe oublié');
   ui.submit({ 'forgot-email': 'member@example.test' });
   ui.http.expectOne('/api/auth/forgot-password').flush(null, { status: 202, statusText: 'Accepted' });
@@ -73,6 +96,7 @@ test('la demande de récupération ouvre la saisie du code et ramène à la conn
 
 test('la confirmation 2FA masque la clé et impose une nouvelle connexion', async () => {
   const ui = workspace();
+  ui.openLogin();
   ui.submit({ 'auth-email': 'member@example.test', 'auth-password': 'phrase de passe locale' });
   ui.http.expectOne('/api/auth/login').flush({ accessToken: 'access', refreshToken: 'refresh' });
   await ui.update();
@@ -105,6 +129,7 @@ test('la connexion restaure la couleur du compte et la sélection est enregistr�
   const guestColor = layout.dataset['themeColor'];
   const options = layout.querySelectorAll<HTMLButtonElement>('.theme-color-option');
   const credentials = { 'auth-email': 'member@example.test', 'auth-password': 'phrase de passe locale' };
+  ui.openLogin();
   ui.submit(credentials);
   ui.http.expectOne('/api/auth/login').flush({ accessToken: 'access', themeColor: 'purple' });
   await ui.update();
@@ -130,7 +155,9 @@ test('la connexion restaure la couleur du compte et la sélection est enregistr�
   expect(options[1].getAttribute('aria-pressed')).toBe('true');
 
   ui.click('Déconnexion');
+  expect(ui.root.querySelector('h2')?.textContent).toBe('Bienvenue dans Dev Workspace');
   expect(layout.dataset['themeColor']).toBe(guestColor);
+  ui.openLogin();
   ui.submit({ ...credentials, 'auth-email': 'other@example.test' });
   ui.http.expectOne('/api/auth/login').flush({ accessToken: 'other-access' });
   await ui.update();
@@ -140,6 +167,7 @@ test('la connexion restaure la couleur du compte et la sélection est enregistr�
 
 test('la validation de l’adresse et le cycle de vie d’une clé sont accessibles depuis les réglages', async () => {
   const ui = workspace();
+  ui.openLogin();
   ui.submit({ 'auth-email': 'member@example.test', 'auth-password': 'phrase de passe locale' });
   ui.http.expectOne('/api/auth/login').flush({ accessToken: 'access', refreshToken: 'refresh' });
   await ui.update();

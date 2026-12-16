@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, linkedSignal, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, Injector, linkedSignal, signal, viewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ProjectsApi, type ProjectsQuery } from '@workspace/frontend-data-access/graphql/api';
 import { RestApi } from '@workspace/frontend-data-access/rest/api';
@@ -14,7 +14,8 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
   imports: [IamAccess, IamSettings, Layout, Panel],
   template: `
     <workspace-layout #layout [accountThemeColor]="rest.accountThemeColor()"
-      [savingThemeColor]="savingThemeColor()" (themeColorSelected)="saveThemeColor($event)">
+      [savingThemeColor]="savingThemeColor()" (themeColorSelected)="saveThemeColor($event)"
+      [loginAvailable]="!rest.token()" (loginRequested)="showGuest('login')">
       <nav layout-navigation class="workspace-nav" aria-label="Espace de travail">
         @if (rest.token()) {
           <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'projects' ? 'page' : null"
@@ -30,9 +31,9 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
             <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">Déconnexion</span>
           </button>
         } @else {
-          <button type="button" aria-current="page" aria-label="Connexion" title="Connexion"
-            (click)="layout.dismissMenu(); access.focus()">
-            <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">Connexion</span>
+          <button type="button" [attr.aria-current]="guestView() === 'home' ? 'page' : null"
+            aria-label="Accueil" title="Accueil" (click)="layout.dismissMenu(); showGuest('home')">
+            <span class="nav-icon" aria-hidden="true" data-icon="⌂"></span><span class="nav-label">Accueil</span>
           </button>
         }
       </nav>
@@ -60,9 +61,13 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
                 <p>REST · {{ summary.length }} projet(s)</p>
               }
             }
-          } @else {
+          } @else if (guestView() === 'login') {
             @if (notice()) { <p role="status">{{ notice() }}</p> }
             <workspace-iam-access (authenticated)="onAuthenticated()" />
+          } @else {
+            <h2>Bienvenue dans Dev Workspace</h2>
+            <p>Connectez-vous pour créer des projets et retrouver votre espace de travail.</p>
+            <button type="button" (click)="showGuest('login')">Se connecter</button>
           }
           @if (busy()) { <p role="status">Chargement…</p> }
           @if (error()) { <p role="alert">{{ error() }}</p> }
@@ -75,7 +80,10 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
 export class Workspace {
   protected readonly rest = inject(RestApi);
   private readonly api = inject(ProjectsApi);
+  private readonly injector = inject(Injector);
+  private readonly access = viewChild.required<ElementRef<HTMLElement>>('access');
   protected readonly view = signal<'projects' | 'security'>('projects');
+  protected readonly guestView = signal<'home' | 'login'>('home');
   protected readonly notice = signal('');
   protected readonly projects = signal<ProjectsQuery['projects']>([]);
   protected readonly restProjects = signal<ProjectSummary[] | null>(null);
@@ -111,6 +119,11 @@ export class Workspace {
     this.view.set(view);
   }
 
+  protected showGuest(view: 'home' | 'login') {
+    this.guestView.set(view);
+    afterNextRender({ write: () => this.access().nativeElement.focus() }, { injector: this.injector });
+  }
+
   protected onAuthenticated() {
     this.notice.set('');
     this.projects.set([]);
@@ -135,6 +148,7 @@ export class Workspace {
 
   protected signOut(totpActivated = false) {
     this.rest.signOut();
+    this.showGuest(totpActivated ? 'login' : 'home');
     this.notice.set(totpActivated ? '2FA activée. Reconnectez-vous avec un code de votre application.' : '');
     this.projects.set([]);
     this.restProjects.set(null);
@@ -158,6 +172,7 @@ export class Workspace {
         .errors?.[0]?.extensions?.code;
       if (code === 'UNAUTHENTICATED' || status === 401) {
         this.signOut();
+        this.guestView.set('login');
         this.error.set('Votre session a expiré. Connectez-vous à nouveau.');
       } else {
         this.error.set('L’opération a échoué. Vérifiez les données et réessayez.');

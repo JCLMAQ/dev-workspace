@@ -49,6 +49,8 @@ export class Layout {
   readonly accountThemeColor = input<ThemeColor | null>(null);
   readonly savingThemeColor = input(false);
   readonly themeColorSelected = output<ThemeColor>();
+  readonly loginAvailable = input(false);
+  readonly loginRequested = output<void>();
   private readonly guestThemeColor = signal<ThemeColor>(
     colorThemes.find((theme) => theme.id === this.savedColor)?.id ?? colorThemes[0].id,
   );
