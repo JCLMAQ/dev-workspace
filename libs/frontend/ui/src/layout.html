@@ -4,9 +4,18 @@
     <span class="menu-icon" aria-hidden="true"></span>
   </button>
   <h1>Dev Workspace</h1>
-  <button type="button" class="icon-button theme-toggle" aria-label="Thème sombre"
-    [attr.aria-pressed]="dark()" (click)="dark.set(!dark())">
-    <span aria-hidden="true">{{ dark() ? '☀' : '☾' }}</span>
+  @let mode = themeMode();
+  @let theme = themeModes[mode];
+  <button type="button" class="icon-button theme-toggle"
+    [attr.aria-label]="'Thème actuel : ' + theme.label + '. Passer à ' + themeModes[theme.next].label"
+    [title]="'Thème : ' + theme.label" (click)="cycleTheme()">
+    @if (mode === 'system') {
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" />
+      </svg>
+    } @else {
+      <span aria-hidden="true">{{ themeModes[mode].icon }}</span>
+    }
   </button>
 </header>
 
