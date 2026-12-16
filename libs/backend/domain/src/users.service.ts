@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '@workspace/backend-database';
+import type { ThemeColor } from '@workspace/shared-types';
 import { normalizeEmail } from '@workspace/shared-utils';
 
 interface CreateUser {
@@ -17,6 +18,21 @@ type UpdateUser = Partial<CreateUser>;
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async setThemeColor(id: string, authVersion: number, color: ThemeColor): Promise<void> {
+    const db = this.prisma.db;
+    const { affectedRows } = await db.execute(db.raw.sql`
+      UPDATE "public"."User"
+      SET "preference" = jsonb_set(
+        CASE WHEN jsonb_typeof("preference"::jsonb) = 'object'
+          THEN "preference"::jsonb ELSE '{}'::jsonb END,
+        '{themeColor}', to_jsonb(${color}::text)
+      ), "updatedAt" = CURRENT_TIMESTAMP
+      WHERE "id" = ${id} AND "authVersion" = ${authVersion}
+        AND "isDeletedDT" IS NULL AND "isSuspended" IS NULL
+    `.affectedCount().build());
+    if (affectedRows !== 1) throw new NotFoundException('Utilisateur introuvable.');
+  }
 
   private get users() {
     return this.prisma.db.orm.public.User.select('id', 'name', 'email');

@@ -121,8 +121,6 @@ h1 { margin: 0; font-size: 1.25rem; font-weight: 500; }
   border-radius: 50%;
 }
 
-.theme-color-check { margin-inline-start: auto; }
-
 .icon-button {
   display: grid;
   place-items: center;

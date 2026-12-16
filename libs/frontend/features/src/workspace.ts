@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, linkedSignal, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ProjectsApi, type ProjectsQuery } from '@workspace/frontend-data-access/graphql/api';
 import { RestApi } from '@workspace/frontend-data-access/rest/api';
@@ -6,14 +6,15 @@ import { IamAccess } from './iam-access';
 import { IamSettings } from './iam-settings';
 import { Layout } from '@workspace/frontend-ui/layout';
 import { Panel } from '@workspace/frontend-ui/panel';
-import type { ProjectSummary } from '@workspace/shared-types';
+import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
 
 @Component({
   selector: 'workspace-app',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IamAccess, IamSettings, Layout, Panel],
   template: `
-    <workspace-layout #layout>
+    <workspace-layout #layout [accountThemeColor]="rest.accountThemeColor()"
+      [savingThemeColor]="savingThemeColor()" (themeColorSelected)="saveThemeColor($event)">
       <nav layout-navigation class="workspace-nav" aria-label="Espace de travail">
         @if (rest.token()) {
           <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'projects' ? 'page' : null"
@@ -65,6 +66,7 @@ import type { ProjectSummary } from '@workspace/shared-types';
           }
           @if (busy()) { <p role="status">Chargement…</p> }
           @if (error()) { <p role="alert">{{ error() }}</p> }
+          @if (themeColorError()) { <p role="alert">{{ themeColorError() }}</p> }
         </workspace-panel>
       </div>
     </workspace-layout>
@@ -79,6 +81,30 @@ export class Workspace {
   protected readonly restProjects = signal<ProjectSummary[] | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  protected readonly savingThemeColor = linkedSignal({
+    source: this.rest.sessionGeneration,
+    computation: () => false,
+  });
+  protected readonly themeColorError = linkedSignal({
+    source: this.rest.sessionGeneration,
+    computation: () => '',
+  });
+
+  protected async saveThemeColor(color: ThemeColor) {
+    if (this.savingThemeColor()) return;
+    const generation = this.rest.sessionGeneration();
+    this.savingThemeColor.set(true);
+    this.themeColorError.set('');
+    try {
+      await firstValueFrom(this.rest.saveThemeColor(color));
+    } catch {
+      if (generation === this.rest.sessionGeneration()) {
+        this.themeColorError.set('La couleur du thème n’a pas pu être enregistrée. Réessayez.');
+      }
+    } finally {
+      if (generation === this.rest.sessionGeneration()) this.savingThemeColor.set(false);
+    }
+  }
 
   protected show(view: 'projects' | 'security') {
     this.error.set('');

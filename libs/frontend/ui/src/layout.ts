@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, inject, linkedSignal, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
+import type { ThemeColor } from '@workspace/shared-types';
 
 const themeModes = {
   light: { label: 'Jour', icon: '☀', next: 'dark' },
@@ -15,9 +16,8 @@ const colorThemes = [
   { id: 'orange', label: 'Orange', preview: '#E65100' },
   { id: 'purple', label: 'Violet', preview: '#6200EE' },
   { id: 'red', label: 'Rouge', preview: '#C2185B' },
-] as const;
+] as const satisfies readonly { id: ThemeColor; label: string; preview: string }[];
 
-type ThemeColor = (typeof colorThemes)[number]['id'];
 const colorStorageKey = 'theme.color';
 
 @Component({
@@ -46,9 +46,13 @@ export class Layout {
   protected readonly themeMode = signal<ThemeMode>(
     this.savedMode === 'light' || this.savedMode === 'dark' ? this.savedMode : 'system',
   );
-  protected readonly themeColor = signal<ThemeColor>(
+  readonly accountThemeColor = input<ThemeColor | null>(null);
+  readonly savingThemeColor = input(false);
+  readonly themeColorSelected = output<ThemeColor>();
+  private readonly guestThemeColor = signal<ThemeColor>(
     colorThemes.find((theme) => theme.id === this.savedColor)?.id ?? colorThemes[0].id,
   );
+  protected readonly themeColor = computed(() => this.accountThemeColor() ?? this.guestThemeColor());
   protected readonly themeModes = themeModes;
   protected readonly colorThemes = colorThemes;
 
@@ -75,7 +79,12 @@ export class Layout {
   }
 
   protected selectThemeColor(color: ThemeColor) {
-    this.themeColor.set(color);
+    if (this.accountThemeColor() !== null) {
+      this.themeColorSelected.emit(color);
+      return;
+    }
+
+    this.guestThemeColor.set(color);
     this.savePreference(colorStorageKey, color);
   }
 

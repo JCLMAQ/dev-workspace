@@ -24,15 +24,16 @@
     </svg>
   </button>
   <div id="workspace-theme-colors" class="theme-colors" popover role="group"
-    aria-label="Couleur du thème" (keydown.escape)="$event.stopPropagation()">
+    aria-label="Couleur du thème" [attr.aria-busy]="savingThemeColor()" (keydown.escape)="$event.stopPropagation()">
     @for (color of colorThemes; track color.id) {
       <button type="button" class="theme-color-option" popovertarget="workspace-theme-colors"
         popovertargetaction="hide" [attr.aria-pressed]="themeColor() === color.id"
+        [disabled]="savingThemeColor()"
         (click)="selectThemeColor(color.id)">
         <span class="theme-color-preview" [style.background-color]="color.preview" aria-hidden="true"></span>
         {{ color.label }}
         @if (themeColor() === color.id) {
-          <span class="theme-color-check" aria-hidden="true">✓</span>
+          <span aria-hidden="true">✓</span>
         }
       </button>
     }

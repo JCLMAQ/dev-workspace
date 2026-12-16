@@ -99,6 +99,45 @@ test('la confirmation 2FA masque la clé et impose une nouvelle connexion', asyn
   ui.http.verify();
 });
 
+test('la connexion restaure la couleur du compte et la sélection est enregistrée pour ce compte', async () => {
+  const ui = workspace();
+  const layout = ui.root.querySelector<HTMLElement>('workspace-layout')!;
+  const guestColor = layout.dataset['themeColor'];
+  const options = layout.querySelectorAll<HTMLButtonElement>('.theme-color-option');
+  const credentials = { 'auth-email': 'member@example.test', 'auth-password': 'phrase de passe locale' };
+  ui.submit(credentials);
+  ui.http.expectOne('/api/auth/login').flush({ accessToken: 'access', themeColor: 'purple' });
+  await ui.update();
+
+  expect(layout.dataset['themeColor']).toBe('purple');
+  expect(options[3].getAttribute('aria-pressed')).toBe('true');
+  expect(options[3].textContent).toContain('✓');
+
+  options[1].click();
+  const rejected = ui.http.expectOne({ method: 'PUT', url: '/api/me/theme-color' });
+  rejected.flush(null, { status: 500, statusText: 'Server Error' });
+  await ui.update();
+  expect(layout.dataset['themeColor']).toBe('purple');
+  expect(ui.root.querySelector('[role="alert"]')?.textContent).toContain('couleur du thème');
+
+  options[1].click();
+  const save = ui.http.expectOne({ method: 'PUT', url: '/api/me/theme-color' });
+  expect(save.request.body).toEqual({ themeColor: 'green' });
+  expect(save.request.headers.get('Authorization')).toBe('Bearer access');
+  save.flush(null, { status: 204, statusText: 'No Content' });
+  await ui.update();
+  expect(layout.dataset['themeColor']).toBe('green');
+  expect(options[1].getAttribute('aria-pressed')).toBe('true');
+
+  ui.click('Déconnexion');
+  expect(layout.dataset['themeColor']).toBe(guestColor);
+  ui.submit({ ...credentials, 'auth-email': 'other@example.test' });
+  ui.http.expectOne('/api/auth/login').flush({ accessToken: 'other-access' });
+  await ui.update();
+  expect(layout.dataset['themeColor']).toBe('blue');
+  ui.http.verify();
+});
+
 test('la validation de l’adresse et le cycle de vie d’une clé sont accessibles depuis les réglages', async () => {
   const ui = workspace();
   ui.submit({ 'auth-email': 'member@example.test', 'auth-password': 'phrase de passe locale' });

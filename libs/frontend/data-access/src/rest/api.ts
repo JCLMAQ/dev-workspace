@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { catchError, finalize, map, of, shareReplay, tap, throwError, type Observable } from 'rxjs';
-import type { Credentials, ProjectSummary, Session } from '@workspace/shared-types';
+import type { Credentials, ProjectSummary, Session, ThemeColor } from '@workspace/shared-types';
 
 export const PUBLIC_IAM_REQUEST = new HttpContextToken(() => false);
 
@@ -30,6 +30,10 @@ export class RestApi {
   private refreshInFlight?: Observable<string>;
 
   readonly token = computed(() => this.session()?.accessToken ?? null);
+  readonly accountThemeColor = computed(() => {
+    const session = this.session();
+    return session ? session.themeColor ?? 'blue' : null;
+  });
   readonly sessionGeneration = this.generation.asReadonly();
 
   authenticate(mode: 'login' | 'register', credentials: Credentials, code?: string) {
@@ -55,7 +59,7 @@ export class RestApi {
     const request = this.publicPost<Session>('refresh-tokens', { refreshToken: current.refreshToken }).pipe(
       map((session) => {
         if (generation !== this.generation()) throw sessionExpired();
-        this.session.set(session);
+        this.session.update((currentSession) => ({ ...session, themeColor: currentSession?.themeColor }));
         return session.accessToken;
       }),
       catchError((error: unknown) => {
@@ -76,6 +80,17 @@ export class RestApi {
 
   projects() {
     return this.http.get<ProjectSummary[]>('/api/projects');
+  }
+
+  saveThemeColor(themeColor: ThemeColor) {
+    const generation = this.generation();
+    return this.http.put<void>('/api/me/theme-color', { themeColor }).pipe(
+      tap(() => {
+        if (generation === this.generation()) {
+          this.session.update((session) => session && { ...session, themeColor });
+        }
+      }),
+    );
   }
 
   forgotPassword(email: string) {

@@ -68,6 +68,11 @@ export async function testApiIntegration({ onTestFinished, signal }) {
   assert.equal(login.status, 200);
   const token = login.body.accessToken;
   const refreshToken = login.body.refreshToken;
+  const themePath = '/api/me/theme-color';
+  const put = { method: 'PUT' };
+  assert.equal((await request(themePath, { themeColor: 'purple' }, undefined, put)).status, 401);
+  assert.equal((await request(themePath, { themeColor: 'invalid' }, token, put)).status, 400);
+  assert.equal((await request(themePath, { themeColor: 'purple' }, token, put)).status, 204);
   assert.equal((await request('/api/projects', undefined, refreshToken)).status, 401);
   const rotations = await Promise.all([
     request('/api/auth/refresh-tokens', { refreshToken }),
@@ -89,6 +94,9 @@ export async function testApiIntegration({ onTestFinished, signal }) {
 
   const second = await request('/api/auth/register', { ...credentials, email: 'other-' + credentials.email });
   assert.equal(second.status, 201);
+  const otherLogin = await request('/api/auth/login', { ...credentials, email: 'other-' + credentials.email });
+  assert.equal(otherLogin.status, 200);
+  assert.equal(otherLogin.body.themeColor, undefined);
   assert.deepEqual((await request('/api/projects', undefined, second.body.accessToken)).body, []);
   const list = await request('/graphql', { query: '{ projects { id name owner { email } } }' }, token);
   assert.deepEqual(list.body.data.projects, [project]);
@@ -128,6 +136,7 @@ export async function testApiIntegration({ onTestFinished, signal }) {
   const code = totp.generate();
   const mfa = await request('/api/auth/login', { ...credentials, code });
   assert.equal(mfa.status, 200);
+  assert.equal(mfa.body.themeColor, 'purple');
   assert.equal((await request('/api/auth/login', { ...credentials, code })).status, 401);
 
   const keyBeforeReset = await request('/api/auth/api-keys', {}, mfa.body.accessToken);

@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import type { Session } from '@workspace/shared-types';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { themeColors, type Session, type ThemeColor } from '@workspace/shared-types';
 
 export class SessionResponse implements Session {
   @ApiProperty()
@@ -7,4 +7,7 @@ export class SessionResponse implements Session {
 
   @ApiProperty()
   refreshToken!: string;
+
+  @ApiPropertyOptional({ enum: themeColors })
+  themeColor?: ThemeColor;
 }

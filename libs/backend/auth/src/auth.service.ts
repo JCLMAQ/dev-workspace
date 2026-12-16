@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '@workspace/backend-database';
-import type { Credentials, Session } from '@workspace/shared-types';
+import { themeColors, type Credentials, type Session } from '@workspace/shared-types';
 import { normalizeEmail } from '@workspace/shared-utils';
 import { hashPassword, verifyPassword } from './password';
 
@@ -41,7 +41,7 @@ export class AuthService {
     email = normalizeEmail(email);
     const models = this.prisma.db.orm.public;
     const user = await models.User.where({ email })
-      .select('id', 'deletedAt', 'isSuspended', 'isTfaEnable', 'authVersion', 'tfaSecret', 'lastTotpStep')
+      .select('id', 'deletedAt', 'isSuspended', 'isTfaEnable', 'authVersion', 'tfaSecret', 'lastTotpStep', 'preference')
       .include('userSecret', (secret) => secret.select('pwdHash'))
       .include('projectMember', (member) => member.select('id'))
       .first();
@@ -61,7 +61,13 @@ export class AuthService {
           throw error;
         }
       }
-      return this.session(user.id, user.authVersion);
+      const session = await this.session(user.id, user.authVersion);
+      const preference = user.preference;
+      const themeColor = themeColors.find(
+        (color) => preference && typeof preference === 'object' &&
+          'themeColor' in preference && preference.themeColor === color,
+      );
+      return themeColor ? { ...session, themeColor } : session;
     }
 
     const legacy = await models.Member.where({ email, userId: null })
