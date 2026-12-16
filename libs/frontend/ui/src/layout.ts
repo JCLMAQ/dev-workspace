@@ -9,6 +9,17 @@ const themeModes = {
 type ThemeMode = keyof typeof themeModes;
 const themeStorageKey = 'theme.lightDark';
 
+const colorThemes = [
+  { id: 'blue', label: 'Bleu', preview: '#1976D2' },
+  { id: 'green', label: 'Vert', preview: '#00796B' },
+  { id: 'orange', label: 'Orange', preview: '#E65100' },
+  { id: 'purple', label: 'Violet', preview: '#6200EE' },
+  { id: 'red', label: 'Rouge', preview: '#C2185B' },
+] as const;
+
+type ThemeColor = (typeof colorThemes)[number]['id'];
+const colorStorageKey = 'theme.color';
+
 @Component({
   selector: 'workspace-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,6 +28,7 @@ const themeStorageKey = 'theme.lightDark';
   host: {
     '[attr.data-menu]': 'menu()',
     '[attr.data-theme]': 'themeMode()',
+    '[attr.data-theme-color]': 'themeColor()',
     '(window:resize)': 'updateViewport()',
     '(keydown.escape)': 'dismissMenu()',
   },
@@ -29,27 +41,42 @@ export class Layout {
   protected readonly menu = linkedSignal<'open' | 'compact' | 'closed'>(
     () => this.mobile() ? 'closed' : 'open',
   );
-  protected readonly themeMode = signal<ThemeMode>(this.readThemeMode());
+  private readonly savedMode = this.readPreference(themeStorageKey);
+  private readonly savedColor = this.readPreference(colorStorageKey);
+  protected readonly themeMode = signal<ThemeMode>(
+    this.savedMode === 'light' || this.savedMode === 'dark' ? this.savedMode : 'system',
+  );
+  protected readonly themeColor = signal<ThemeColor>(
+    colorThemes.find((theme) => theme.id === this.savedColor)?.id ?? colorThemes[0].id,
+  );
   protected readonly themeModes = themeModes;
+  protected readonly colorThemes = colorThemes;
 
-  private readThemeMode(): ThemeMode {
+  private readPreference(key: string) {
     try {
-      const saved = this.window?.localStorage.getItem(themeStorageKey);
-      if (saved === 'light' || saved === 'dark') return saved;
+      return this.window?.localStorage.getItem(key);
     } catch {
-      // Storage may be unavailable in the browser.
+      return null;
     }
-    return 'system';
+  }
+
+  private savePreference(key: string, value: string) {
+    try {
+      this.window?.localStorage.setItem(key, value);
+    } catch {
+      // The preference still applies for this session.
+    }
   }
 
   protected cycleTheme() {
     const next = themeModes[this.themeMode()].next;
     this.themeMode.set(next);
-    try {
-      this.window?.localStorage.setItem(themeStorageKey, next);
-    } catch {
-      // The selected mode still applies for this session.
-    }
+    this.savePreference(themeStorageKey, next);
+  }
+
+  protected selectThemeColor(color: ThemeColor) {
+    this.themeColor.set(color);
+    this.savePreference(colorStorageKey, color);
   }
 
   protected updateViewport() {

@@ -1,13 +1,13 @@
 :host {
   color-scheme: light;
-  --layout-background: light-dark(#f9f9ff, #121319);
-  --layout-surface: light-dark(#fff, #1c1e26);
-  --layout-sidebar: light-dark(#eef0fa, #20232e);
-  --layout-text: light-dark(#1a1b22, #e2e2ec);
-  --layout-primary: light-dark(#405f91, #aac7ff);
-  --layout-on-primary: light-dark(#fff, #0a305f);
-  --layout-border: light-dark(#d7dbe7, #424755);
-  --layout-active: light-dark(#dce7ff, #2b456b);
+  --layout-background: light-dark(#f9f9ff, #101319);
+  --layout-surface: light-dark(#ffffff, #0b0e14);
+  --layout-sidebar: light-dark(#ecedf6, #1c2026);
+  --layout-text: light-dark(#181c21, #e0e2ea);
+  --layout-primary: light-dark(#005faf, #a5c8ff);
+  --layout-on-primary: light-dark(#ffffff, #00315f);
+  --layout-border: light-dark(#c1c6d4, #414752);
+  --layout-active: light-dark(#d4e3ff, #004786);
   --layout-error: light-dark(#a42e27, #ffb4ab);
   --sidebar-width: 250px;
   display: grid;
@@ -15,6 +15,50 @@
   height: 100dvh;
   background: var(--layout-background);
   color: var(--layout-text);
+}
+
+:host([data-theme-color='green']) {
+  --layout-background: light-dark(#f6faf8, #101413);
+  --layout-surface: light-dark(#ffffff, #0a0f0e);
+  --layout-sidebar: light-dark(#ebefec, #1c211f);
+  --layout-text: light-dark(#181d1b, #dfe3e1);
+  --layout-primary: light-dark(#006b5e, #7ad7c6);
+  --layout-on-primary: light-dark(#ffffff, #003730);
+  --layout-border: light-dark(#bdc9c5, #3e4946);
+  --layout-active: light-dark(#97f3e2, #005047);
+}
+
+:host([data-theme-color='orange']) {
+  --layout-background: light-dark(#fff8f6, #1d100b);
+  --layout-surface: light-dark(#ffffff, #180b07);
+  --layout-sidebar: light-dark(#ffe9e2, #2b1c17);
+  --layout-text: light-dark(#271813, #f9ddd3);
+  --layout-primary: light-dark(#a83900, #ffb59a);
+  --layout-on-primary: light-dark(#ffffff, #5b1b00);
+  --layout-border: light-dark(#e3bfb2, #5a4138);
+  --layout-active: light-dark(#ffdbcf, #802a00);
+}
+
+:host([data-theme-color='purple']) {
+  --layout-background: light-dark(#fdf7ff, #15121c);
+  --layout-surface: light-dark(#ffffff, #0f0d17);
+  --layout-sidebar: light-dark(#f2ebfb, #211e29);
+  --layout-text: light-dark(#1d1a25, #e7e0f0);
+  --layout-primary: light-dark(#6d23f9, #cfbdff);
+  --layout-on-primary: light-dark(#ffffff, #3a0093);
+  --layout-border: light-dark(#cbc3d9, #494456);
+  --layout-active: light-dark(#e8ddff, #5300cd);
+}
+
+:host([data-theme-color='red']) {
+  --layout-background: light-dark(#fff8f6, #151312);
+  --layout-surface: light-dark(#faf2f0, #1e1b1a);
+  --layout-sidebar: light-dark(#f4eceb, #221f1e);
+  --layout-text: light-dark(#1e1b1a, #e8e1df);
+  --layout-primary: light-dark(#c00100, #ffb4a8);
+  --layout-on-primary: light-dark(#ffffff, #690100);
+  --layout-border: light-dark(#d4c3c0, #504442);
+  --layout-active: light-dark(#ffdad4, #930100);
 }
 
 :host([data-theme='dark']) { color-scheme: dark; }
@@ -29,7 +73,7 @@
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(4px, 2vw, 12px);
   padding-inline: 8px 16px;
   z-index: 2;
   background: var(--layout-primary);
@@ -40,10 +84,50 @@
 h1 { margin: 0; font-size: 1.25rem; font-weight: 500; }
 .theme-toggle { margin-inline-start: auto; font-size: 1.5rem; }
 
+.theme-colors {
+  inset: auto;
+  inset-block-start: 64px;
+  inset-inline-end: 8px;
+  margin: 0;
+  min-width: 10rem;
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+  padding: .3rem;
+  border: 1px solid var(--layout-border);
+  border-radius: .5rem;
+  background: var(--layout-surface);
+  color: var(--layout-text);
+  box-shadow: 0 4px 12px #0003;
+}
+
+.theme-color-option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.theme-color-option:hover,
+.theme-color-option[aria-pressed='true'] { background: var(--layout-active); }
+
+.theme-color-preview {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--layout-border);
+  border-radius: 50%;
+}
+
+.theme-color-check { margin-inline-start: auto; }
+
 .icon-button {
   display: grid;
   place-items: center;
   width: 48px;
+  flex: 0 0 48px;
   height: 48px;
   padding: 0;
   border: 0;
