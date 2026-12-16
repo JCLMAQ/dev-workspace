@@ -1,5 +1,5 @@
 :host {
-  color-scheme: light dark;
+  color-scheme: light;
   --layout-background: light-dark(#f9f9ff, #121319);
   --layout-surface: light-dark(#fff, #1c1e26);
   --layout-sidebar: light-dark(#eef0fa, #20232e);
@@ -17,8 +17,11 @@
   color: var(--layout-text);
 }
 
-:host([data-theme='light']) { color-scheme: light; }
 :host([data-theme='dark']) { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :host([data-theme='system']) { color-scheme: dark; }
+}
 
 :host([data-menu='compact']) { --sidebar-width: 65px; }
 :host([data-menu='closed']) { --sidebar-width: 0px; }
