@@ -1,6 +1,22 @@
-# Authentification NestJS
+# Identification et sécurité des comptes
 
 `@workspace/backend-auth` fournit l’inscription, la connexion et la vérification des jetons pour les API REST et GraphQL. `AuthService` utilise `DatabaseModule` pour accéder aux comptes `User` via Prisma 8 et renvoie `{ accessToken, refreshToken }` après une inscription ou une connexion réussie.
+
+## Se connecter dans l’application
+
+1. Depuis l’accueil, sélectionner **Se connecter**. Pour un nouveau compte, sélectionner **Créer un compte**, puis saisir une adresse e-mail et un mot de passe de 12 à 128 caractères. L’inscription ouvre directement une session.
+2. Pour un compte existant, saisir l’adresse et le mot de passe. Si la double authentification est active, saisir aussi le code à six chiffres de l’application d’authentification.
+3. Une fois connecté, **Mes projets** ouvre les projets du compte et **Sécurité du compte** donne accès aux réglages de sécurité.
+
+| Besoin | Parcours dans l’interface |
+| --- | --- |
+| Réinitialiser le mot de passe | Depuis la connexion, sélectionner **Mot de passe oublié**, demander un code par e-mail, puis saisir ce code et le nouveau mot de passe. Le code expire après 30 minutes et sert une seule fois. La réinitialisation impose une nouvelle connexion et conserve la 2FA active. |
+| Valider l’adresse e-mail | Dans **Sécurité du compte**, sélectionner **Envoyer un code**, puis coller le code reçu et sélectionner **Valider l’adresse**. Le code expire après 24 heures et sert une seule fois. La validation est requise pour créer et utiliser des clés API. |
+| Activer la 2FA | Dans **Sécurité du compte**, saisir le mot de passe actuel et sélectionner **Configurer la 2FA**. Ajouter la clé affichée à un compte TOTP dans l’application d’authentification, puis saisir un code et sélectionner **Activer la 2FA**. La configuration expire après 10 minutes. L’activation impose une nouvelle connexion et invalide les clés API précédentes. |
+| Gérer les clés API | Dans **Sécurité du compte**, sélectionner **Créer une clé**, **Afficher les clés** ou **Révoquer**. Copier la valeur de la clé à sa création, lorsqu’elle est affichée. La clé expire après 90 jours et donne accès à la lecture des projets du compte. |
+| Se déconnecter | Sélectionner **Déconnexion** dans le menu. Angular efface les jetons en mémoire. Un jeton d’accès déjà émis peut rester valide côté serveur jusqu’à son expiration. |
+
+La demande de récupération affiche une réponse générique. Pour retrouver un code déjà reçu, utiliser **J’ai un code de récupération** ou **J’ai un code de validation** selon le cas. Le parcours 2FA disponible dans l’interface couvre la configuration et l’activation.
 
 ## Configuration
 
@@ -8,11 +24,13 @@ Définir `JWT_SECRET` dans l’environnement de l’application NestJS. Le modul
 
 Les routes d’administration des utilisateurs lisent `USER_ADMIN_USER_IDS`, une liste de valeurs `User.id` séparées par des virgules. Une liste vide refuse l’accès à tous les comptes. Les anciens identifiants `Member.id` doivent être remplacés par les `User.id` des comptes autorisés.
 
-## Utilisation
+## Intégration REST et GraphQL
 
 Importer `AuthModule` dans le module NestJS qui expose les contrôleurs ou les résolveurs concernés. Injecter `AuthService` pour appeler `register({ email, password })` ou `login({ email, password, code })`. Fournir `code` lorsque la 2FA est activée.
 
 Le guard JWT s’applique par défaut aux routes REST et aux résolveurs GraphQL. Déclarer `@Public(true)` sur les points d’entrée publics. Le client transmet le jeton dans l’en-tête `Authorization: Bearer <jeton>`. Dans une méthode protégée, `@UserId()` récupère le `User.id` authentifié. `@MemberId()` récupère l’identifiant du membre associé au `User` authentifié pour les projets.
+
+Angular conserve les deux jetons en mémoire et renouvelle automatiquement le jeton d’accès lors des requêtes protégées. Un rechargement complet de la page nécessite une nouvelle connexion.
 
 Envoyer `{ refreshToken }` à `POST /api/auth/refresh-tokens` pour renouveler la session. Le serveur stocke une empreinte et remplace le jeton à chaque utilisation. Une nouvelle connexion remplace également le jeton de renouvellement précédent. Le renouvellement expire après sept jours d’inactivité.
 
@@ -27,6 +45,26 @@ Après la migration Prisma 8, la première connexion réussie d’un ancien `Mem
 - Demander la récupération avec `POST /api/auth/forgot-password` et `email`, puis envoyer `token` et `password` à `POST /api/auth/reset-password`. La transaction invalide les sessions et les clés API précédentes. La 2FA reste active. Un ancien compte `Member` doit avoir effectué sa première connexion de migration pour utiliser ce parcours.
 - Demander la validation d’adresse avec une session sur `POST /api/auth/account-validation/request`, puis soumettre le `token` sur `POST /api/auth/account-validation/confirm`. La validation est requise pour émettre et utiliser une clé API.
 - Les clés s’émettent sur `POST /api/auth/api-keys`, se listent sur `GET /api/auth/api-keys` et se révoquent sur `DELETE /api/auth/api-keys/:id`. Seule la réponse de création contient le secret. Les clés expirent après 90 jours et sont acceptées via `X-API-Key` sur `GET /api/projects`, pour les projets du compte propriétaire.
+
+## Référence des routes REST
+
+| Méthode et route | Accès | Corps JSON |
+| --- | --- | --- |
+| `POST /api/auth/register` | Public | `email`, `password` |
+| `POST /api/auth/login` | Public | `email`, `password`, `code` si la 2FA est active |
+| `POST /api/auth/refresh-tokens` | Jeton de renouvellement | `refreshToken` |
+| `POST /api/auth/forgot-password` | Public | `email` |
+| `POST /api/auth/reset-password` | Code de récupération | `token`, `password` |
+| `POST /api/auth/account-validation/request` | JWT d’accès | Aucun champ |
+| `POST /api/auth/account-validation/confirm` | Code de validation | `token` |
+| `POST /api/auth/2fa/start` | JWT d’accès | `password` |
+| `POST /api/auth/2fa/confirm` | JWT d’accès | `enrollment`, `code` |
+| `POST /api/auth/api-keys` | JWT d’accès et adresse validée | Aucun champ |
+| `GET /api/auth/api-keys` | JWT d’accès | Aucun |
+| `DELETE /api/auth/api-keys/:id` | JWT d’accès du propriétaire | Aucun |
+| `GET /api/projects` | JWT d’accès ou clé dans `X-API-Key` | Aucun |
+
+[Contrôleur d’authentification](../rest/src/auth/auth.controller.ts) · [Client Angular](../../frontend/data-access/src/rest/api.ts)
 
 ## Structure
 

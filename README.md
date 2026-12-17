@@ -69,6 +69,10 @@ Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), cr�
 
 Dans Angular, l’écran de connexion permet de saisir un code 2FA et d’utiliser les codes reçus par e-mail pour la récupération ou la validation d’un compte. Une fois connecté, **Sécurité du compte** permet de demander la validation, de configurer la 2FA et de gérer les clés API. Le client renouvelle les jetons pour les appels REST et GraphQL. La session est conservée en mémoire et une actualisation complète de la page nécessite une nouvelle connexion.
 
+## Identification et sécurité des comptes
+
+Le [guide d’identification](libs/backend/auth/README.md) décrit les parcours de connexion, la récupération du compte, la 2FA, les sessions et les clés API.
+
 ## Structure
 
 ```text
