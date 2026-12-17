@@ -50,10 +50,18 @@ En développement, `IAM_SMTP_URL=smtp://127.0.0.1:1025` et `IAM_MAIL_FROM=no-rep
 
 Pour donner accès aux routes d’administration, renseigner `USER_ADMIN_USER_IDS` avec les identifiants `User.id` autorisés, séparés par des virgules. Une liste vide refuse l’accès à tous les comptes. [Configuration et routes IAM](libs/backend/auth/README.md)
 
-Pour démarrer les deux serveurs dans le même terminal :
+Pour démarrer les deux serveurs avec Portless, utiliser Node.js 24 ou une version ultérieure.
 
 ```sh
-pnpm run "dev:start API and Web"
+pnpm run dev:start
+```
+
+Portless attribue les ports automatiquement. Dans le checkout principal, le web est disponible sur [web.dev-workspace.localhost](https://web.dev-workspace.localhost) et l’API sur [api.dev-workspace.localhost](https://api.dev-workspace.localhost). Le premier lancement HTTPS peut demander une autorisation système pour le proxy et son certificat local.
+
+Pour démarrer les deux serveurs avec les ports configurés dans `.env` :
+
+```sh
+pnpm run "dev:start Api and Web"
 ```
 
 Pour les démarrer séparément, utiliser deux terminaux :

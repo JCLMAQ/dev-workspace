@@ -23,6 +23,10 @@
       "continuous": true,
       "command": "dotenvx run -- node --enable-source-maps dist/apps/backend/nest-app/main.js"
     },
+    "serve-portless": {
+      "dependsOn": ["build"],
+      "command": "node --enable-source-maps dist/apps/backend/nest-app/main.js"
+    },
     "test": {
       "dependsOn": ["build"],
       "command": "vitest run --project nest-unit"
