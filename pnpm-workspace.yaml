@@ -36,6 +36,12 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/utils@8.76.0'
   - '@typescript-eslint/visitor-keys@8.76.0'
   - typescript-eslint@8.76.0
+  - '@angular-devkit/architect@0.2203.2'
+  - '@angular-devkit/core@22.3.2'
+  - '@angular-devkit/schematics@22.3.2'
+  - '@angular/build@22.3.2'
+  - '@angular/cli@22.3.2'
+  - '@schematics/angular@22.3.2'
 permissions:
   '@apollo/client':
     skills: true
