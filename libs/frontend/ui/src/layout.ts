@@ -1,22 +1,23 @@
 import { ChangeDetectionStrategy, Component, computed, DOCUMENT, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import type { ThemeColor } from '@workspace/shared-types';
+import { I18n, languages, type Language } from './i18n';
 
 const themeModes = {
-  light: { label: 'Jour', icon: '☀', next: 'dark' },
-  dark: { label: 'Nuit', icon: '☾', next: 'system' },
-  system: { label: 'Ordi', next: 'light' },
+  light: { icon: '☀', next: 'dark' },
+  dark: { icon: '☾', next: 'system' },
+  system: { next: 'light' },
 } as const;
 
 type ThemeMode = keyof typeof themeModes;
 const themeStorageKey = 'theme.lightDark';
 
 const colorThemes = [
-  { id: 'blue', label: 'Bleu', preview: '#1976D2' },
-  { id: 'green', label: 'Vert', preview: '#00796B' },
-  { id: 'orange', label: 'Orange', preview: '#E65100' },
-  { id: 'purple', label: 'Violet', preview: '#6200EE' },
-  { id: 'red', label: 'Rouge', preview: '#C2185B' },
-] as const satisfies readonly { id: ThemeColor; label: string; preview: string }[];
+  { id: 'blue', preview: '#1976D2' },
+  { id: 'green', preview: '#00796B' },
+  { id: 'orange', preview: '#E65100' },
+  { id: 'purple', preview: '#6200EE' },
+  { id: 'red', preview: '#C2185B' },
+] as const satisfies readonly { id: ThemeColor; preview: string }[];
 
 const colorStorageKey = 'theme.color';
 
@@ -34,6 +35,9 @@ const colorStorageKey = 'theme.color';
   },
 })
 export class Layout {
+  protected readonly i18n = inject(I18n);
+  protected readonly languages = languages;
+  protected readonly languageOptions = Object.keys(languages) as Language[];
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly viewport = this.window?.matchMedia?.('(max-width: 800px)');

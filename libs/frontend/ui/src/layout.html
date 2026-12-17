@@ -1,5 +1,5 @@
 <header class="toolbar">
-  <button #menuButton type="button" class="icon-button" aria-label="Menu de navigation"
+  <button #menuButton type="button" class="icon-button" [attr.aria-label]="i18n.text('navigation')"
     aria-controls="workspace-sidebar" [attr.aria-expanded]="menu() !== 'closed'" (click)="toggleMenu()">
     <span class="menu-icon" aria-hidden="true"></span>
   </button>
@@ -7,8 +7,8 @@
   @let mode = themeMode();
   @let theme = themeModes[mode];
   <button type="button" class="icon-button theme-toggle"
-    [attr.aria-label]="'Thème actuel : ' + theme.label + '. Passer à ' + themeModes[theme.next].label"
-    [title]="'Thème : ' + theme.label" (click)="cycleTheme()">
+    [attr.aria-label]="i18n.text('themeCurrent', { current: i18n.text(mode), next: i18n.text(theme.next) })"
+    [title]="i18n.text('themeTitle', { current: i18n.text(mode) })" (click)="cycleTheme()">
     @if (mode === 'system') {
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" />
@@ -18,28 +18,51 @@
     }
   </button>
   <button type="button" class="icon-button" popovertarget="workspace-theme-colors"
-    aria-label="Choisir la couleur du thème" title="Couleur du thème">
+    [attr.aria-label]="i18n.text('chooseColor')" [title]="i18n.text('themeColor')">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M16.56 8.94 7.62 0l-1.42 1.41 2.38 2.38-5.15 5.15a1.5 1.5 0 0 0 0 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.58.59-1.53.01-2.12zM5.2 10 10 5.21 14.79 10H5.2zM19 11.5s-2 2.17-2 3.5a2 2 0 0 0 4 0c0-1.33-2-3.5-2-3.5zM2 20h20v4H2z" />
     </svg>
   </button>
-  <div id="workspace-theme-colors" class="theme-colors" popover role="group"
-    aria-label="Couleur du thème" [attr.aria-busy]="savingThemeColor()" (keydown.escape)="$event.stopPropagation()">
+  <div id="workspace-theme-colors" class="toolbar-popover" popover role="group"
+    [attr.aria-label]="i18n.text('themeColor')" [attr.aria-busy]="savingThemeColor()" (keydown.escape)="$event.stopPropagation()">
     @for (color of colorThemes; track color.id) {
-      <button type="button" class="theme-color-option" popovertarget="workspace-theme-colors"
+      <button type="button" class="toolbar-option theme-color-option" popovertarget="workspace-theme-colors"
         popovertargetaction="hide" [attr.aria-pressed]="themeColor() === color.id"
         [disabled]="savingThemeColor()"
         (click)="selectThemeColor(color.id)">
         <span class="theme-color-preview" [style.background-color]="color.preview" aria-hidden="true"></span>
-        {{ color.label }}
+        {{ i18n.text(color.id) }}
         @if (themeColor() === color.id) {
           <span aria-hidden="true">✓</span>
         }
       </button>
     }
   </div>
+  @let language = i18n.language();
+  <button type="button" class="icon-button language-toggle" popovertarget="workspace-languages"
+    [attr.aria-label]="i18n.text('language') + ' · ' + languages[language].name"
+    [title]="i18n.text('language')">
+    <span class="language-marker" aria-hidden="true">
+      <span class="language-flag" [class]="languages[language].flag"></span>
+      {{ language.toUpperCase() }}
+    </span>
+  </button>
+  <div id="workspace-languages" class="toolbar-popover" popover role="group"
+    [attr.aria-label]="i18n.text('language')" (keydown.escape)="$event.stopPropagation()">
+    @for (option of languageOptions; track option) {
+      <button type="button" class="toolbar-option" popovertarget="workspace-languages"
+        popovertargetaction="hide" [attr.lang]="option" [attr.aria-pressed]="language === option"
+        (click)="i18n.select(option)">
+        <span class="language-marker" aria-hidden="true">
+          <span class="language-flag" [class]="languages[option].flag"></span>
+          {{ option.toUpperCase() }}
+        </span>
+        {{ languages[option].name }}
+      </button>
+    }
+  </div>
   @if (loginAvailable()) {
-    <button type="button" class="icon-button" aria-label="Se connecter" title="Se connecter"
+    <button type="button" class="icon-button" [attr.aria-label]="i18n.text('signIn')" [title]="i18n.text('signIn')"
       (click)="dismissMenu(); loginRequested.emit()">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M11 7 9.59 8.41 12.17 11H2v2h10.17l-2.58 2.59L11 17l5-5-5-5zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />

@@ -36,6 +36,9 @@
       "@workspace/frontend-features/workspace": [
         "./libs/frontend/features/src/workspace.ts"
       ],
+      "@workspace/frontend-ui/i18n": [
+        "./libs/frontend/ui/src/i18n.ts"
+      ],
       "@workspace/frontend-ui/layout": [
         "./libs/frontend/ui/src/layout.ts"
       ],

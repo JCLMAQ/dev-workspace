@@ -1,3 +1,4 @@
+import { I18n, type MessageKey } from '@workspace/frontend-ui/i18n';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -12,68 +13,69 @@ type Mode = 'login' | 'register' | 'forgot' | 'reset' | 'validate';
     <h2>{{ title() }}</h2>
     @if (mode() === 'login' || mode() === 'register') {
       <form (submit)="authenticate($event, email.value, password.value, code.value)">
-        <label for="auth-email">Adresse e-mail</label>
+        <label for="auth-email">{{ i18n.text('email') }}</label>
         <input #email id="auth-email" type="email" required maxlength="254" autocomplete="username" />
-        <label for="auth-password">Mot de passe</label>
+        <label for="auth-password">{{ i18n.text('password') }}</label>
         <input #password id="auth-password" type="password" required minlength="12" maxlength="128"
           [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'" />
-        <label for="auth-code" [hidden]="mode() !== 'login'">Code 2FA (si activée)</label>
+        <label for="auth-code" [hidden]="mode() !== 'login'">{{ i18n.text('optional2fa') }}</label>
         <input #code id="auth-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
           autocomplete="one-time-code" [hidden]="mode() !== 'login'" [disabled]="mode() !== 'login'" />
-        <button [disabled]="busy()">{{ mode() === 'login' ? 'Se connecter' : 'S’inscrire' }}</button>
+        <button [disabled]="busy()">{{ mode() === 'login' ? i18n.text('signIn') : i18n.text('signUp') }}</button>
       </form>
     } @else if (mode() === 'forgot') {
       <form (submit)="forgot($event, email.value)">
-        <label for="forgot-email">Adresse e-mail</label>
+        <label for="forgot-email">{{ i18n.text('email') }}</label>
         <input #email id="forgot-email" type="email" required maxlength="254" autocomplete="email" />
-        <button [disabled]="busy()">Demander un code de récupération</button>
+        <button [disabled]="busy()">{{ i18n.text('requestRecovery') }}</button>
       </form>
     } @else {
       <form (submit)="submitCode($event, token.value, password.value)">
-        <label for="mail-code">Code reçu par e-mail</label>
+        <label for="mail-code">{{ i18n.text('mailCode') }}</label>
         <input #token id="mail-code" required minlength="64" maxlength="64" pattern="[a-f0-9]{64}"
           autocomplete="one-time-code" spellcheck="false" />
-        <label for="reset-password" [hidden]="mode() !== 'reset'">Nouveau mot de passe</label>
+        <label for="reset-password" [hidden]="mode() !== 'reset'">{{ i18n.text('newPassword') }}</label>
         <input #password id="reset-password" type="password" minlength="12" maxlength="128"
           autocomplete="new-password" [required]="mode() === 'reset'" [hidden]="mode() !== 'reset'"
           [disabled]="mode() !== 'reset'" />
-        <button [disabled]="busy()">{{ mode() === 'reset' ? 'Réinitialiser le mot de passe' : 'Valider l’adresse' }}</button>
+        <button [disabled]="busy()">{{ mode() === 'reset' ? i18n.text('resetPassword') : i18n.text('validateAddress') }}</button>
       </form>
     }
     <div class="actions">
       @if (mode() !== 'login') {
-        <button class="secondary" type="button" [disabled]="busy()" (click)="show('login')">Revenir à la connexion</button>
+        <button class="secondary" type="button" [disabled]="busy()" (click)="show('login')">{{ i18n.text('backToLogin') }}</button>
       }
       @if (mode() === 'login') {
-        <button class="secondary" type="button" [disabled]="busy()" (click)="show('register')">Créer un compte</button>
-        <button class="secondary" type="button" [disabled]="busy()" (click)="show('forgot')">Mot de passe oublié</button>
+        <button class="secondary" type="button" [disabled]="busy()" (click)="show('register')">{{ i18n.text('register') }}</button>
+        <button class="secondary" type="button" [disabled]="busy()" (click)="show('forgot')">{{ i18n.text('forgot') }}</button>
       }
       @if (mode() === 'forgot' || mode() === 'login') {
-        <button class="secondary" type="button" [disabled]="busy()" (click)="show('reset')">J’ai un code de récupération</button>
+        <button class="secondary" type="button" [disabled]="busy()" (click)="show('reset')">{{ i18n.text('haveRecoveryCode') }}</button>
       }
       @if (mode() === 'login') {
-        <button class="secondary" type="button" [disabled]="busy()" (click)="show('validate')">J’ai un code de validation</button>
+        <button class="secondary" type="button" [disabled]="busy()" (click)="show('validate')">{{ i18n.text('haveValidationCode') }}</button>
       }
     </div>
-    @if (notice()) { <p role="status">{{ notice() }}</p> }
-    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @if (notice()) { <p role="status">{{ i18n.text(notice()) }}</p> }
+    @if (error()) { <p role="alert">{{ i18n.text(error()) }}</p> }
   `,
 })
 export class IamAccess {
+  protected readonly i18n = inject(I18n);
   private readonly rest = inject(RestApi);
   readonly authenticated = output<void>();
 
   protected readonly mode = signal<Mode>('login');
   protected readonly busy = signal(false);
-  protected readonly notice = signal('');
-  protected readonly error = signal('');
-  protected readonly title = computed(() => ({
-    login: 'Connexion',
-    register: 'Créer un compte',
-    forgot: 'Mot de passe oublié',
-    reset: 'Réinitialiser le mot de passe',
-    validate: 'Valider l’adresse e-mail',
-  })[this.mode()]);
+  protected readonly notice = signal<MessageKey | ''>('');
+  protected readonly error = signal<MessageKey | ''>('');
+  protected readonly title = computed(() => this.i18n.text(({
+    login: 'login',
+    register: 'register',
+    forgot: 'forgot',
+    reset: 'resetPassword',
+    validate: 'validateEmail',
+  } as const)[this.mode()]));
 
   protected show(mode: Mode) {
     this.mode.set(mode);
@@ -93,7 +95,7 @@ export class IamAccess {
     return this.run(event, async () => {
       await firstValueFrom(this.rest.forgotPassword(email));
       this.mode.set('reset');
-      this.notice.set('Si un compte correspond à cette adresse, un code de récupération sera envoyé.');
+      this.notice.set('recoveryRequested');
     });
   }
 
@@ -101,10 +103,10 @@ export class IamAccess {
     return this.run(event, async () => {
       if (this.mode() === 'reset') {
         await firstValueFrom(this.rest.resetPassword(token, password));
-        this.notice.set('Mot de passe réinitialisé. Connectez-vous avec le nouveau mot de passe.');
+        this.notice.set('passwordReset');
       } else {
         await firstValueFrom(this.rest.validateAccount(token));
-        this.notice.set('Adresse validée.');
+        this.notice.set('addressValidated');
       }
       this.mode.set('login');
     });
@@ -120,16 +122,16 @@ export class IamAccess {
       await action();
     } catch (error) {
       const status = error instanceof HttpErrorResponse ? error.status : undefined;
-      const messages: Record<number, string> = {
+      const messages: Partial<Record<number, MessageKey>> = {
         400: this.mode() === 'reset' || this.mode() === 'validate'
-          ? 'Le code est invalide ou a expiré.'
-          : 'Vérifiez les données saisies.',
-        401: 'Identifiants ou code 2FA invalides.',
-        409: 'Ce compte existe déjà.',
-        429: 'Trop de tentatives. Réessayez dans une minute.',
-        503: 'Le service de courriel est indisponible.',
+          ? 'invalidCode'
+          : 'invalidInput',
+        401: 'invalidCredentials',
+        409: 'accountExists',
+        429: 'tooManyAttempts',
+        503: 'mailUnavailable',
       };
-      this.error.set(messages[status ?? 0] ?? 'La demande a échoué. Réessayez.');
+      this.error.set(messages[status ?? 0] ?? 'requestFailed');
     } finally {
       this.busy.set(false);
     }

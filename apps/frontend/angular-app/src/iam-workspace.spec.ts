@@ -2,11 +2,16 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import { ProjectsApi } from '@workspace/frontend-data-access/graphql/api';
 import { RestApi } from '@workspace/frontend-data-access/rest/api';
 import { authInterceptor } from '@workspace/frontend-data-access/rest/auth-interceptor';
 import { Workspace } from '@workspace/frontend-features/workspace';
+
+afterEach(() => {
+  localStorage.removeItem('workspace.language');
+  document.documentElement.lang = 'fr';
+});
 
 function workspace() {
   TestBed.configureTestingModule({
@@ -70,6 +75,37 @@ test('l’accueil public s’affiche au démarrage et le bouton de la barre ouvr
   ui.click('Se connecter');
   expect(ui.root.querySelector('#auth-email')).not.toBeNull();
   ui.http.verify();
+});
+
+test('le menu applique et mémorise les quatre langues sans réinitialiser le formulaire', async () => {
+  const ui = workspace();
+  ui.openLogin();
+  const email = ui.root.querySelector<HTMLInputElement>('#auth-email')!;
+  email.value = 'member@example.test';
+
+  const choices = [
+    ['en', 'Home', 'Email address'],
+    ['de', 'Startseite', 'E-Mail-Adresse'],
+    ['fr', 'Accueil', 'Adresse e-mail'],
+    ['nl', 'Startpagina', 'E-mailadres'],
+  ];
+
+  for (const [language, home, emailLabel] of choices) {
+    const option = ui.root.querySelector<HTMLButtonElement>(`#workspace-languages button[lang="${language}"]`)!;
+    option.click();
+    await ui.update();
+
+    expect(option.getAttribute('aria-pressed')).toBe('true');
+    expect(document.documentElement.lang).toBe(language);
+    expect(ui.root.querySelector('nav button')?.getAttribute('aria-label')).toBe(home);
+    expect(ui.root.querySelector('label[for="auth-email"]')?.textContent).toBe(emailLabel);
+    expect(email.value).toBe('member@example.test');
+  }
+  ui.http.verify();
+
+  TestBed.resetTestingModule();
+  const restored = workspace();
+  expect(restored.root.querySelector('h2')?.textContent).toBe('Welkom bij Dev Workspace');
 });
 
 test('la demande de récupération ouvre la saisie du code et ramène à la connexion après réinitialisation', async () => {

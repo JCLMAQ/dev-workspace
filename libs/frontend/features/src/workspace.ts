@@ -1,3 +1,4 @@
+import { I18n, type MessageKey } from '@workspace/frontend-ui/i18n';
 import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, Injector, linkedSignal, signal, viewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ProjectsApi, type ProjectsQuery } from '@workspace/frontend-data-access/graphql/api';
@@ -16,24 +17,24 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
     <workspace-layout #layout [accountThemeColor]="rest.accountThemeColor()"
       [savingThemeColor]="savingThemeColor()" (themeColorSelected)="saveThemeColor($event)"
       [loginAvailable]="!rest.token()" (loginRequested)="showGuest('login')">
-      <nav layout-navigation class="workspace-nav" aria-label="Espace de travail">
+      <nav layout-navigation class="workspace-nav" [attr.aria-label]="i18n.text('workspace')">
         @if (rest.token()) {
           <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'projects' ? 'page' : null"
-            aria-label="Mes projets" title="Mes projets" (click)="show('projects'); layout.dismissMenu()">
-            <span class="nav-icon" aria-hidden="true" data-icon="▤"></span><span class="nav-label">Mes projets</span>
+            [attr.aria-label]="i18n.text('projects')" [title]="i18n.text('projects')" (click)="show('projects'); layout.dismissMenu()">
+            <span class="nav-icon" aria-hidden="true" data-icon="▤"></span><span class="nav-label">{{ i18n.text('projects') }}</span>
           </button>
           <button type="button" [disabled]="busy()" [attr.aria-current]="view() === 'security' ? 'page' : null"
-            aria-label="Sécurité du compte" title="Sécurité du compte" (click)="show('security'); layout.dismissMenu()">
-            <span class="nav-icon" aria-hidden="true" data-icon="⚿"></span><span class="nav-label">Sécurité du compte</span>
+            [attr.aria-label]="i18n.text('security')" [title]="i18n.text('security')" (click)="show('security'); layout.dismissMenu()">
+            <span class="nav-icon" aria-hidden="true" data-icon="⚿"></span><span class="nav-label">{{ i18n.text('security') }}</span>
           </button>
-          <button type="button" [disabled]="busy()" aria-label="Déconnexion" title="Déconnexion"
+          <button type="button" [disabled]="busy()" [attr.aria-label]="i18n.text('logout')" [title]="i18n.text('logout')"
             (click)="signOut(); layout.dismissMenu()">
-            <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">Déconnexion</span>
+            <span class="nav-icon" aria-hidden="true" data-icon="⇥"></span><span class="nav-label">{{ i18n.text('logout') }}</span>
           </button>
         } @else {
           <button type="button" [attr.aria-current]="guestView() === 'home' ? 'page' : null"
-            aria-label="Accueil" title="Accueil" (click)="layout.dismissMenu(); showGuest('home')">
-            <span class="nav-icon" aria-hidden="true" data-icon="⌂"></span><span class="nav-label">Accueil</span>
+            [attr.aria-label]="i18n.text('home')" [title]="i18n.text('home')" (click)="layout.dismissMenu(); showGuest('home')">
+            <span class="nav-icon" aria-hidden="true" data-icon="⌂"></span><span class="nav-label">{{ i18n.text('home') }}</span>
           </button>
         }
       </nav>
@@ -43,59 +44,60 @@ import type { ProjectSummary, ThemeColor } from '@workspace/shared-types';
             @if (view() === 'security') {
               <workspace-iam-settings (totpActivated)="signOut(true)" />
             } @else {
-              <h2>Mes projets</h2>
+              <h2>{{ i18n.text('projects') }}</h2>
               <form (submit)="create($event, name)">
-                <label for="name">Nom du projet</label>
+                <label for="name">{{ i18n.text('projectName') }}</label>
                 <input #name id="name" required maxlength="100" />
-                <button [disabled]="busy()">Créer le projet</button>
+                <button [disabled]="busy()">{{ i18n.text('createProject') }}</button>
               </form>
               <ul>
                 @for (project of projects(); track project.id) {
                   <li><strong>{{ project.name }}</strong><span>{{ project.owner.email }}</span></li>
                 } @empty {
-                  <li>Aucun projet pour le moment.</li>
+                  <li>{{ i18n.text('emptyProjects') }}</li>
                 }
               </ul>
-              <button class="secondary" type="button" [disabled]="busy()" (click)="loadRest()">Consulter la liste REST</button>
+              <button class="secondary" type="button" [disabled]="busy()" (click)="loadRest()">{{ i18n.text('restList') }}</button>
               @if (restProjects(); as summary) {
-                <p>REST · {{ summary.length }} projet(s)</p>
+                <p>{{ i18n.text('restProjects', { count: summary.length }) }}</p>
               }
             }
           } @else if (guestView() === 'login') {
-            @if (notice()) { <p role="status">{{ notice() }}</p> }
+            @if (notice()) { <p role="status">{{ i18n.text(notice()) }}</p> }
             <workspace-iam-access (authenticated)="onAuthenticated()" />
           } @else {
-            <h2>Bienvenue dans Dev Workspace</h2>
-            <p>Connectez-vous pour créer des projets et retrouver votre espace de travail.</p>
-            <button type="button" (click)="showGuest('login')">Se connecter</button>
+            <h2>{{ i18n.text('welcome') }}</h2>
+            <p>{{ i18n.text('welcomeBody') }}</p>
+            <button type="button" (click)="showGuest('login')">{{ i18n.text('signIn') }}</button>
           }
-          @if (busy()) { <p role="status">Chargement…</p> }
-          @if (error()) { <p role="alert">{{ error() }}</p> }
-          @if (themeColorError()) { <p role="alert">{{ themeColorError() }}</p> }
+          @if (busy()) { <p role="status">{{ i18n.text('loading') }}</p> }
+          @if (error()) { <p role="alert">{{ i18n.text(error()) }}</p> }
+          @if (themeColorError()) { <p role="alert">{{ i18n.text(themeColorError()) }}</p> }
         </workspace-panel>
       </div>
     </workspace-layout>
   `,
 })
 export class Workspace {
+  protected readonly i18n = inject(I18n);
   protected readonly rest = inject(RestApi);
   private readonly api = inject(ProjectsApi);
   private readonly injector = inject(Injector);
   private readonly access = viewChild.required<ElementRef<HTMLElement>>('access');
   protected readonly view = signal<'projects' | 'security'>('projects');
   protected readonly guestView = signal<'home' | 'login'>('home');
-  protected readonly notice = signal('');
+  protected readonly notice = signal<MessageKey | ''>('');
   protected readonly projects = signal<ProjectsQuery['projects']>([]);
   protected readonly restProjects = signal<ProjectSummary[] | null>(null);
   protected readonly busy = signal(false);
-  protected readonly error = signal('');
+  protected readonly error = signal<MessageKey | ''>('');
   protected readonly savingThemeColor = linkedSignal({
     source: this.rest.sessionGeneration,
     computation: () => false,
   });
   protected readonly themeColorError = linkedSignal({
     source: this.rest.sessionGeneration,
-    computation: () => '',
+    computation: (): MessageKey | '' => '',
   });
 
   protected async saveThemeColor(color: ThemeColor) {
@@ -107,7 +109,7 @@ export class Workspace {
       await firstValueFrom(this.rest.saveThemeColor(color));
     } catch {
       if (generation === this.rest.sessionGeneration()) {
-        this.themeColorError.set('La couleur du thème n’a pas pu être enregistrée. Réessayez.');
+        this.themeColorError.set('themeSaveError');
       }
     } finally {
       if (generation === this.rest.sessionGeneration()) this.savingThemeColor.set(false);
@@ -149,7 +151,7 @@ export class Workspace {
   protected signOut(totpActivated = false) {
     this.rest.signOut();
     this.showGuest(totpActivated ? 'login' : 'home');
-    this.notice.set(totpActivated ? '2FA activée. Reconnectez-vous avec un code de votre application.' : '');
+    this.notice.set(totpActivated ? 'totpActivated' : '');
     this.projects.set([]);
     this.restProjects.set(null);
     this.error.set('');
@@ -173,9 +175,9 @@ export class Workspace {
       if (code === 'UNAUTHENTICATED' || status === 401) {
         this.signOut();
         this.guestView.set('login');
-        this.error.set('Votre session a expiré. Connectez-vous à nouveau.');
+        this.error.set('sessionExpired');
       } else {
-        this.error.set('L’opération a échoué. Vérifiez les données et réessayez.');
+        this.error.set('operationFailed');
       }
     } finally {
       this.busy.set(false);
