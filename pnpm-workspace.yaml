@@ -8,7 +8,7 @@ allowBuilds:
   nx: true
 minimumReleaseAgeExclude:
   - '@apollo/server@5.5.3 || 5.5.4 || 6.0.0'
-  - '@apollo/client@4.3.9 || 4.3.10'
+  - '@apollo/client@4.3.9 || 4.3.10 || 4.3.12'
   - '@prisma/composer-cli@0.41.2'
   - '@prisma/composer-prisma-cloud@0.41.2'
   - '@prisma/composer@0.41.2'
@@ -42,6 +42,7 @@ minimumReleaseAgeExclude:
   - '@angular/build@22.3.2'
   - '@angular/cli@22.3.2'
   - '@schematics/angular@22.3.2'
+  - nodemailer@10.6.8
 permissions:
   '@apollo/client':
     skills: true

@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "ngrx-signals": {
+      "commit": "63095ae4bf894465f6c1279a07a5e226377f5502",
+      "computedHash": "cb0c1f75a2acfe023ddb2e4ef29c90ca03acfd91168766bbdbd844ce35cb564f",
+      "skillPath": "skills/ngrx-signals/SKILL.md",
+      "source": "danielsogl/skills",
+      "sourceType": "github"
+    },
+    "ngrx-toolkit": {
+      "commit": "d689c9908755bcdf5e4e5de03dd8501b9ba3e978",
+      "computedHash": "102f1eb2cfc01835b68dbd63e700ff427b185644663ecf58d03001c81e8732e6",
+      "skillPath": "skills/ngrx-toolkit/SKILL.md",
+      "source": "benjilegnard/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
