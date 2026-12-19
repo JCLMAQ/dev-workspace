@@ -77,7 +77,7 @@ export class UsersService {
           return { id: current.id, name: current.name, email: current.email };
         }
         const user = await activeUser.select('id', 'name', 'email')
-          .where({ email: current.email, authVersion: current.authVersion }).update({
+          .where({ email: current.email, authVersion: current.authVersion }).updateFirst({
             ...(name !== undefined && { name: name.trim() }),
             ...(emailChanged && {
               email: normalizedEmail, isValidated: null, authVersion: current.authVersion + 1,
@@ -95,7 +95,7 @@ export class UsersService {
   }
 
   async remove(id: string): Promise<void> {
-    const user = await this.users.where({ id, deletedAt: null }).update({
+    const user = await this.users.where({ id, deletedAt: null }).updateFirst({
       deletedAt: new Date(),
     });
     if (!user) throw new NotFoundException('Utilisateur introuvable.');
