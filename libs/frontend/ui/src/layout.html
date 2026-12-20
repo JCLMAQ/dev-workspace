@@ -1,84 +1,74 @@
-<header class="toolbar">
-  <button #menuButton type="button" class="icon-button" [attr.aria-label]="i18n.text('navigation')"
-    aria-controls="workspace-sidebar" [attr.aria-expanded]="menu() !== 'closed'" (click)="toggleMenu()">
-    <span class="menu-icon" aria-hidden="true"></span>
-  </button>
-  <h1>Dev Workspace</h1>
-  @let mode = themeMode();
-  @let theme = themeModes[mode];
-  <button type="button" class="icon-button theme-toggle"
-    [attr.aria-label]="i18n.text('themeCurrent', { current: i18n.text(mode), next: i18n.text(theme.next) })"
-    [title]="i18n.text('themeTitle', { current: i18n.text(mode) })" (click)="cycleTheme()">
-    @if (mode === 'system') {
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" />
-      </svg>
-    } @else {
-      <span aria-hidden="true">{{ themeModes[mode].icon }}</span>
-    }
-  </button>
-  <button type="button" class="icon-button" popovertarget="workspace-theme-colors"
-    [attr.aria-label]="i18n.text('chooseColor')" [title]="i18n.text('themeColor')">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M16.56 8.94 7.62 0l-1.42 1.41 2.38 2.38-5.15 5.15a1.5 1.5 0 0 0 0 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.58.59-1.53.01-2.12zM5.2 10 10 5.21 14.79 10H5.2zM19 11.5s-2 2.17-2 3.5a2 2 0 0 0 4 0c0-1.33-2-3.5-2-3.5zM2 20h20v4H2z" />
-    </svg>
-  </button>
-  <div id="workspace-theme-colors" class="toolbar-popover" popover role="group"
-    [attr.aria-label]="i18n.text('themeColor')" [attr.aria-busy]="savingThemeColor()" (keydown.escape)="$event.stopPropagation()">
-    @for (color of colorThemes; track color.id) {
-      <button type="button" class="toolbar-option theme-color-option" popovertarget="workspace-theme-colors"
-        popovertargetaction="hide" [attr.aria-pressed]="themeColor() === color.id"
-        [disabled]="savingThemeColor()"
-        (click)="selectThemeColor(color.id)">
-        <span class="theme-color-preview" [style.background-color]="color.preview" aria-hidden="true"></span>
-        {{ i18n.text(color.id) }}
-        @if (themeColor() === color.id) {
-          <span aria-hidden="true">✓</span>
-        }
-      </button>
-    }
-  </div>
-  @let language = i18n.language();
-  <button type="button" class="icon-button language-toggle" popovertarget="workspace-languages"
-    [attr.aria-label]="i18n.text('language') + ' · ' + languages[language].name"
-    [title]="i18n.text('language')">
-    <span class="language-marker" aria-hidden="true">
-      <span class="language-flag" [class]="languages[language].flag"></span>
-      {{ language.toUpperCase() }}
-    </span>
-  </button>
-  <div id="workspace-languages" class="toolbar-popover" popover role="group"
-    [attr.aria-label]="i18n.text('language')" (keydown.escape)="$event.stopPropagation()">
-    @for (option of languageOptions; track option) {
-      <button type="button" class="toolbar-option" popovertarget="workspace-languages"
-        popovertargetaction="hide" [attr.lang]="option" [attr.aria-pressed]="language === option"
-        (click)="i18n.select(option)">
-        <span class="language-marker" aria-hidden="true">
-          <span class="language-flag" [class]="languages[option].flag"></span>
-          {{ option.toUpperCase() }}
-        </span>
-        {{ languages[option].name }}
-      </button>
-    }
-  </div>
-  @if (loginAvailable()) {
-    <button type="button" class="icon-button" [attr.aria-label]="i18n.text('signIn')" [title]="i18n.text('signIn')"
-      (click)="dismissMenu(); loginRequested.emit()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M11 7 9.59 8.41 12.17 11H2v2h10.17l-2.58 2.59L11 17l5-5-5-5zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
-      </svg>
+<header>
+  <mat-toolbar class="toolbar">
+    <button matIconButton #menuButton type="button" [attr.aria-label]="i18n.text('navigation')"
+      aria-controls="workspace-sidebar" [attr.aria-expanded]="menu() !== 'closed'" (click)="toggleMenu()">
+      <mat-icon fontIcon="menu" />
     </button>
-  }
+    <h1>Dev Workspace</h1>
+    @let mode = themeMode();
+    @let theme = themeModes[mode];
+    <button matIconButton type="button" class="theme-toggle"
+      [attr.aria-label]="i18n.text('themeCurrent', { current: i18n.text(mode), next: i18n.text(theme.next) })"
+      [title]="i18n.text('themeTitle', { current: i18n.text(mode) })" (click)="cycleTheme()">
+      <mat-icon [fontIcon]="theme.icon" />
+    </button>
+    <button matIconButton type="button" class="color-toggle" [matMenuTriggerFor]="colors"
+      [attr.aria-label]="i18n.text('chooseColor')" [title]="i18n.text('themeColor')">
+      <mat-icon fontIcon="palette" />
+    </button>
+    <mat-menu #colors="matMenu" xPosition="before" [aria-label]="i18n.text('themeColor')">
+      @for (color of colorThemes; track color.id) {
+        <button mat-menu-item type="button" class="toolbar-option theme-color-option" role="menuitemradio"
+          [attr.aria-checked]="themeColor() === color.id" [disabled]="savingThemeColor()"
+          (click)="selectThemeColor(color.id)">
+          <mat-icon fontIcon="circle" [style.color]="color.preview" />
+          {{ i18n.text(color.id) }}
+          @if (themeColor() === color.id) { <mat-icon fontIcon="check" /> }
+        </button>
+      }
+    </mat-menu>
+    @let language = i18n.language();
+    <button matButton type="button" class="language-toggle" [matMenuTriggerFor]="languagesMenu"
+      [attr.aria-label]="i18n.text('language') + ' · ' + languages[language].name"
+      [title]="i18n.text('language')">
+      <span class="language-marker" aria-hidden="true">
+        <span class="language-flag" [class]="languages[language].flag"></span>
+        {{ language.toUpperCase() }}
+      </span>
+    </button>
+    <mat-menu #languagesMenu="matMenu" xPosition="before" [aria-label]="i18n.text('language')">
+      @for (option of languageOptions; track option) {
+        <button mat-menu-item type="button" class="toolbar-option" role="menuitemradio"
+          [attr.lang]="option" [attr.aria-checked]="language === option" (click)="i18n.select(option)">
+          <span class="language-marker" aria-hidden="true">
+            <span class="language-flag" [class]="languages[option].flag"></span>
+            {{ option.toUpperCase() }}
+          </span>
+          {{ languages[option].name }}
+        </button>
+      }
+    </mat-menu>
+    @if (authenticated()) {
+      <button matIconButton type="button" [disabled]="logoutDisabled()"
+        [attr.aria-label]="i18n.text('logout')" [title]="i18n.text('logout')"
+        (click)="dismissMenu(); logoutRequested.emit()">
+        <mat-icon fontIcon="logout" />
+      </button>
+    } @else {
+      <button matIconButton type="button" [attr.aria-label]="i18n.text('signIn')" [title]="i18n.text('signIn')"
+        (click)="dismissMenu(); loginRequested.emit()">
+        <mat-icon fontIcon="login" />
+      </button>
+    }
+  </mat-toolbar>
 </header>
 
-<div class="body">
-  <aside class="sidebar" id="workspace-sidebar" [inert]="menu() === 'closed'">
+<mat-sidenav-container autosize (backdropClick)="dismissMenu()">
+  <mat-sidenav class="sidebar" id="workspace-sidebar" [opened]="menu() !== 'closed'"
+    [mode]="mobile() ? 'over' : 'side'" [disableClose]="true">
     <ng-content select="[layout-navigation]" />
-  </aside>
-  @if (mobile() && menu() === 'open') {
-    <div class="backdrop" aria-hidden="true" (click)="dismissMenu()"></div>
-  }
-  <main [inert]="mobile() && menu() === 'open'">
-    <ng-content />
-  </main>
-</div>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <main [inert]="mobile() && menu() === 'open'"><ng-content /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

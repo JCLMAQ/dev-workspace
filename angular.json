@@ -13,7 +13,7 @@
           "options": {
             "browser": "apps/frontend/angular-app/src/main.ts",
             "index": "apps/frontend/angular-app/src/index.html",
-            "styles": ["apps/frontend/angular-app/src/styles.css"],
+            "styles": ["node_modules/material-icons/iconfont/filled.css", "apps/frontend/angular-app/src/styles.scss"],
             "tsConfig": "apps/frontend/angular-app/tsconfig.json",
             "outputPath": "dist/apps/frontend/angular-app"
           },

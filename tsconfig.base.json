@@ -33,6 +33,7 @@
       "@workspace/frontend-data-access/rest/api": [
         "./libs/frontend/data-access/src/rest/api.ts"
       ],
+      "@workspace/frontend-features/dashboard/*": ["./libs/frontend/features/src/dashboard/*"],
       "@workspace/frontend-features/workspace": [
         "./libs/frontend/features/src/workspace.ts"
       ],

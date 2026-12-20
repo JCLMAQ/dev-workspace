@@ -1,0 +1,109 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: system-ui,
+    density: 0,
+  ));
+  font: var(--mat-sys-body-medium);
+}
+
+// Include Material overlays mounted outside workspace-layout.
+html {
+  color-scheme: light;
+  --layout-background: light-dark(#f9f9ff, #101319);
+  --layout-surface: light-dark(#ffffff, #0b0e14);
+  --layout-sidebar: light-dark(#ecedf6, #1c2026);
+  --layout-text: light-dark(#181c21, #e0e2ea);
+  --layout-primary: light-dark(#005faf, #a5c8ff);
+  --layout-on-primary: light-dark(#ffffff, #00315f);
+  --layout-border: light-dark(#c1c6d4, #414752);
+  --layout-active: light-dark(#d4e3ff, #004786);
+  --layout-error: light-dark(#a42e27, #ffb4ab);
+}
+
+html:has(workspace-layout[data-theme-color='green']) {
+  --layout-background: light-dark(#f6faf8, #101413);
+  --layout-surface: light-dark(#ffffff, #0a0f0e);
+  --layout-sidebar: light-dark(#ebefec, #1c211f);
+  --layout-text: light-dark(#181d1b, #dfe3e1);
+  --layout-primary: light-dark(#006b5e, #7ad7c6);
+  --layout-on-primary: light-dark(#ffffff, #003730);
+  --layout-border: light-dark(#bdc9c5, #3e4946);
+  --layout-active: light-dark(#97f3e2, #005047);
+}
+
+html:has(workspace-layout[data-theme-color='orange']) {
+  --layout-background: light-dark(#fff8f6, #1d100b);
+  --layout-surface: light-dark(#ffffff, #180b07);
+  --layout-sidebar: light-dark(#ffe9e2, #2b1c17);
+  --layout-text: light-dark(#271813, #f9ddd3);
+  --layout-primary: light-dark(#a83900, #ffb59a);
+  --layout-on-primary: light-dark(#ffffff, #5b1b00);
+  --layout-border: light-dark(#e3bfb2, #5a4138);
+  --layout-active: light-dark(#ffdbcf, #802a00);
+}
+
+html:has(workspace-layout[data-theme-color='purple']) {
+  --layout-background: light-dark(#fdf7ff, #15121c);
+  --layout-surface: light-dark(#ffffff, #0f0d17);
+  --layout-sidebar: light-dark(#f2ebfb, #211e29);
+  --layout-text: light-dark(#1d1a25, #e7e0f0);
+  --layout-primary: light-dark(#6d23f9, #cfbdff);
+  --layout-on-primary: light-dark(#ffffff, #3a0093);
+  --layout-border: light-dark(#cbc3d9, #494456);
+  --layout-active: light-dark(#e8ddff, #5300cd);
+}
+
+html:has(workspace-layout[data-theme-color='red']) {
+  --layout-background: light-dark(#fff8f6, #151312);
+  --layout-surface: light-dark(#faf2f0, #1e1b1a);
+  --layout-sidebar: light-dark(#f4eceb, #221f1e);
+  --layout-text: light-dark(#1e1b1a, #e8e1df);
+  --layout-primary: light-dark(#c00100, #ffb4a8);
+  --layout-on-primary: light-dark(#ffffff, #690100);
+  --layout-border: light-dark(#d4c3c0, #504442);
+  --layout-active: light-dark(#ffdad4, #930100);
+}
+
+html:has(workspace-layout[data-theme='dark']) { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  html:has(workspace-layout[data-theme='system']) { color-scheme: dark; }
+}
+
+html {
+  @include mat.theme-overrides((
+    primary: var(--layout-primary),
+    on-primary: var(--layout-on-primary),
+    primary-container: var(--layout-active),
+    on-primary-container: var(--layout-text),
+    background: var(--layout-background),
+    surface: var(--layout-background),
+    surface-container-lowest: var(--layout-surface),
+    surface-container: var(--layout-sidebar),
+    surface-container-low: var(--layout-surface),
+    surface-container-high: var(--layout-surface),
+    on-surface: var(--layout-text),
+    on-surface-variant: var(--layout-text),
+    outline-variant: var(--layout-border),
+    error: var(--layout-error),
+  ));
+}
+
+body { margin: 0; }
+.workspace-content { max-width: 44rem; margin-inline: auto; }
+h2 { font: var(--mat-sys-headline-small); margin-top: 0; }
+h3 { font: var(--mat-sys-title-medium); }
+form { display: grid; gap: 1rem; max-width: 26rem; }
+mat-form-field { width: 100%; min-width: 0; }
+mat-form-field[hidden] { display: none; }
+[role=alert] { color: var(--mat-sys-error); }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .85rem; }
+.workspace-nav button[aria-current] { background: var(--mat-sys-primary-container); }
+[data-menu='compact'] .nav-label { visibility: hidden; }
+.account-section { margin-block: 1rem; }
+.account-section form { margin-top: 1rem; }
+.secret { display: block; overflow-wrap: anywhere; user-select: all; padding: 1rem; background: var(--mat-sys-surface); border-radius: .75rem; }
+.toolbar-option[aria-checked='true'] { background: var(--mat-sys-primary-container); }

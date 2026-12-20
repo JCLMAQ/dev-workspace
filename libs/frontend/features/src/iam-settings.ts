@@ -1,3 +1,9 @@
+import { MatDividerModule } from '@angular/material/divider';
+import { MatListModule } from '@angular/material/list';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
 import { I18n, type MessageKey } from '@workspace/frontend-ui/i18n';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
@@ -7,73 +13,83 @@ import {
 } from '@workspace/frontend-data-access/rest/api';
 
 @Component({
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatListModule, MatDividerModule],
   selector: 'workspace-iam-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2>{{ i18n.text('security') }}</h2>
 
+    <mat-divider />
     <section class="account-section" aria-labelledby="email-validation">
       <h3 id="email-validation">{{ i18n.text('emailValidation') }}</h3>
-      <button class="secondary" type="button" [disabled]="busy()" (click)="requestValidation()">{{ i18n.text('sendCode') }}</button>
+      <button matButton="outlined" type="button" [disabled]="busy()" (click)="requestValidation()">{{ i18n.text('sendCode') }}</button>
       <form (submit)="validate($event, validationCode)">
-        <label for="validation-code">{{ i18n.text('mailCode') }}</label>
-        <input #validationCode id="validation-code" required minlength="64" maxlength="64" pattern="[a-f0-9]{64}"
-          autocomplete="one-time-code" spellcheck="false" />
-        <button [disabled]="busy()">{{ i18n.text('validateAddress') }}</button>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ i18n.text('mailCode') }}</mat-label>
+          <input matInput #validationCode id="validation-code" required minlength="64" maxlength="64" pattern="[a-f0-9]{64}"
+            autocomplete="one-time-code" spellcheck="false" />
+        </mat-form-field>
+        <button matButton="filled" [disabled]="busy()">{{ i18n.text('validateAddress') }}</button>
       </form>
     </section>
 
+    <mat-divider />
     <section class="account-section" aria-labelledby="totp">
       <h3 id="totp">{{ i18n.text('twoFactor') }}</h3>
       @if (enrollment()) {
         <p>{{ i18n.text('enrollmentInstructions') }}</p>
         <code class="secret">{{ enrollmentKey() }}</code>
         <form (submit)="confirmTotp($event, totpCode)">
-          <label for="enrollment-code">{{ i18n.text('appCode') }}</label>
-          <input #totpCode id="enrollment-code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
-            autocomplete="one-time-code" />
-          <button [disabled]="busy()">{{ i18n.text('enable2fa') }}</button>
-          <button class="secondary" type="button" [disabled]="busy()" (click)="cancelTotp()">{{ i18n.text('cancel') }}</button>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ i18n.text('appCode') }}</mat-label>
+            <input matInput #totpCode id="enrollment-code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+              autocomplete="one-time-code" />
+          </mat-form-field>
+          <button matButton="filled" [disabled]="busy()">{{ i18n.text('enable2fa') }}</button>
+          <button matButton="outlined" type="button" [disabled]="busy()" (click)="cancelTotp()">{{ i18n.text('cancel') }}</button>
         </form>
       } @else {
         <form (submit)="startTotp($event, currentPassword)">
-          <label for="totp-password">{{ i18n.text('currentPassword') }}</label>
-          <input #currentPassword id="totp-password" type="password" required maxlength="128"
-            autocomplete="current-password" />
-          <button [disabled]="busy()">{{ i18n.text('setup2fa') }}</button>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ i18n.text('currentPassword') }}</mat-label>
+            <input matInput #currentPassword id="totp-password" type="password" required maxlength="128"
+              autocomplete="current-password" />
+          </mat-form-field>
+          <button matButton="filled" [disabled]="busy()">{{ i18n.text('setup2fa') }}</button>
         </form>
       }
     </section>
 
+    <mat-divider />
     <section class="account-section" aria-labelledby="api-keys">
       <h3 id="api-keys">{{ i18n.text('apiKeys') }}</h3>
       <p>{{ i18n.text('apiKeyInstructions') }}</p>
       <div class="actions">
-        <button type="button" [disabled]="busy()" (click)="createKey()">{{ i18n.text('createKey') }}</button>
-        <button class="secondary" type="button" [disabled]="busy()" (click)="loadKeys()">{{ i18n.text('showKeys') }}</button>
+        <button matButton="filled" type="button" [disabled]="busy()" (click)="createKey()">{{ i18n.text('createKey') }}</button>
+        <button matButton="outlined" type="button" [disabled]="busy()" (click)="loadKeys()">{{ i18n.text('showKeys') }}</button>
       </div>
       @if (createdKey(); as newKey) {
         <p>{{ i18n.text('copyKey') }}</p>
         <code class="secret">{{ newKey.key }}</code>
         <div class="actions">
-          <button class="secondary" type="button" [disabled]="busy()" (click)="hideKey()">{{ i18n.text('hideKey') }}</button>
+          <button matButton="outlined" type="button" [disabled]="busy()" (click)="hideKey()">{{ i18n.text('hideKey') }}</button>
         </div>
       }
       @if (keys(); as existingKeys) {
-        <ul>
+        <mat-list>
           @for (key of existingKeys; track key.uuid) {
-            <li>
-              <code>{{ key.uuid }}</code>
-              <span>{{ i18n.text('expires', { date: i18n.date(key.expiresAt) }) }}</span>
-              <button class="secondary" type="button" [disabled]="busy()" (click)="revokeKey(key.uuid)">{{ i18n.text('revoke') }}</button>
-            </li>
+            <mat-list-item>
+              <code matListItemTitle>{{ key.uuid }}</code>
+              <span matListItemLine>{{ i18n.text('expires', { date: i18n.date(key.expiresAt) }) }}</span>
+              <button matButton="outlined" matListItemMeta type="button" [disabled]="busy()" (click)="revokeKey(key.uuid)">{{ i18n.text('revoke') }}</button>
+            </mat-list-item>
           } @empty {
-            <li>{{ i18n.text('noKeys') }}</li>
+            <mat-list-item>{{ i18n.text('noKeys') }}</mat-list-item>
           }
-        </ul>
+        </mat-list>
       }
     </section>
-    @if (busy()) { <p role="status">{{ i18n.text('loading') }}</p> }
+    @if (busy()) { <mat-progress-bar mode="indeterminate" [attr.aria-label]="i18n.text('loading')" /> }
     @if (notice()) { <p role="status">{{ i18n.text(notice()) }}</p> }
     @if (error()) { <p role="alert">{{ i18n.text(error()) }}</p> }
   `,

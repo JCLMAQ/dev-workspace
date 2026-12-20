@@ -1,147 +1,25 @@
 :host {
-  color-scheme: light;
-  --layout-background: light-dark(#f9f9ff, #101319);
-  --layout-surface: light-dark(#ffffff, #0b0e14);
-  --layout-sidebar: light-dark(#ecedf6, #1c2026);
-  --layout-text: light-dark(#181c21, #e0e2ea);
-  --layout-primary: light-dark(#005faf, #a5c8ff);
-  --layout-on-primary: light-dark(#ffffff, #00315f);
-  --layout-border: light-dark(#c1c6d4, #414752);
-  --layout-active: light-dark(#d4e3ff, #004786);
-  --layout-error: light-dark(#a42e27, #ffb4ab);
   --sidebar-width: 250px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 64px minmax(0, 1fr);
   height: 100dvh;
-  background: var(--layout-background);
-  color: var(--layout-text);
-}
-
-:host([data-theme-color='green']) {
-  --layout-background: light-dark(#f6faf8, #101413);
-  --layout-surface: light-dark(#ffffff, #0a0f0e);
-  --layout-sidebar: light-dark(#ebefec, #1c211f);
-  --layout-text: light-dark(#181d1b, #dfe3e1);
-  --layout-primary: light-dark(#006b5e, #7ad7c6);
-  --layout-on-primary: light-dark(#ffffff, #003730);
-  --layout-border: light-dark(#bdc9c5, #3e4946);
-  --layout-active: light-dark(#97f3e2, #005047);
-}
-
-:host([data-theme-color='orange']) {
-  --layout-background: light-dark(#fff8f6, #1d100b);
-  --layout-surface: light-dark(#ffffff, #180b07);
-  --layout-sidebar: light-dark(#ffe9e2, #2b1c17);
-  --layout-text: light-dark(#271813, #f9ddd3);
-  --layout-primary: light-dark(#a83900, #ffb59a);
-  --layout-on-primary: light-dark(#ffffff, #5b1b00);
-  --layout-border: light-dark(#e3bfb2, #5a4138);
-  --layout-active: light-dark(#ffdbcf, #802a00);
-}
-
-:host([data-theme-color='purple']) {
-  --layout-background: light-dark(#fdf7ff, #15121c);
-  --layout-surface: light-dark(#ffffff, #0f0d17);
-  --layout-sidebar: light-dark(#f2ebfb, #211e29);
-  --layout-text: light-dark(#1d1a25, #e7e0f0);
-  --layout-primary: light-dark(#6d23f9, #cfbdff);
-  --layout-on-primary: light-dark(#ffffff, #3a0093);
-  --layout-border: light-dark(#cbc3d9, #494456);
-  --layout-active: light-dark(#e8ddff, #5300cd);
-}
-
-:host([data-theme-color='red']) {
-  --layout-background: light-dark(#fff8f6, #151312);
-  --layout-surface: light-dark(#faf2f0, #1e1b1a);
-  --layout-sidebar: light-dark(#f4eceb, #221f1e);
-  --layout-text: light-dark(#1e1b1a, #e8e1df);
-  --layout-primary: light-dark(#c00100, #ffb4a8);
-  --layout-on-primary: light-dark(#ffffff, #690100);
-  --layout-border: light-dark(#d4c3c0, #504442);
-  --layout-active: light-dark(#ffdad4, #930100);
-}
-
-:host([data-theme='dark']) { color-scheme: dark; }
-
-@media (prefers-color-scheme: dark) {
-  :host([data-theme='system']) { color-scheme: dark; }
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
 }
 
 :host([data-menu='compact']) { --sidebar-width: 65px; }
-:host([data-menu='closed']) { --sidebar-width: 0px; }
 
 .toolbar {
-  display: flex;
-  align-items: center;
-  gap: clamp(4px, 2vw, 12px);
-  padding-inline: 8px 16px;
-  z-index: 2;
-  background: var(--layout-primary);
-  color: var(--layout-on-primary);
-  box-shadow: 0 2px 6px #0003;
+  height: 64px;
+  gap: clamp(2px, 1vw, 12px);
+  padding-inline: 8px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
 }
-
-h1 {
-  min-width: 0;
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.theme-toggle { margin-inline-start: auto; font-size: 1.5rem; }
-
-.toolbar-popover {
-  inset: auto;
-  inset-block-start: 64px;
-  inset-inline-end: 8px;
-  margin: 0;
-  min-width: 10rem;
-  max-height: calc(100dvh - 80px);
-  overflow: auto;
-  padding: .3rem;
-  border: 1px solid var(--layout-border);
-  border-radius: .5rem;
-  background: var(--layout-surface);
-  color: var(--layout-text);
-  box-shadow: 0 4px 12px #0003;
-}
-
-.toolbar-option {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-}
-
-.toolbar-option:hover,
-.toolbar-option[aria-pressed='true'] { background: var(--layout-active); }
-
-.theme-color-preview {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--layout-border);
-  border-radius: 50%;
-}
-
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  flex: 0 0 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: inherit;
-  background: transparent;
-}
-
+.toolbar button { color: inherit; flex-shrink: 0; }
+.toolbar h1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.theme-toggle { margin-inline-start: auto; }
 .language-toggle { font-size: .75rem; }
 
 .language-marker {
@@ -162,51 +40,13 @@ h1 {
 .language-flag.de { background-image: url('./flags/de.svg'); }
 .language-flag.nl { background-image: url('./flags/nl.svg'); }
 
-.icon-button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
-
-.menu-icon {
-  width: 18px;
-  height: 2px;
-  background: currentColor;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-
-.body { display: flex; position: relative; min-height: 0; }
-
 .sidebar {
-  flex: none;
   width: var(--sidebar-width);
-  overflow: hidden auto;
-  background: var(--layout-sidebar);
-  box-shadow: inset -1px 0 var(--layout-border);
-  transition: width 500ms ease-in-out;
+  max-width: 85vw;
+  background: var(--mat-sys-surface-container);
 }
-
-main {
-  flex: 1;
-  min-width: 0;
-  overflow: auto;
-  padding: clamp(12px, 3vw, 24px);
-}
-
-@media (max-width: 800px) {
-  .sidebar {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    z-index: 1;
-    max-width: 85%;
-  }
-
-  .backdrop { position: absolute; inset: 0; background: #0006; }
-}
-
+main { height: 100%; box-sizing: border-box; overflow: auto; padding: clamp(12px, 3vw, 24px); }
 @media (max-width: 400px) {
-  .toolbar { gap: 2px; padding-inline: 4px; }
-  .icon-button { width: 44px; flex-basis: 44px; }
-  h1 { font-size: 1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar { transition: none; }
+  .toolbar { gap: 0; padding-inline: 2px; }
+  .toolbar h1 { font-size: 1rem; }
 }

@@ -1,11 +1,16 @@
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { ChangeDetectionStrategy, Component, computed, DOCUMENT, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import type { ThemeColor } from '@workspace/shared-types';
 import { I18n, languages, type Language } from './i18n';
 
 const themeModes = {
-  light: { icon: '☀', next: 'dark' },
-  dark: { icon: '☾', next: 'system' },
-  system: { next: 'light' },
+  light: { icon: 'light_mode', next: 'dark' },
+  dark: { icon: 'dark_mode', next: 'system' },
+  system: { icon: 'desktop_windows', next: 'light' },
 } as const;
 
 type ThemeMode = keyof typeof themeModes;
@@ -24,6 +29,7 @@ const colorStorageKey = 'theme.color';
 @Component({
   selector: 'workspace-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatButtonModule, MatIconModule, MatMenuModule, MatSidenavModule, MatToolbarModule],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
   host: {
@@ -38,7 +44,7 @@ export class Layout {
   protected readonly i18n = inject(I18n);
   protected readonly languages = languages;
   protected readonly languageOptions = Object.keys(languages) as Language[];
-  private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly toggle = viewChild.required<unknown, ElementRef<HTMLButtonElement>>('menuButton', { read: ElementRef });
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly viewport = this.window?.matchMedia?.('(max-width: 800px)');
   protected readonly mobile = signal(this.viewport?.matches ?? false);
@@ -53,7 +59,9 @@ export class Layout {
   readonly accountThemeColor = input<ThemeColor | null>(null);
   readonly savingThemeColor = input(false);
   readonly themeColorSelected = output<ThemeColor>();
-  readonly loginAvailable = input(false);
+  readonly authenticated = input(false);
+  readonly logoutDisabled = input(false);
+  readonly logoutRequested = output<void>();
   readonly loginRequested = output<void>();
   private readonly guestThemeColor = signal<ThemeColor>(
     colorThemes.find((theme) => theme.id === this.savedColor)?.id ?? colorThemes[0].id,
