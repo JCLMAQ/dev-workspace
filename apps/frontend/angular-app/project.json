@@ -23,11 +23,11 @@
     "serve": {
       "dependsOn": ["codegen"],
       "continuous": true,
-      "command": "dotenvx run -- sh -c 'export PORT=\"${WEB_PORT:-4500}\" && exec ng serve angular-app \"$@\"' --"
+      "command": "dotenvx run -- sh -c 'exec ng serve angular-app --port \"${WEB_PORT:-4500}\" \"$@\"' --"
     },
     "serve-portless": {
       "dependsOn": ["codegen"],
-      "command": "portless run --name web.dev-workspace --port-var WEB_PORT sh -c 'export PORT=\"${WEB_PORT:-4500}\" && exec ng serve angular-app --host 127.0.0.1 \"$@\"' --"
+      "command": "portless run --name web.dev-workspace --port-var WEB_PORT sh -c 'exec ng serve angular-app --port \"${WEB_PORT:-4500}\" --host 127.0.0.1 \"$@\"' --"
     }
   }
 }
