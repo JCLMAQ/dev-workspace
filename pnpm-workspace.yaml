@@ -25,24 +25,24 @@ minimumReleaseAgeExclude:
   - '@nestjs/common@12.7.0'
   - '@nestjs/core@12.7.0'
   - '@nestjs/platform-express@12.7.0'
-  - '@typescript-eslint/eslint-plugin@8.76.0'
-  - '@typescript-eslint/parser@8.76.0'
-  - '@typescript-eslint/project-service@8.76.0'
-  - '@typescript-eslint/scope-manager@8.76.0'
-  - '@typescript-eslint/tsconfig-utils@8.76.0'
-  - '@typescript-eslint/type-utils@8.76.0'
-  - '@typescript-eslint/types@8.76.0'
-  - '@typescript-eslint/typescript-estree@8.76.0'
-  - '@typescript-eslint/utils@8.76.0'
-  - '@typescript-eslint/visitor-keys@8.76.0'
-  - typescript-eslint@8.76.0
+  - '@typescript-eslint/eslint-plugin@8.76.0 || 8.77.0'
+  - '@typescript-eslint/parser@8.76.0 || 8.77.0'
+  - '@typescript-eslint/project-service@8.76.0 || 8.77.0'
+  - '@typescript-eslint/scope-manager@8.76.0 || 8.77.0'
+  - '@typescript-eslint/tsconfig-utils@8.76.0 || 8.77.0'
+  - '@typescript-eslint/type-utils@8.76.0 || 8.77.0'
+  - '@typescript-eslint/types@8.76.0 || 8.77.0'
+  - '@typescript-eslint/typescript-estree@8.76.0 || 8.77.0'
+  - '@typescript-eslint/utils@8.76.0 || 8.77.0'
+  - '@typescript-eslint/visitor-keys@8.76.0 || 8.77.0'
+  - typescript-eslint@8.76.0 || 8.77.0
   - '@angular-devkit/architect@0.2203.2'
   - '@angular-devkit/core@22.3.2'
   - '@angular-devkit/schematics@22.3.2'
   - '@angular/build@22.3.2'
   - '@angular/cli@22.3.2'
   - '@schematics/angular@22.3.2'
-  - nodemailer@10.6.8 || 10.6.11
+  - nodemailer@10.6.8 || 10.6.11 || 11.0.0
 permissions:
   '@apollo/client':
     skills: true
