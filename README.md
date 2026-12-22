@@ -56,7 +56,14 @@ Pour démarrer les deux serveurs avec Portless, utiliser Node.js 24 ou une versi
 pnpm run dev:start
 ```
 
-Portless attribue les ports automatiquement. Dans le checkout principal, le web est disponible sur [web.dev-workspace.localhost](https://web.dev-workspace.localhost) et l’API sur [api.dev-workspace.localhost](https://api.dev-workspace.localhost). Le premier lancement HTTPS peut demander une autorisation système pour le proxy et son certificat local.
+Portless attribue les ports automatiquement. Le premier lancement HTTPS peut demander une autorisation système pour le proxy et son certificat local.
+
+| Service | Adresse HTTPS dans le checkout principal |
+| --- | --- |
+| Application Angular | <https://web.dev-workspace.localhost> |
+| API NestJS | <https://api.dev-workspace.localhost> |
+| Documentation Swagger | <https://api.dev-workspace.localhost/docs> |
+| GraphQL | <https://api.dev-workspace.localhost/graphql> |
 
 Pour démarrer les deux serveurs avec les ports configurés dans `.env` :
 
