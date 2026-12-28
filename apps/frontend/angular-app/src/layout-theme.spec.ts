@@ -45,3 +45,18 @@ test('applique les cinq couleurs et restaure le choix indépendamment du mode', 
   expect(restoredLayout.dataset['themeColor']).toBe('red');
   expect(restoredLayout.dataset['theme']).toBe('dark');
 });
+
+test('la barre et le panneau suivent les variables Material de Live Preview', () => {
+  const fixture = TestBed.createComponent(Layout);
+  fixture.detectChanges();
+  const layout: HTMLElement = fixture.nativeElement;
+  const toolbar = layout.querySelector<HTMLElement>('.toolbar')!;
+  const sidebar = layout.querySelector<HTMLElement>('.sidebar')!;
+  layout.style.setProperty('--mat-toolbar-container-background-color', '#123456');
+  layout.style.setProperty('--mat-toolbar-standard-height', '52px');
+  layout.style.setProperty('--mat-toolbar-mobile-height', '52px');
+  layout.style.setProperty('--mat-sidenav-container-background-color', '#abcdef');
+  expect(getComputedStyle(toolbar).backgroundColor).toBe('rgb(18, 52, 86)');
+  expect(getComputedStyle(toolbar).height).toBe('52px');
+  expect(getComputedStyle(sidebar).backgroundColor).toBe('rgb(171, 205, 239)');
+});

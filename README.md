@@ -84,6 +84,10 @@ Avec les valeurs de `.env.example`, ouvrir [Angular](http://localhost:4500), cr�
 
 Dans Angular, l’écran de connexion permet de saisir un code 2FA et d’utiliser les codes reçus par e-mail pour la récupération ou la validation d’un compte. Une fois connecté, **Sécurité du compte** permet de demander la validation, de configurer la 2FA et de gérer les clés API. Le client renouvelle les jetons pour les appels REST et GraphQL. La session est conservée en mémoire et une actualisation complète de la page nécessite une nouvelle connexion.
 
+### Prévisualiser un thème Material
+
+Lancer `pnpm dev:web`, puis saisir `http://localhost:4500` (ou le port `WEB_PORT` configuré) dans **Live Preview** de [Material Theme Builder](https://www.materialthemebuilder.com/builder/). Cliquer sur **Connect** et observer les changements dans la fenêtre ouverte par le Builder. Seule cette fenêtre reçoit les mises à jour. L’aperçu fonctionne en développement et ne modifie pas les préférences enregistrées.
+
 ## Identification et sécurité des comptes
 
 Le [guide d’identification](libs/backend/auth/README.md) décrit les parcours de connexion, la récupération du compte, la 2FA, les sessions et les clés API.

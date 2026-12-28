@@ -6,6 +6,14 @@ html {
     typography: system-ui,
     density: 0,
   ));
+  @include mat.toolbar-overrides((
+    container-background-color: var(--mat-sys-primary),
+    container-text-color: var(--mat-sys-on-primary),
+    mobile-height: 64px,
+  ));
+  @include mat.sidenav-overrides((
+    container-background-color: var(--mat-sys-surface-container),
+  ));
   font: var(--mat-sys-body-medium);
 }
 

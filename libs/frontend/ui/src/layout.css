@@ -1,8 +1,8 @@
 :host {
-  --sidebar-width: 250px;
+  --sidebar-width: var(--mat-sidenav-container-width, 250px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 64px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
@@ -11,11 +11,8 @@
 :host([data-menu='compact']) { --sidebar-width: 65px; }
 
 .toolbar {
-  height: 64px;
   gap: clamp(2px, 1vw, 12px);
   padding-inline: 8px;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
 }
 .toolbar button { color: inherit; flex-shrink: 0; }
 .toolbar h1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -43,7 +40,6 @@
 .sidebar {
   width: var(--sidebar-width);
   max-width: 85vw;
-  background: var(--mat-sys-surface-container);
 }
 main { height: 100%; box-sizing: border-box; overflow: auto; padding: clamp(12px, 3vw, 24px); }
 @media (max-width: 400px) {
