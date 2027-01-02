@@ -1,5 +1,19 @@
 {
   "skills": {
+    "angular-best-practices-signalstore": {
+      "commit": "a499a4786182097a500dd2fb6ddc2489caee3854",
+      "computedHash": "c57b0ce726353d635605677ffaa17f65c9f8b974856881a513f91efc1e95afbd",
+      "skillPath": "skills/angular-best-practices-signalstore/SKILL.md",
+      "source": "alfredoperez/angular-best-practices",
+      "sourceType": "github"
+    },
+    "ngrx-signal-store": {
+      "commit": "d689c9908755bcdf5e4e5de03dd8501b9ba3e978",
+      "computedHash": "2f73b5d5ce9c5dd472bc02ddd1b5f88dc5e7d51f6db06e3a34782402b88ab8c5",
+      "skillPath": "skills/ngrx-signal-store/SKILL.md",
+      "source": "benjilegnard/skills",
+      "sourceType": "github"
+    },
     "ngrx-signals": {
       "commit": "63095ae4bf894465f6c1279a07a5e226377f5502",
       "computedHash": "cb0c1f75a2acfe023ddb2e4ef29c90ca03acfd91168766bbdbd844ce35cb564f",
