@@ -1,3 +1,4 @@
+import { expectAccessible } from './accessibility';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -66,8 +67,9 @@ function workspace() {
       fixture.detectChanges();
     },
     async update() {
+      // Laisser finir les promesses des stores et les outputs avant de stabiliser la vue.
+      await new Promise(resolve => setTimeout(resolve, 0));
       await fixture.whenStable();
-      await Promise.resolve();
       fixture.detectChanges();
     },
   };
@@ -275,5 +277,15 @@ test('le tableau de bord est réservé à la session et la déconnexion efface s
   expect(ui.root.querySelector('header button[aria-label="Déconnexion"]')).toBeNull();
   expect(ui.root.querySelector('lib-dashboard')).toBeNull();
   expect(localStorage.getItem('dashboardLayout')).toBeNull();
+  ui.http.verify();
+});
+
+test('axe vérifie l’accueil et le formulaire de connexion', async () => {
+  const ui = workspace();
+  await ui.update();
+  await expectAccessible(ui.root);
+  ui.openLogin();
+  await ui.update();
+  await expectAccessible(ui.root);
   ui.http.verify();
 });

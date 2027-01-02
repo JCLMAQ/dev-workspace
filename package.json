@@ -32,7 +32,10 @@
     "nxupdate": "nx migrate latest",
     "nxmigrate": "nx migrate --run-migrations",
     "db:docker:up": "dotenvx run -- docker compose -f './docker/docker-compose.yml' up -d --build",
-    "db:docker:down": "dotenvx run -- docker compose -f './docker/docker-compose.yml' down"
+    "db:docker:down": "dotenvx run -- docker compose -f './docker/docker-compose.yml' down",
+    "lint:styles": "stylelint \"{apps,libs}/frontend/**/*.{scss,css}\"",
+    "test:lint": "node --test tools/eslint/*.spec.mjs",
+    "check:affected": "nx affected -t typecheck test build --exclude=dev-workspace"
   },
   "dependencies": {
     "@angular/cdk": "22.3.5",
@@ -80,6 +83,7 @@
     "@dotenvx/dotenvx": "^2.38.2",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/client-preset": "^7.0.1",
+    "@napi-rs/canvas": "^1.2.1",
     "@ngrx/eslint-plugin": "^22.0.1",
     "@ngrx/schematics": "^22.0.1",
     "@nx/eslint-plugin": "24.2.1",
@@ -87,12 +91,16 @@
     "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
+    "angular-eslint": "^22.9.1",
+    "axe-core": "^4.14.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "jsdom": "^31.3.0",
     "nx": "24.2.1",
     "portless": "^0.19.0",
+    "postcss-scss": "^4.0.9",
     "prisma": "^8.0.1",
+    "stylelint": "^18.3.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "^5.1.2"
@@ -114,7 +122,7 @@
       "lint": {
         "executor": "nx:run-commands",
         "options": {
-          "command": "eslint ."
+          "command": "eslint . && pnpm run lint:styles && pnpm run test:lint"
         }
       }
     }

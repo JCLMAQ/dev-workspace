@@ -165,3 +165,27 @@ Chaque exécution crée des comptes et un projet qui restent dans la base Postgr
 ## Évolution du modèle
 
 Pour une évolution du modèle, modifier les fichiers `prisma/**/*.prisma` concernés, lancer `pnpm exec prisma contract emit`, puis `pnpm exec prisma migration plan --name nom-du-changement`. Relire les opérations générées avant `pnpm run db:migrate` et `pnpm run db:verify`. Versionner les migrations et leurs instantanés sous `prisma/migrations`, ainsi que les fichiers de contrat régénérés dans `libs/backend/database/src/generated`.
+
+## Qualité et revue
+
+Les [conventions de développement](CODING-STANDARDS.md) complètent les règles Nx.
+Le skill local [code-review](.agents/skills/code-review/SKILL.md) couvre les changements
+de branche et le travail non commité.
+
+| Commande | Périmètre |
+| --- | --- |
+| `pnpm run lint` | ESLint, frontières Nx, Stylelint et tests des règles locales |
+| `pnpm run lint:styles` | CSS et SCSS du frontend |
+| `pnpm run test:lint` | Tests des règles ESLint dans tools/eslint |
+| `pnpm run check:affected --base=HEAD` | Types, tests et builds des projets touchés localement |
+| `pnpm nx test angular-app` | Tests Angular, dont axe-core sur l’accueil et la connexion |
+
+Les règles Angular et NgRx démarrent en avertissement. Les seuils de revue sont de
+200 lignes par fichier de composant, 80 pour un template intégré et 400 lignes de code
+par store ou coordinateur. Pour durcir une règle, corriger les cas existants puis
+passer sa sévérité à error dans eslint.config.mjs.
+
+Le [workflow de qualité](.github/workflows/quality.yml) exécute le lint global puis
+compare le commit courant à la base de la PR ou au précédent état de la branche.
+Sans base disponible, il vérifie les deux applications. Les tests d’intégration
+PostgreSQL et les tests API de bout en bout restent des commandes distinctes.

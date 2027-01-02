@@ -32,12 +32,12 @@ import { WidgetStore } from '../widget.store';
       @if (store.contextualControlsVisible() || store.isKeyboardLifted()) {
       <div
         class="remove"
-        (keydown)="$event.stopPropagation()"
         (pointerdown)="$event.stopPropagation()"
       >
         <button matIconButton
           type="button"
           [attr.aria-label]="i18n.text('deleteWidget', { label: i18n.text(widget.label) })"
+          (keydown)="$event.stopPropagation()"
           (click)="store.openOptions()"
         >
           <mat-icon fontIcon="delete_outline" />

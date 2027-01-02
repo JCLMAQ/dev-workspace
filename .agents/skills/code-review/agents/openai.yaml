@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revue du monorepo"
+  short_description: "Vérifier le comportement et les frontières Nx"
+  default_prompt: "Utilise $code-review pour examiner les changements du monorepo."

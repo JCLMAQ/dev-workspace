@@ -1,4 +1,3 @@
-import { UseGuards } from '@nestjs/common';
 import { Args, Context, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 import type DataLoader from 'dataloader';
 import { MemberId } from '@workspace/backend-auth';

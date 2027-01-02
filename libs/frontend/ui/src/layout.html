@@ -29,7 +29,7 @@
     </mat-menu>
     @let language = i18n.language();
     <button matButton type="button" class="language-toggle" [matMenuTriggerFor]="languagesMenu"
-      [attr.aria-label]="i18n.text('language') + ' · ' + languages[language].name"
+      [attr.aria-label]="language.toUpperCase() + ' · ' + i18n.text('language') + ' · ' + languages[language].name"
       [title]="i18n.text('language')">
       <span class="language-marker" aria-hidden="true">
         <span class="language-flag" [class]="languages[language].flag"></span>
