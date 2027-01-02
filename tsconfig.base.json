@@ -34,9 +34,9 @@
         "./libs/frontend/data-access/src/rest/api.ts"
       ],
       "@workspace/frontend-features/dashboard/*": ["./libs/frontend/features/src/dashboard/*"],
-      "@workspace/frontend-features/workspace.store": ["./libs/frontend/features/src/workspace.store.ts"],
+      "@workspace/frontend-features/workspace.store": ["./libs/frontend/features/src/workspace/store/workspace-store.ts"],
       "@workspace/frontend-features/workspace": [
-        "./libs/frontend/features/src/workspace.ts"
+        "./libs/frontend/features/src/workspace/workspace.ts"
       ],
       "@workspace/frontend-ui/i18n": [
         "./libs/frontend/ui/src/i18n.ts"

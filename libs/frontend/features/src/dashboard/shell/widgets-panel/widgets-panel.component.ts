@@ -9,7 +9,7 @@ import {
   inject,
   output
 } from '@angular/core';
-import { DashboardPersistenceStore } from '../../engine/stores/dashboard-persistence.store';
+import { DashboardPersistenceStore } from '../../engine/store/dashboard-persistence-store';
 import { Widget } from '../../dashboard.model';
 
 export type WidgetAddDragStartEvent = {

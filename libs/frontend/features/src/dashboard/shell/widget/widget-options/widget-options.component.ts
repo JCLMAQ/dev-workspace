@@ -2,7 +2,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { I18n } from '@workspace/frontend-ui/i18n';
 import { Component, inject } from '@angular/core';
-import { WidgetStore } from '../widget.store';
+import { WidgetStore } from '../store/widget-store';
 
 @Component({
   imports: [MatButtonModule, MatIconModule],

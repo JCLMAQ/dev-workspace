@@ -14,7 +14,7 @@ import { WidgetOptionsComponent } from './widget-options/widget-options.componen
 
 import { WidgetResizeHandleComponent } from './widget-resize-handle/widget-resize-handle.component';
 
-import { WidgetStore } from './widget.store';
+import { WidgetStore } from './store/widget-store';
 
 @Component({
   selector: 'lib-widget',

@@ -57,7 +57,16 @@ export default [
     },
   },
   {
-    files: ['{apps,libs}/frontend/**/*.{store,coordinator}.ts'],
+    files: ['libs/frontend/features/src/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'workspace/feature-view': 'error',
+      'workspace/signalstore-structure': 'error',
+      'workspace/toolkit-mutations': 'error',
+    },
+  },
+  {
+    files: ['{apps,libs}/frontend/**/*.{store,coordinator}.ts', 'libs/frontend/features/src/**/store/*-store*.ts'],
     rules: { 'max-lines': ['warn', { max: 400, skipBlankLines: true, skipComments: true }] },
   },
   {

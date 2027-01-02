@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fonctionnalités Angular avec SignalStore"
+  short_description: "Structurer les vues, le store et les mutations NgRx"
+  default_prompt: "Utilise $angular-feature-signalstore pour créer ou revoir une fonctionnalité Angular selon le modèle todo."

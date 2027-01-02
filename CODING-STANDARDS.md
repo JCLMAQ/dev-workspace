@@ -2,6 +2,19 @@
 
 ## Angular
 
+Regrouper les vues par fonctionnalité et les SignalStores dans un dossier `store/`
+au singulier. Suivre le [modèle Angular du dépôt](.agents/skills/angular-feature-signalstore/SKILL.md).
+Les exemples de [workspace](libs/frontend/features/src/workspace/store) et
+[des réglages IAM](libs/frontend/features/src/iam-settings/store) montrent comment
+composer les ressources et mutations de `@ngrx-toolkit/core`. Exporter les features
+sans option comme constantes `signalStoreFeature(...)`. Utiliser une fabrique si
+la configuration varie. Créer les dépendances et l’état mutable par instance.
+
+Les règles ESLint `workspace/feature-view`, `workspace/signalstore-structure` et
+`workspace/toolkit-mutations` contrôlent les sources de `frontend-features`.
+Vérifier en revue la portée d’injection, le choix de l’opérateur de concurrence et
+l’invalidation des données au changement de session.
+
 Le composant gère les événements DOM, le focus, les sorties et les brouillons de formulaire.
 Le Signal Store orchestre les requêtes et expose l’état de la vue. Les services de
 frontend-data-access portent REST et GraphQL. Injecter les services de présentation

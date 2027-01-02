@@ -1,7 +1,7 @@
 import type { Widget } from '../../dashboard.model';
 import type { DashboardGridMetrics, ResizeAxis } from '../../engine/grid/widget-resize.types';
 import { displayColumnSpan, GRID_COLUMNS, spanToColumnExtent, spanToRowExtent } from '../../engine/grid/dashboard-grid.helper';
-import type { WidgetLocalState } from './widget.state';
+import type { WidgetLocalState } from './store/widget-slice';
 
 type ResizeAxisStrategy = {
   readSpan: () => number;

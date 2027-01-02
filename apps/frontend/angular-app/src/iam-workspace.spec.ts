@@ -3,7 +3,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { ProjectsApi } from '@workspace/frontend-data-access/graphql/api';
 import { RestApi } from '@workspace/frontend-data-access/rest/api';
 import { authInterceptor } from '@workspace/frontend-data-access/rest/auth-interceptor';
@@ -245,8 +245,11 @@ test('la validation de l’adresse et le cycle de vie d’une clé sont accessib
   const expiresAt = '2027-01-01T12:00:00Z';
   ui.click('Créer une clé');
   ui.http.expectOne({ method: 'POST', url: '/api/auth/api-keys' }).flush({ id, key, expiresAt });
-  await ui.update();
-  ui.http.expectOne({ method: 'GET', url: '/api/auth/api-keys' }).flush([{ uuid: id, expiresAt }]);
+  // The key list resource keeps Angular unstable until the GET completes.
+  await vi.waitFor(() => {
+    TestBed.tick();
+    ui.http.expectOne({ method: 'GET', url: '/api/auth/api-keys' }).flush([{ uuid: id, expiresAt }]);
+  });
   await ui.update();
   expect(ui.root.textContent).toContain(key);
 

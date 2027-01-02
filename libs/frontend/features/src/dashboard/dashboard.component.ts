@@ -9,12 +9,12 @@ import {
 } from '@angular/core';
 import { DashboardHeaderComponent } from './shell/dashboard-header/dashboard-header.component';
 import { I18n } from '@workspace/frontend-ui/i18n';
-import { DashboardPersistenceStore } from './engine/stores/dashboard-persistence.store';
-import { DashboardViewStore } from './engine/stores/dashboard-view.store';
+import { DashboardPersistenceStore } from './engine/store/dashboard-persistence-store';
+import { DashboardViewStore } from './engine/store/dashboard-view-store';
 import { WidgetComponent } from './shell/widget/widget.component';
 import { DashboardGridLayoutController } from './engine/grid/dashboard-grid-layout';
 import { DashboardGridOverlayComponent } from './engine/grid/dashboard-grid-overlay/dashboard-grid-overlay.component';
-import { DashboardDragCoordinator } from './engine/drag/dashboard-drag.coordinator';
+import { DashboardDragCoordinator } from './engine/store/dashboard-drag-store';
 import { DashboardDragGhostComponent } from './engine/drag/dashboard-drag-ghost/dashboard-drag-ghost.component';
 import { WidgetAddDragStartEvent } from './shell/widgets-panel/widgets-panel.component';
 

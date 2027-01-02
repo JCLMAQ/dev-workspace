@@ -7,7 +7,7 @@ import {
   output
 } from '@angular/core';
 import { isInteractiveHeaderTarget } from '../../../engine/drag/touch-long-press.session';
-import { WidgetStore } from '../widget.store';
+import { WidgetStore } from '../store/widget-store';
 
 @Component({
   imports: [MatButtonModule, MatIconModule],

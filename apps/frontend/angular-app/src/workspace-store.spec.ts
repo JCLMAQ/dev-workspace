@@ -23,6 +23,7 @@ function setup() {
 test('une double soumission ne crée qu’un projet et invalide le résumé REST', async () => {
   const { api, store, http } = setup();
   const summary = store.loadRest();
+  TestBed.tick();
   http.expectOne('/api/projects').flush([]);
   await summary;
   expect(store.restProjects()).toEqual([]);
@@ -63,10 +64,60 @@ test('une session expirée efface les projets et présente la connexion', async 
 test('une réponse tardive ne restaure pas les projets après déconnexion', async () => {
   const { store, http } = setup();
   const request = store.loadRest();
+  TestBed.tick();
+  const pending = http.expectOne('/api/projects');
   store.signOut();
-  http.expectOne('/api/projects').flush([{ id: 8, name: 'Projet' }]);
+  TestBed.tick();
+  expect(pending.cancelled).toBe(true);
   expect(await request).toBe(false);
   expect(store.restProjects()).toBeNull();
   expect(store.busy()).toBe(false);
   http.verify();
+});
+
+test('une erreur de relecture conserve les projets de la session courante', async () => {
+  const { api, store } = setup();
+  expect(await store.onAuthenticated()).toBe(true);
+  api.list.mockReturnValue(throwError(() => new Error('offline')));
+  expect(await store.create('Projet')).toBe(true);
+  expect(store.projects().map(project => project.id)).toEqual([8]);
+  expect(store.error()).toBe('operationFailed');
+});
+
+test('une création tardive ne recharge pas les projets de la session suivante', async () => {
+  const { api, store } = setup();
+  const response = new Subject<{ name: string }>();
+  api.create.mockReturnValue(response);
+  const old = store.create('Ancien');
+  store.signOut();
+  await store.onAuthenticated();
+  response.next({ name: 'Ancien' });
+  expect(await old).toBe(false);
+  expect(api.list).toHaveBeenCalledTimes(1);
+  expect(store.projects()).toHaveLength(1);
+  expect(store.error()).toBe('');
+});
+
+test('une lecture REST non autorisée ferme la session', async () => {
+  const { store, http } = setup();
+  await store.onAuthenticated();
+  const request = store.loadRest();
+  TestBed.tick();
+  http.expectOne('/api/projects').flush(null, { status: 401, statusText: 'Unauthorized' });
+  expect(await request).toBe(false);
+  expect(store.projects()).toEqual([]);
+  expect(store.error()).toBe('sessionExpired');
+  http.verify();
+});
+
+test('une erreur de création après déconnexion ne modifie pas la vue publique', async () => {
+  const { api, store } = setup();
+  const response = new Subject<{ name: string }>();
+  api.create.mockReturnValue(response);
+  const old = store.create('Ancien');
+  store.signOut();
+  response.error(new Error('offline'));
+  expect(await old).toBe(false);
+  expect(store.error()).toBe('');
+  expect(store.guestView()).toBe('home');
 });

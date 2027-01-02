@@ -1,3 +1,5 @@
+import { signalStoreStructure, toolkitMutations } from './signalstore.mjs';
+
 // Look up named imports so aliases keep the same checks.
 function componentRule(check) {
   return {
@@ -27,6 +29,17 @@ function componentRule(check) {
 
 export default {
   rules: {
+    'signalstore-structure': signalStoreStructure,
+    'toolkit-mutations': toolkitMutations,
+    'feature-view': componentRule((context, node, metadata) => {
+      const providers = metadata?.properties?.find(p => p.key?.name === 'providers')?.value;
+      if (!providers?.elements?.some(p => /Store$/.test(p?.name))) return;
+      const [folder, filename] = context.filename.replaceAll('\\', '/').split('/').slice(-2);
+      const stem = filename.replace(/(\.component)?\.ts$/, '');
+      if (folder !== stem) {
+        context.report({ node: node.id, message: `Regrouper la vue et ses fichiers dans le dossier ${stem}/.` });
+      }
+    }),
     'component-api': componentRule((context, _node, _metadata, imports) => {
       for (const { name, from, spec } of imports.values()) {
         if (from.startsWith('@workspace/frontend-data-access/') ||

@@ -7,8 +7,8 @@ import {
   input
 } from '@angular/core';
 import { ResizeAxis } from '../../../engine/grid/widget-resize.types';
-import { WidgetStore } from '../widget.store';
-import { WidgetResizeHandleStore } from './widget-resize-handle.store';
+import { WidgetStore } from '../store/widget-store';
+import { WidgetResizeHandleStore } from './store/widget-resize-handle-store';
 
 @Component({
   selector: 'lib-widget-resize-handle',
